@@ -28,7 +28,7 @@ const IPA_LIST: IpaItem[] = [
   { symbol: 'e', category: 'monophthongs', thaiHint: 'เอะ / แอะ', tip: 'อ้าปากปานกลาง สั้นและชัด', example: 'bed', exampleIpa: '/bed/', meaning: 'เตียง' },
   { symbol: 'æ', category: 'monophthongs', thaiHint: 'แอะ (กว้าง)', tip: 'อ้าปากกว้าง ลิ้นอยู่ต่ำ ผสมเสียง แอ-อะ', example: 'cat', exampleIpa: '/kæt/', meaning: 'แมว' },
   { symbol: 'ɑː', category: 'monophthongs', thaiHint: 'อา (ยาว)', tip: 'อ้าปากลึกด้านใน ลากเสียงยาว', example: 'car', exampleIpa: '/kɑː/', meaning: 'รถ' },
-  { symbol: 'ɒ', category: 'monophthongs', thaiHint: 'เอาะ (สั้น)', tip: 'ห่อปากเล็กน้อย เสียงสั้น (UK)', example: 'hot', exampleIpa: '/hɒt/', meaning: 'ร้อน' },
+  { symbol: 'ɒ', category: 'monophthongs', thaiHint: 'เอาะ (สั้น)', tip: 'ห่อปากเล็กน้อย เสียงสั้น', example: 'hot', exampleIpa: '/hɒt/', meaning: 'ร้อน' },
   { symbol: 'ɔː', category: 'monophthongs', thaiHint: 'ออ (ยาว)', tip: 'ห่อปากกลม ลากเสียงยาว', example: 'law', exampleIpa: '/lɔː/', meaning: 'กฎหมาย' },
   { symbol: 'ʊ', category: 'monophthongs', thaiHint: 'อุ (สั้น)', tip: 'ห่อปากเล็กน้อย ไม่ตึงเท่า อู', example: 'book', exampleIpa: '/bʊk/', meaning: 'หนังสือ' },
   { symbol: 'uː', category: 'monophthongs', thaiHint: 'อู (ยาว)', tip: 'ห่อปากกลมยื่นไปข้างหน้า ลากเสียงยาว', example: 'food', exampleIpa: '/fuːd/', meaning: 'อาหาร' },
@@ -40,7 +40,7 @@ const IPA_LIST: IpaItem[] = [
   { symbol: 'eɪ', category: 'diphthongs', thaiHint: 'เอ-อิ', tip: 'เริ่มจากเสียง เอะ แล้วเลื่อนไป อิ', example: 'day', exampleIpa: '/deɪ/', meaning: 'วัน' },
   { symbol: 'aɪ', category: 'diphthongs', thaiHint: 'อา-อิ', tip: 'เริ่มจากเสียง อา แล้วเลื่อนไป อิ', example: 'time', exampleIpa: '/taɪm/', meaning: 'เวลา' },
   { symbol: 'ɔɪ', category: 'diphthongs', thaiHint: 'ออ-อิ', tip: 'เริ่มจากเสียง ออ แล้วเลื่อนไป อิ', example: 'boy', exampleIpa: '/bɔɪ/', meaning: 'เด็กชาย' },
-  { symbol: 'əʊ', category: 'diphthongs', thaiHint: 'เออะ-อุ', tip: 'เริ่มจาก เออะ แล้วห่อปากเป็น อุ (UK)', example: 'go', exampleIpa: '/ɡəʊ/', meaning: 'ไป' },
+  { symbol: 'əʊ', category: 'diphthongs', thaiHint: 'เออะ-อุ', tip: 'เริ่มจาก เออะ แล้วห่อปากเป็น อุ', example: 'go', exampleIpa: '/ɡəʊ/', meaning: 'ไป' },
   { symbol: 'aʊ', category: 'diphthongs', thaiHint: 'อา-อุ', tip: 'เริ่มจาก อา แล้วห่อปากเป็น อุ', example: 'now', exampleIpa: '/naʊ/', meaning: 'ตอนนี้' },
   { symbol: 'ɪə', category: 'diphthongs', thaiHint: 'อิ-เออะ', tip: 'เริ่มจาก อิ แล้วผ่อนเสียงเป็น เออะ', example: 'near', exampleIpa: '/nɪə/', meaning: 'ใกล้' },
   { symbol: 'eə', category: 'diphthongs', thaiHint: 'แอ-เออะ', tip: 'เริ่มจาก แอ แล้วผ่อนเสียงเป็น เออะ', example: 'care', exampleIpa: '/keə/', meaning: 'ใส่ใจ' },
@@ -86,7 +86,7 @@ export function IpaGuideView({
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
           <h2 className={`text-xl font-bold ${accentText}`}>
-            คู่มือการอ่าน IPA (UK)
+            คู่มือการอ่าน IPA
           </h2>
           <p className="text-xs text-gray-500 mt-0.5">
             กดฟังจากคำตัวอย่างได้ทั้งความเร็วปกติ (1.0x) และแบบช้า (0.6x)
