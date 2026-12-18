@@ -6,6 +6,7 @@ import { QuizView } from './components/QuizView';
 import { AddWordForm } from './components/AddWordForm';
 import { IpaGuideView } from './components/IpaGuideView';
 import { TenseGuideView } from './components/TenseGuideView';
+import { NounPositionGuide } from './components/NounPositionGuide';
 import { HomeView } from './components/HomeView';
 import { useStudyLogic } from './hooks/useStudyLogic';
 import { audioService } from './services/audioService';
@@ -185,7 +186,8 @@ export function App() {
     ? words.some((w) => w.word.toLowerCase() === aiResult.word.toLowerCase())
     : false;
 
-  const upcomingGuide = UPCOMING_GUIDES[activeScreen];
+  const upcomingGuide =
+    activeScreen === 'pos' ? undefined : UPCOMING_GUIDES[activeScreen];
 
   return (
     <div
@@ -516,6 +518,12 @@ export function App() {
           />
         )}
 
+        {activeScreen === 'pos' && (
+          <div className="px-6">
+            <NounPositionGuide onNext={() => setActiveScreen('tense')} />
+          </div>
+        )}
+
         {upcomingGuide && (
           <div className="px-6 max-w-2xl mx-auto py-10">
             <div
@@ -547,4 +555,4 @@ export function App() {
   );
 }
 
-export default App;
+export default App;ๅ
