@@ -1,0 +1,20 @@
+[
+  {
+    "id": "201",
+    "word": "proposal",
+    "partOfSpeech": "n.",
+    "ipa": "/prəˈpəʊ.zəl/",
+    "meaning": "ข้อเสนอ, โครงการที่เสนอ",
+    "example": "The board reviewed the marketing proposal during this morning's meeting.",
+    "wordFamily": ["propose (v.)", "proposed (adj.)"]
+  },
+  {
+    "id": "202",
+    "word": "quarterly",
+    "partOfSpeech": "adj.",
+    "ipa": "/ˈkwɔː.tə.li/",
+    "meaning": "รายไตรมาส (ทุก 3 เดือน)",
+    "example": "We will publish the quarterly financial report next Friday.",
+    "wordFamily": ["quarter (n.)"]
+  }
+]
