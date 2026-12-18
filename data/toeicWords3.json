@@ -1,1 +1,47 @@
-
+[
+  {
+    "id": "501",
+    "word": "reputation",
+    "partOfSpeech": "n.",
+    "ipa": "/ˌrep.jʊˈteɪ.ʃən/",
+    "meaning": "ชื่อเสียง",
+    "example": "The company has built a strong reputation for reliable customer service.",
+    "wordFamily": ["reputable (adj.)", "reputed (adj.)"]
+  },
+  {
+    "id": "502",
+    "word": "retail",
+    "partOfSpeech": "n.",
+    "ipa": "/ˈriː.teɪl/",
+    "meaning": "การค้าปลีก",
+    "example": "She has over ten years of experience working in the retail industry.",
+    "wordFamily": ["retailer (n.)"]
+  },
+  {
+    "id": "503",
+    "word": "retain",
+    "partOfSpeech": "v.",
+    "ipa": "/rɪˈteɪn/",
+    "meaning": "เก็บรักษาไว้, คงไว้",
+    "example": "Please retain your receipt in case you need to return the item.",
+    "wordFamily": ["retention (n.)", "retained (adj.)"]
+  },
+  {
+    "id": "504",
+    "word": "revise",
+    "partOfSpeech": "v.",
+    "ipa": "/rɪˈvaɪz/",
+    "meaning": "แก้ไขปรับปรุง, ทบทวนใหม่",
+    "example": "We need to revise the budget estimate before sending it to the director.",
+    "wordFamily": ["revision (n.)", "revised (adj.)"]
+  },
+  {
+    "id": "505",
+    "word": "shipment",
+    "partOfSpeech": "n.",
+    "ipa": "/ˈʃɪp.mənt/",
+    "meaning": "การจัดส่งสินค้า, สินค้าที่จัดส่ง",
+    "example": "The latest shipment of raw materials arrived two days ahead of schedule.",
+    "wordFamily": ["ship (v.)", "shipper (n.)"]
+  }
+]
