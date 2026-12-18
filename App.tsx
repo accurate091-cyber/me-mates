@@ -1,5 +1,5 @@
 // App.tsx
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { Navbar } from './components/Navbar';
 import { FlashcardView } from './components/FlashcardView';
 import { QuizView } from './components/QuizView';
@@ -7,6 +7,10 @@ import { AddWordForm } from './components/AddWordForm';
 import { IpaGuideView } from './components/IpaGuideView';
 import { useStudyLogic } from './hooks/useStudyLogic';
 import { audioService } from './services/audioService';
+import {
+  wordHelperService,
+  type AutoFillResult,
+} from './services/wordHelperService';
 
 type ScreenMode = 'vocab' | 'flashcard' | 'quiz' | 'ipa';
 type ThemeId = 'cream' | 'sakura' | 'lavender' | 'mint' | 'sky' | 'unicorn';
@@ -110,6 +114,13 @@ export function App() {
     return THEMES.some((t) => t.id === saved) ? (saved as ThemeId) : 'unicorn';
   });
 
+  // State สำหรับระบบค้นหาสไตล์ดิกชันนารี + AI
+  const [searchQuery, setSearchQuery] = useState('');
+  const [aiSearching, setAiSearching] = useState(false);
+  const [aiError, setAiError] = useState('');
+  const [aiResult, setAiResult] = useState<(AutoFillResult & { word: string }) | null>(null);
+  const [aiSavedNotice, setAiSavedNotice] = useState('');
+
   const {
     words,
     quizDeck,
@@ -124,6 +135,64 @@ export function App() {
   useEffect(() => {
     localStorage.setItem('me-mates-theme', themeId);
   }, [themeId]);
+
+  // กรองคำศัพท์จากทั้ง คำศัพท์, ความหมาย, คำอ่าน IPA, ประเภทคำ และ Word Family
+  const filteredWords = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    if (!q) return words;
+    return words.filter((item) => {
+      const inWord = item.word.toLowerCase().includes(q);
+      const inMeaning = item.meaning.toLowerCase().includes(q);
+      const inIpa = (item.ipa || '').toLowerCase().includes(q);
+      const inPos = (item.partOfSpeech || '').toLowerCase().includes(q);
+      const inFamily = (item.wordFamily || []).some((f) =>
+        f.toLowerCase().includes(q)
+      );
+      return inWord || inMeaning || inIpa || inPos || inFamily;
+    });
+  }, [words, searchQuery]);
+
+  const handleAiLookup = async () => {
+    const q = searchQuery.trim();
+    if (!q) return;
+    setAiSearching(true);
+    setAiError('');
+    setAiSavedNotice('');
+    setAiResult(null);
+
+    try {
+      const res = await wordHelperService.autoFill(q);
+      setAiResult({ word: q, ...res });
+    } catch {
+      setAiError('ค้นหาด้วย AI ไม่สำเร็จในขณะนี้ ลองใหม่อีกครั้งนะครับ');
+    } finally {
+      setAiSearching(false);
+    }
+  };
+
+  const handleSaveAiResult = () => {
+    if (!aiResult) return;
+    addCustomWord({
+      word: aiResult.word,
+      partOfSpeech: aiResult.partOfSpeech,
+      ipa: aiResult.ipa,
+      meaning: aiResult.meaning || aiResult.word,
+      example: aiResult.example || undefined,
+      wordFamily: aiResult.wordFamily.length > 0 ? aiResult.wordFamily : undefined,
+    });
+    setAiSavedNotice(`บันทึกคำว่า "${aiResult.word}" เข้าคลังคำศัพท์แล้ว ✨`);
+  };
+
+  const clearSearch = () => {
+    setSearchQuery('');
+    setAiResult(null);
+    setAiError('');
+    setAiSavedNotice('');
+  };
+
+  const isAlreadyInDeck = aiResult
+    ? words.some((w) => w.word.toLowerCase() === aiResult.word.toLowerCase())
+    : false;
 
   return (
     <div className={`min-h-screen transition-all duration-300 text-[#2D3142] ${theme.bg}`}>
@@ -153,6 +222,142 @@ export function App() {
       <main className="py-5">
         {activeScreen === 'vocab' && (
           <div className="px-6 max-w-2xl mx-auto space-y-4">
+            {/* ช่องค้นหาสไตล์ดิกชันนารี + AI */}
+            <div className={`bg-white/95 border ${theme.cardBorder} rounded-2xl p-3 shadow-sm space-y-2.5`}>
+              <div className="flex flex-wrap sm:flex-nowrap items-center gap-2">
+                <div className="relative flex-1 min-w-[200px]">
+                  <span className="absolute left-3 top-1/2 -translate-y-1/2 text-sm text-gray-400">
+                    🔍
+                  </span>
+                  <input
+                    type="text"
+                    value={searchQuery}
+                    onChange={(e) => {
+                      setSearchQuery(e.target.value);
+                      setAiSavedNotice('');
+                    }}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' && searchQuery.trim()) {
+                        e.preventDefault();
+                        if (filteredWords.length === 0) {
+                          handleAiLookup();
+                        }
+                      }
+                    }}
+                    placeholder="ค้นหาคำศัพท์, ความหมาย หรือคำอ่าน IPA..."
+                    className="w-full pl-9 pr-8 py-2 text-sm border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-200"
+                  />
+                  {searchQuery && (
+                    <button
+                      type="button"
+                      onClick={clearSearch}
+                      className="absolute right-2.5 top-1/2 -translate-y-1/2 text-xs text-gray-400 hover:text-gray-700"
+                      title="ล้างคำค้น"
+                    >
+                      ✕
+                    </button>
+                  )}
+                </div>
+
+                <button
+                  type="button"
+                  onClick={handleAiLookup}
+                  disabled={!searchQuery.trim() || aiSearching}
+                  className={`px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all ${theme.accentBg} ${theme.accentText} disabled:opacity-50`}
+                >
+                  {aiSearching ? 'กำลังค้น...' : '✨ ค้นหาด้วย AI'}
+                </button>
+              </div>
+
+              {aiError && (
+                <p className="text-xs text-red-600 px-1">{aiError}</p>
+              )}
+
+              {/* การ์ดแสดงผลลัพธ์จากการค้นหาด้วย AI */}
+              {aiResult && (
+                <div className={`border ${theme.cardBorder} rounded-xl p-3.5 bg-gray-50/70 space-y-2`}>
+                  <div className="flex items-start justify-between gap-2">
+                    <div>
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className={`text-lg font-extrabold ${theme.accentText}`}>
+                          {aiResult.word}
+                        </span>
+                        <span className={`text-[11px] px-2 py-0.5 rounded-full font-semibold ${theme.accentBg} ${theme.accentText}`}>
+                          {aiResult.partOfSpeech}
+                        </span>
+                        <span className="text-[10px] px-2 py-0.5 rounded-full bg-white border border-gray-200 text-gray-500">
+                          ผลลัพธ์จาก AI
+                        </span>
+                      </div>
+                      {aiResult.ipa && (
+                        <p className="text-xs font-mono text-gray-500">{aiResult.ipa}</p>
+                      )}
+                    </div>
+
+                    <div className="flex items-center gap-1 shrink-0">
+                      <button
+                        type="button"
+                        onClick={() => audioService.speakWord(aiResult.word, 1.0)}
+                        className={`px-2.5 py-1.5 rounded-xl border text-xs font-medium ${theme.buttonBg} ${theme.accentText}`}
+                      >
+                        🔊
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => audioService.speakWord(aiResult.word, 0.6)}
+                        className="px-2.5 py-1.5 rounded-xl border border-gray-200 bg-white hover:bg-gray-100 text-xs font-medium text-gray-600"
+                      >
+                        0.6x
+                      </button>
+                    </div>
+                  </div>
+
+                  <p className="text-sm text-gray-800 font-medium">
+                    {aiResult.meaning || 'ไม่พบคำแปลภาษาไทย'}
+                  </p>
+
+                  {aiResult.example && (
+                    <p className="text-xs text-gray-600 italic">
+                      “{renderHighlightedExample(aiResult.example, aiResult.word)}”
+                    </p>
+                  )}
+
+                  {aiResult.wordFamily.length > 0 && (
+                    <p className="text-[11px] text-gray-500">
+                      <span className="font-semibold">Family:</span>{' '}
+                      {aiResult.wordFamily.join(', ')}
+                    </p>
+                  )}
+
+                  <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+                    {aiSavedNotice ? (
+                      <span className="text-xs font-semibold text-[#1E7A45]">
+                        {aiSavedNotice}
+                      </span>
+                    ) : isAlreadyInDeck ? (
+                      <span className="text-xs text-gray-500">
+                        คำนี้อยู่ในคลังคำศัพท์แล้ว
+                      </span>
+                    ) : (
+                      <span className="text-[11px] text-gray-500">
+                        ยังไม่มีคำนี้ในคลัง กดบันทึกเพื่อนำไปฝึกได้
+                      </span>
+                    )}
+
+                    {!isAlreadyInDeck && !aiSavedNotice && (
+                      <button
+                        type="button"
+                        onClick={handleSaveAiResult}
+                        className="px-3 py-1.5 rounded-xl bg-[#2D3142] text-white text-xs font-bold hover:opacity-90"
+                      >
+                        + บันทึกเข้าคลัง
+                      </button>
+                    )}
+                  </div>
+                </div>
+              )}
+            </div>
+
             <AddWordForm
               onAddWord={addCustomWord}
               cardBorder={theme.cardBorder}
@@ -162,91 +367,107 @@ export function App() {
 
             <div className="flex items-center justify-between pt-1">
               <h2 className={`text-xl font-bold ${theme.accentText}`}>
-                คลังคำศัพท์ ({words.length} คำ)
+                คลังคำศัพท์ ({filteredWords.length}
+                {searchQuery.trim() ? ` / ${words.length}` : ''} คำ)
               </h2>
               <span className={`text-xs px-3 py-1 rounded-full font-semibold ${theme.accentBg} ${theme.accentText}`}>
                 TOEIC Practice
               </span>
             </div>
 
-            {/* การ์ดคลังคำศัพท์แบบ 2 คอลัมน์ */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              {words.map((item) => {
-                const isCustom = item.id.startsWith('custom-');
-                return (
-                  <div
-                    key={item.id}
-                    className={`bg-white/95 border ${theme.cardBorder} rounded-2xl p-4 shadow-sm flex flex-col justify-between gap-3`}
-                  >
-                    <div className="space-y-1.5 min-w-0">
-                      <div className="flex items-start justify-between gap-2">
-                        <span className={`text-lg font-extrabold leading-tight ${theme.accentText}`}>
-                          {item.word}
-                        </span>
-                        <div className="flex items-center gap-1 shrink-0">
-                          {isCustom && (
-                            <span className="text-[10px] px-2 py-0.5 rounded-full bg-purple-100 text-purple-700 font-semibold">
-                              เพิ่มเอง
-                            </span>
-                          )}
-                          <span className={`text-[11px] px-2.5 py-0.5 rounded-full font-semibold ${theme.accentBg} ${theme.accentText}`}>
-                            {item.partOfSpeech}
+            {filteredWords.length === 0 ? (
+              <div className={`bg-white/90 border ${theme.cardBorder} rounded-2xl p-6 text-center space-y-2.5`}>
+                <p className="text-sm text-gray-600">
+                  ไม่พบคำว่า <strong className="text-[#2D3142]">“{searchQuery}”</strong> ในคลังคำศัพท์
+                </p>
+                <button
+                  type="button"
+                  onClick={handleAiLookup}
+                  disabled={aiSearching}
+                  className={`px-4 py-2 rounded-xl text-xs font-bold ${theme.accentBg} ${theme.accentText}`}
+                >
+                  {aiSearching ? 'กำลังค้นหา...' : `✨ ให้ AI ช่วยค้นคำว่า "${searchQuery}"`}
+                </button>
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                {filteredWords.map((item) => {
+                  const isCustom = item.id.startsWith('custom-');
+                  return (
+                    <div
+                      key={item.id}
+                      className={`bg-white/95 border ${theme.cardBorder} rounded-2xl p-4 shadow-sm flex flex-col justify-between gap-3`}
+                    >
+                      <div className="space-y-1.5 min-w-0">
+                        <div className="flex items-start justify-between gap-2">
+                          <span className={`text-lg font-extrabold leading-tight ${theme.accentText}`}>
+                            {item.word}
                           </span>
+                          <div className="flex items-center gap-1 shrink-0">
+                            {isCustom && (
+                              <span className="text-[10px] px-2 py-0.5 rounded-full bg-purple-100 text-purple-700 font-semibold">
+                                เพิ่มเอง
+                              </span>
+                            )}
+                            <span className={`text-[11px] px-2.5 py-0.5 rounded-full font-semibold ${theme.accentBg} ${theme.accentText}`}>
+                              {item.partOfSpeech}
+                            </span>
+                          </div>
                         </div>
-                      </div>
 
-                      <p className="text-sm text-gray-700 leading-snug">
-                        {item.meaning}
-                      </p>
-
-                      {item.example && (
-                        <p className="text-xs text-gray-500 italic leading-relaxed">
-                          “{renderHighlightedExample(item.example, item.word)}”
+                        <p className="text-sm text-gray-700 leading-snug">
+                          {item.meaning}
                         </p>
-                      )}
 
-                      {item.wordFamily && item.wordFamily.length > 0 && (
-                        <p className="text-[11px] text-gray-500 leading-snug">
-                          <span className="font-semibold">Family:</span>{' '}
-                          {item.wordFamily.join(', ')}
-                        </p>
-                      )}
-                    </div>
+                        {item.example && (
+                          <p className="text-xs text-gray-500 italic leading-relaxed">
+                            “{renderHighlightedExample(item.example, item.word)}”
+                          </p>
+                        )}
 
-                    <div className="pt-2 border-t border-gray-100 flex items-center justify-between gap-2">
-                      <p className="text-[11px] font-mono text-gray-500 truncate">
-                        {item.ipa || '—'}
-                      </p>
-                      <div className="flex items-center gap-1 shrink-0">
-                        <button
-                          onClick={() => audioService.speakWord(item.word, 1.0)}
-                          className={`px-2.5 py-1.5 rounded-xl border text-xs font-medium transition-colors ${theme.buttonBg} ${theme.accentText}`}
-                          title="ฟังความเร็วปกติ"
-                        >
-                          🔊
-                        </button>
-                        <button
-                          onClick={() => audioService.speakWord(item.word, 0.6)}
-                          className="px-2.5 py-1.5 rounded-xl border border-gray-200 bg-gray-50 hover:bg-gray-100 text-xs font-medium text-gray-600"
-                          title="ฟังแบบช้า"
-                        >
-                          0.6x
-                        </button>
-                        {isCustom && (
-                          <button
-                            onClick={() => deleteCustomWord(item.id)}
-                            className="px-2 py-1.5 rounded-xl border border-red-100 bg-red-50 hover:bg-red-100 text-[11px] font-medium text-red-600"
-                            title="ลบคำนี้"
-                          >
-                            ลบ
-                          </button>
+                        {item.wordFamily && item.wordFamily.length > 0 && (
+                          <p className="text-[11px] text-gray-500 leading-snug">
+                            <span className="font-semibold">Family:</span>{' '}
+                            {item.wordFamily.join(', ')}
+                          </p>
                         )}
                       </div>
+
+                      <div className="pt-2 border-t border-gray-100 flex items-center justify-between gap-2">
+                        <p className="text-[11px] font-mono text-gray-500 truncate">
+                          {item.ipa || '—'}
+                        </p>
+                        <div className="flex items-center gap-1 shrink-0">
+                          <button
+                            onClick={() => audioService.speakWord(item.word, 1.0)}
+                            className={`px-2.5 py-1.5 rounded-xl border text-xs font-medium transition-colors ${theme.buttonBg} ${theme.accentText}`}
+                            title="ฟังความเร็วปกติ"
+                          >
+                            🔊
+                          </button>
+                          <button
+                            onClick={() => audioService.speakWord(item.word, 0.6)}
+                            className="px-2.5 py-1.5 rounded-xl border border-gray-200 bg-gray-50 hover:bg-gray-100 text-xs font-medium text-gray-600"
+                            title="ฟังแบบช้า"
+                          >
+                            0.6x
+                          </button>
+                          {isCustom && (
+                            <button
+                              onClick={() => deleteCustomWord(item.id)}
+                              className="px-2 py-1.5 rounded-xl border border-red-100 bg-red-50 hover:bg-red-100 text-[11px] font-medium text-red-600"
+                              title="ลบคำนี้"
+                            >
+                              ลบ
+                            </button>
+                          )}
+                        </div>
+                      </div>
                     </div>
-                  </div>
-                );
-              })}
-            </div>
+                  );
+                })}
+              </div>
+            )}
           </div>
         )}
 
