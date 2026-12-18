@@ -1,5 +1,5 @@
 // components/FlashcardView.tsx
-import React, { useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { type Word } from '../services/vocabService';
 import { audioService } from '../services/audioService';
 
@@ -13,6 +13,93 @@ interface ParsedFamilyItem {
   word: string;
   partOfSpeech?: string;
   meaning?: string;
+}
+
+interface DeckState {
+  activeIds: string[];
+  poolIds: string[];
+  masteredIds: string[];
+  currentIndex: number;
+  loopCount: number;
+}
+
+const DECK_SIZE = 25;
+const STORAGE_KEY = 'vocab-studio-flashcard-deck-v1';
+
+function shuffleIds(ids: string[]): string[] {
+  const copy = [...ids];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+function createFreshDeck(words: Word[], loopCount = 1): DeckState {
+  const shuffled = shuffleIds(words.map((w) => w.id));
+  return {
+    activeIds: shuffled.slice(0, DECK_SIZE),
+    poolIds: shuffled.slice(DECK_SIZE),
+    masteredIds: [],
+    currentIndex: 0,
+    loopCount,
+  };
+}
+
+function syncDeckWithWords(saved: DeckState, words: Word[]): DeckState {
+  const validSet = new Set(words.map((w) => w.id));
+
+  const activeIds = saved.activeIds.filter((id) => validSet.has(id));
+  const poolIds = saved.poolIds.filter((id) => validSet.has(id));
+  const masteredIds = saved.masteredIds.filter((id) => validSet.has(id));
+
+  const seenSet = new Set([...activeIds, ...poolIds, ...masteredIds]);
+  const newIds = shuffleIds(
+    words.map((w) => w.id).filter((id) => !seenSet.has(id))
+  );
+
+  const nextPool = [...poolIds, ...newIds];
+  const nextActive = [...activeIds];
+
+  // เติมคำเข้าชุดเล่นให้ครบ 25 คำถ้ายังมีในคลังสำรอง
+  while (nextActive.length < DECK_SIZE && nextPool.length > 0) {
+    const pulled = nextPool.shift();
+    if (pulled) nextActive.push(pulled);
+  }
+
+  // ถ้าเก็บครบทุกคำแล้ว ให้เริ่มลูปใหม่
+  if (nextActive.length === 0 && nextPool.length === 0 && words.length > 0) {
+    return createFreshDeck(words, (saved.loopCount || 1) + 1);
+  }
+
+  return {
+    activeIds: nextActive,
+    poolIds: nextPool,
+    masteredIds,
+    currentIndex:
+      nextActive.length > 0 ? Math.min(saved.currentIndex || 0, nextActive.length - 1) : 0,
+    loopCount: saved.loopCount || 1,
+  };
+}
+
+function loadInitialDeck(words: Word[]): DeckState {
+  if (!words || words.length === 0) {
+    return { activeIds: [], poolIds: [], masteredIds: [], currentIndex: 0, loopCount: 1 };
+  }
+
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw) as DeckState;
+      if (parsed && Array.isArray(parsed.activeIds) && Array.isArray(parsed.poolIds)) {
+        return syncDeckWithWords(parsed, words);
+      }
+    }
+  } catch {
+    // ถ้าอ่าน localStorage ไม่ได้ ให้สร้างลูปใหม่
+  }
+
+  return createFreshDeck(words, 1);
 }
 
 function parseFamilyItem(entry: unknown): ParsedFamilyItem {
@@ -43,6 +130,7 @@ function parseFamilyItem(entry: unknown): ParsedFamilyItem {
 
   return { word: '' };
 }
+
 function renderHighlightedExample(example: string, targetWord: string) {
   const clean = targetWord.trim();
   if (!clean) return example;
@@ -60,16 +148,39 @@ function renderHighlightedExample(example: string, targetWord: string) {
     )
   );
 }
+
 export function FlashcardView({
   words,
   onMarkMastered,
   onMarkLearning,
 }: FlashcardViewProps) {
-  const [currentIndex, setCurrentIndex] = useState(0);
+  const [deck, setDeck] = useState<DeckState>(() => loadInitialDeck(words));
   const [isFlipped, setIsFlipped] = useState(false);
   const [showFamily, setShowFamily] = useState(true);
 
-  if (!words || words.length === 0) {
+  const wordMap = useMemo(() => {
+    const map = new Map<string, Word>();
+    words.forEach((w) => map.set(w.id, w));
+    return map;
+  }, [words]);
+
+  // ซิงค์เมื่อจำนวนคำศัพท์ในคลังเปลี่ยน (เช่น เพิ่มคำในไฟล์ JSON)
+  useEffect(() => {
+    if (!words || words.length === 0) return;
+    setDeck((prev) => syncDeckWithWords(prev, words));
+  }, [words]);
+
+  // บันทึกความคืบหน้าลง localStorage ทุกครั้งที่สถานะชุดคำเปลี่ยน
+  useEffect(() => {
+    if (!words || words.length === 0) return;
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(deck));
+    } catch {
+      // ข้ามกรณีพื้นที่เก็บข้อมูลเต็ม
+    }
+  }, [deck, words]);
+
+  if (!words || words.length === 0 || deck.activeIds.length === 0) {
     return (
       <div className="px-6 max-w-2xl mx-auto text-center py-12 text-gray-500">
         ยังไม่มีคำศัพท์ในคลังครับ
@@ -77,8 +188,13 @@ export function FlashcardView({
     );
   }
 
-  const safeIndex = currentIndex % words.length;
-  const currentWord = words[safeIndex];
+  const safeIndex = deck.currentIndex % deck.activeIds.length;
+  const currentId = deck.activeIds[safeIndex];
+  const currentWord = wordMap.get(currentId);
+
+  if (!currentWord) {
+    return null;
+  }
 
   const familyItems: ParsedFamilyItem[] = Array.isArray(currentWord.wordFamily)
     ? currentWord.wordFamily
@@ -88,12 +204,74 @@ export function FlashcardView({
 
   const handleNext = () => {
     setIsFlipped(false);
-    setCurrentIndex((prev) => (prev + 1) % words.length);
+    setDeck((prev) => ({
+      ...prev,
+      currentIndex: (prev.currentIndex + 1) % prev.activeIds.length,
+    }));
+  };
+
+  const handleSwap = () => {
+    if (deck.poolIds.length === 0) return;
+    setIsFlipped(false);
+    setDeck((prev) => {
+      if (prev.poolIds.length === 0) return prev;
+      const idx = prev.currentIndex % prev.activeIds.length;
+      const oldId = prev.activeIds[idx];
+      const [replacementId, ...restPool] = prev.poolIds;
+
+      const nextActive = [...prev.activeIds];
+      nextActive[idx] = replacementId;
+
+      return {
+        ...prev,
+        activeIds: nextActive,
+        poolIds: [...restPool, oldId],
+      };
+    });
   };
 
   const handleMastered = () => {
     onMarkMastered(currentWord.id);
-    handleNext();
+    setIsFlipped(false);
+
+    setDeck((prev) => {
+      const idx = prev.currentIndex % prev.activeIds.length;
+      const masteredId = prev.activeIds[idx];
+      const nextMastered = prev.masteredIds.includes(masteredId)
+        ? prev.masteredIds
+        : [...prev.masteredIds, masteredId];
+
+      const nextActive = [...prev.activeIds];
+      let nextPool = [...prev.poolIds];
+
+      if (nextPool.length > 0) {
+        const replacementId = nextPool.shift()!;
+        nextActive[idx] = replacementId;
+        return {
+          ...prev,
+          activeIds: nextActive,
+          poolIds: nextPool,
+          masteredIds: nextMastered,
+          currentIndex: idx,
+        };
+      } else {
+        // คลังสำรองหมดแล้ว ชุดปัจจุบันจะค่อย ๆ ลดลงจนเหลือ 0
+        nextActive.splice(idx, 1);
+
+        // ถ้าครบทุกคำในลูปนี้แล้ว ให้สุ่มเริ่มลูปใหม่ทันที
+        if (nextActive.length === 0) {
+          return createFreshDeck(words, prev.loopCount + 1);
+        }
+
+        return {
+          ...prev,
+          activeIds: nextActive,
+          poolIds: nextPool,
+          masteredIds: nextMastered,
+          currentIndex: idx % nextActive.length,
+        };
+      }
+    });
   };
 
   const statusLabel =
@@ -103,14 +281,21 @@ export function FlashcardView({
         ? 'Learning'
         : 'New';
 
+  const canSwap = deck.poolIds.length > 0;
+
   return (
     <div className="px-6 max-w-2xl mx-auto space-y-5">
       {/* แถบตัวนับด้านบน */}
       <div className="flex items-center justify-between text-sm text-gray-500">
         <span>
-          คำที่ {safeIndex + 1} / {words.length}
+          คำที่ {safeIndex + 1} / {deck.activeIds.length}
+          <span className="ml-2 text-xs text-gray-400">
+            (ลูปที่ {deck.loopCount})
+          </span>
         </span>
-        <span className="font-medium">{statusLabel}</span>
+        <span className="text-xs font-medium text-gray-500">
+          จำได้แล้ว {deck.masteredIds.length}/{words.length} · รอในคลัง {deck.poolIds.length}
+        </span>
       </div>
 
       {/* การ์ดคำศัพท์ */}
@@ -125,9 +310,14 @@ export function FlashcardView({
       >
         {!isFlipped ? (
           <div className="space-y-3">
-            <span className="inline-block px-3 py-0.5 rounded-full bg-gray-100 text-xs text-gray-500 font-medium">
-              {currentWord.partOfSpeech}
-            </span>
+            <div className="flex items-center justify-center gap-2">
+              <span className="inline-block px-3 py-0.5 rounded-full bg-gray-100 text-xs text-gray-500 font-medium">
+                {currentWord.partOfSpeech}
+              </span>
+              <span className="inline-block px-2.5 py-0.5 rounded-full bg-indigo-50 text-xs text-indigo-500 font-medium">
+                {statusLabel}
+              </span>
+            </div>
             <h2 className="text-4xl font-extrabold text-[#2D3142]">
               {currentWord.word}
             </h2>
@@ -221,13 +411,24 @@ export function FlashcardView({
         </div>
       )}
 
-      {/* ปุ่มจำได้แล้ว / คำถัดไป */}
-      <div className="grid grid-cols-2 gap-3">
+      {/* ปุ่มจำได้แล้ว / เปลี่ยนคำ / คำถัดไป */}
+      <div className="grid grid-cols-3 gap-3">
         <button
           onClick={handleMastered}
           className="py-3 rounded-2xl bg-[#DDFBE8] hover:bg-[#CBEFD8] text-[#1E7A45] font-bold text-sm transition-colors"
         >
           จำได้แล้ว
+        </button>
+        <button
+          onClick={handleSwap}
+          disabled={!canSwap}
+          className={`py-3 rounded-2xl border font-bold text-sm transition-colors ${
+            canSwap
+              ? 'bg-white border-gray-200 hover:bg-gray-50 text-[#2D3142]'
+              : 'bg-gray-100 border-gray-100 text-gray-400 cursor-not-allowed'
+          }`}
+        >
+          เปลี่ยนคำ
         </button>
         <button
           onClick={handleNext}
