@@ -120,21 +120,6 @@ export function App() {
   const [aiError, setAiError] = useState('');
   const [aiResult, setAiResult] = useState<(AutoFillResult & { word: string }) | null>(null);
   const [aiSavedNotice, setAiSavedNotice] = useState('');
-
-  const {
-    words,
-    quizDeck,
-    markMastered,
-    markLearning,
-    addCustomWord,
-    deleteCustomWord,
-  } = useStudyLogic();
-
-  const theme = THEMES.find((t) => t.id === themeId) || THEMES[0];
-
-  useEffect(() => {
-    localStorage.setItem('me-mates-theme', themeId);
-  }, [themeId]);
   const [username, setUsername] = useState<string>(() => {
     return localStorage.getItem('me-mates-username') || 'ผู้เรียน';
   });
@@ -142,6 +127,21 @@ export function App() {
   useEffect(() => {
     localStorage.setItem('me-mates-username', username);
   }, [username]);
+  const {
+    words,
+    quizDeck,
+    markMastered,
+    markLearning,
+    addCustomWord,
+    deleteCustomWord,
+  } = useStudyLogic(username);
+
+  const theme = THEMES.find((t) => t.id === themeId) || THEMES[0];
+
+  useEffect(() => {
+    localStorage.setItem('me-mates-theme', themeId);
+  }, [themeId]);
+
 
   const stats = useMemo(() => {
     const mastered = words.filter((w) => w.status === 'mastered').length;
