@@ -60,7 +60,7 @@ export const DARK_THEME_KEYWORDS = [
 ];
 
 export const THEMES: ThemeConfig[] = [
-  // ================= 1. WARM TONE (อุ่น ครีม ทอง พีช ส้ม ชมพู) =================
+  // ================= 1. WARM TONE =================
   {
     id: 'seraphim',
     name: 'Seraphim',
@@ -162,7 +162,7 @@ export const THEMES: ThemeConfig[] = [
     buttonBg: 'bg-[#F7ECEE] hover:bg-[#ECD6DB] border-[#DFBAC2]',
   },
 
-  // ================= 2. COOL TONE (ฟ้า เขียว มิ้นท์ ม่วง) =================
+  // ================= 2. COOL TONE =================
   {
     id: 'aether',
     name: 'Aether',
@@ -264,7 +264,7 @@ export const THEMES: ThemeConfig[] = [
     buttonBg: 'bg-[#F4EEF7] hover:bg-[#E6DAEB] border-[#D6C3DE]',
   },
 
-  // ================= 3. LIGHT & COLORFUL (สว่างกลาง / ไล่เฉด) =================
+  // ================= 3. LIGHT & COLORFUL =================
   {
     id: 'valkyrie-wing',
     name: 'Valkyrie Wing',
@@ -286,7 +286,7 @@ export const THEMES: ThemeConfig[] = [
     buttonBg: 'bg-white hover:bg-[#FAF5FF] border-[#E9D5FF]',
   },
 
-  // ================= 4. DARK TONE (เข้ม + ครีมนวล .dark-soft) =================
+  // ================= 4. DARK TONE =================
   {
     id: 'astral-throne',
     name: 'Astral Throne',
@@ -311,7 +311,7 @@ export const THEMES: ThemeConfig[] = [
   },
   {
     id: 'obsidian-cream',
-    name: 'Navy Cream',
+    name: 'Abyssal Sanctum',
     dot: 'bg-[#1E3A5F]',
     bg: 'bg-[#162B49]',
     cardBorder: 'border-[#E3D7BE]',
@@ -322,7 +322,7 @@ export const THEMES: ThemeConfig[] = [
   },
   {
     id: 'petrol-cream',
-    name: 'Petrol Cream',
+    name: 'Leviathan Tide',
     dot: 'bg-[#1F5A6E]',
     bg: 'bg-[#133845]',
     cardBorder: 'border-[#E3D7BE]',
@@ -333,7 +333,7 @@ export const THEMES: ThemeConfig[] = [
   },
   {
     id: 'forest-sage',
-    name: 'Pine Cream',
+    name: 'Verdant Crypt',
     dot: 'bg-[#1F4E3D]',
     bg: 'bg-[#143328]',
     cardBorder: 'border-[#E3D7BE]',
@@ -342,9 +342,9 @@ export const THEMES: ThemeConfig[] = [
     buttonBg: 'bg-[#FBF7EE] hover:bg-[#F4EDE0] border-[#E3D7BE]',
     isDark: true,
   },
-    {
+  {
     id: 'midnight-amber',
-    name: 'Espresso Cream',
+    name: 'Relic Hearth',
     dot: 'bg-[#5C3A21]',
     bg: 'bg-[#3B2414]',
     cardBorder: 'border-[#E3D7BE]',
@@ -352,9 +352,10 @@ export const THEMES: ThemeConfig[] = [
     accentText: 'text-[#5C3A21]',
     buttonBg: 'bg-[#FBF7EE] hover:bg-[#F4EDE0] border-[#E3D7BE]',
     isDark: true,
-  },  {
+  },
+  {
     id: 'burgundy-cream',
-    name: 'Burgundy Cream',
+    name: 'Crimson Chalice',
     dot: 'bg-[#6D283A]',
     bg: 'bg-[#461724]',
     cardBorder: 'border-[#E3D7BE]',
@@ -364,17 +365,17 @@ export const THEMES: ThemeConfig[] = [
     isDark: true,
   },
   {
-    id: 'petrol-cream',
-    name: 'Petrol Cream',
-    dot: 'bg-[#1F5A6E]',
-    bg: 'bg-[#133845]',
+    id: 'plum-dusk',
+    name: 'Nocturne Velvet',
+    dot: 'bg-[#4A2C63]',
+    bg: 'bg-[#2F1B42]',
     cardBorder: 'border-[#E3D7BE]',
     accentBg: 'bg-[#F4EDE0]',
-    accentText: 'text-[#1F5A6E]',
+    accentText: 'text-[#4A2C63]',
     buttonBg: 'bg-[#FBF7EE] hover:bg-[#F4EDE0] border-[#E3D7BE]',
     isDark: true,
   },
-  ];
+];
 
 export function getThemeById(themeId: string): ThemeConfig {
   return THEMES.find((t) => t.id === themeId) ?? THEMES[0];
