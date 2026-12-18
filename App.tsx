@@ -5,14 +5,16 @@ import { FlashcardView } from './components/FlashcardView';
 import { QuizView } from './components/QuizView';
 import { AddWordForm } from './components/AddWordForm';
 import { IpaGuideView } from './components/IpaGuideView';
+import { TenseGuideView } from './components/TenseGuideView';
 import { useStudyLogic } from './hooks/useStudyLogic';
 import { audioService } from './services/audioService';
+import { vocabService } from './services/vocabService';
 import {
   wordHelperService,
   type AutoFillResult,
 } from './services/wordHelperService';
 
-type ScreenMode = 'vocab' | 'flashcard' | 'quiz' | 'ipa';
+type ScreenMode = 'vocab' | 'flashcard' | 'quiz' | 'ipa' | 'tense';
 type ThemeId = 'cream' | 'sakura' | 'lavender' | 'mint' | 'sky' | 'unicorn';
 
 interface ThemeConfig {
@@ -129,13 +131,20 @@ export function App() {
   }, [username]);
   const {
     words,
-    quizDeck,
     markMastered,
     markLearning,
     addCustomWord,
     deleteCustomWord,
   } = useStudyLogic(username);
+const masteredWords = useMemo(
+    () => words.filter((w) => w.status === 'mastered'),
+    [words]
+  );
 
+  const masteredQuizDeck = useMemo(
+    () => vocabService.getQuizDeck(masteredWords, words),
+    [masteredWords, words]
+  );
   const theme = THEMES.find((t) => t.id === themeId) || THEMES[0];
 
   useEffect(() => {
@@ -481,10 +490,37 @@ export function App() {
           />
         )}
 
-        {activeScreen === 'quiz' && <QuizView questions={quizDeck} />}
+     {activeScreen === 'quiz' &&
+          (masteredQuizDeck.length > 0 ? (
+            <QuizView questions={masteredQuizDeck} />
+          ) : (
+            <div className="px-6 max-w-2xl mx-auto py-12 text-center space-y-3">
+              <p className="text-base font-bold text-[#2D3142]">
+                ยังไม่มีคำศัพท์ที่จำได้แล้ว
+              </p>
+              <p className="text-sm text-gray-500">
+                ลองไปฝึกในหน้าแฟลชการ์ดแล้วกด “จำได้แล้ว” ก่อนนะครับ แล้วคำเหล่านั้นจะมาออกในควิซนี้
+              </p>
+              <button
+                type="button"
+                onClick={() => setActiveScreen('flashcard')}
+                className="px-4 py-2 rounded-xl bg-[#2D3142] text-white text-sm font-bold hover:opacity-90"
+              >
+                ไปหน้าแฟลชการ์ด
+              </button>
+            </div>
+          ))}
 
         {activeScreen === 'ipa' && (
           <IpaGuideView
+            cardBorder={theme.cardBorder}
+            accentBg={theme.accentBg}
+            accentText={theme.accentText}
+            buttonBg={theme.buttonBg}
+          />
+        )}
+        {activeScreen === 'tense' && (
+          <TenseGuideView
             cardBorder={theme.cardBorder}
             accentBg={theme.accentBg}
             accentText={theme.accentText}
