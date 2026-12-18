@@ -6,10 +6,10 @@ import { QuizView } from './components/QuizView';
 import { AddWordForm } from './components/AddWordForm';
 import { IpaGuideView } from './components/IpaGuideView';
 import { TenseGuideView } from './components/TenseGuideView';
+import { HomeView } from './components/HomeView';
 import { useStudyLogic } from './hooks/useStudyLogic';
 import { audioService } from './services/audioService';
 import { vocabService } from './services/vocabService';
-import { HomeView } from './components/HomeView';
 import {
   wordHelperService,
   type AutoFillResult,
@@ -205,20 +205,15 @@ export function App() {
       />
 
       <main className="py-5">
-      {activeScreen === 'home' && (
-  <HomeView
-    username={username}
-    words={words}
-    stats={stats}
-    darkMode={darkMode}
-    theme={theme}
-    onNavigate={(screen) => setActiveScreen(screen)}
-  />
-)}
-                </button>
-              </div>
-            </div>
-          </div>
+        {activeScreen === 'home' && (
+          <HomeView
+            username={username}
+            words={words}
+            stats={stats}
+            darkMode={darkMode}
+            theme={theme}
+            onNavigate={(screen) => setActiveScreen(screen)}
+          />
         )}
 
         {activeScreen === 'vocab' && (
