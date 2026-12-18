@@ -3,13 +3,14 @@ import React, { useMemo, useState } from 'react';
 import { ANGEL_GAMES, type AngelGameId, type QuizQuestionItem } from '../types/game';
 import { audioService } from '../services/audioService';
 import { FeatherLinkGame } from './games/FeatherLinkGame';
+import { GlyphForgeGame } from './games/GlyphForgeGame';
 
 interface QuizViewProps {
   questions?: QuizQuestionItem[];
   onGoFlashcard?: () => void;
 }
 
-const READY_GAMES: AngelGameId[] = ['seraph-pick', 'feather-link'];
+const READY_GAMES: AngelGameId[] = ['seraph-pick', 'feather-link', 'glyph-forge'];
 
 function shuffleArray<T>(items: T[]): T[] {
   const copy = [...items];
@@ -129,7 +130,7 @@ export function QuizView({ questions, onGoFlashcard }: QuizViewProps) {
           </span>
           <h2 className="text-xl font-extrabold text-[#2D3142]">เลือกโหมดเกม</h2>
           <p className="text-xs text-gray-500">
-            เปิดเล่นแล้ว 2 โหมด (Seraph Pick, Feather Link) · พร้อมเล่น {normalizedPool.length} คำ
+            เปิดเล่นแล้ว 3 โหมด (Seraph Pick, Feather Link, Glyph Forge) · พร้อมเล่น {normalizedPool.length} คำ
           </p>
         </div>
 
@@ -191,6 +192,13 @@ export function QuizView({ questions, onGoFlashcard }: QuizViewProps) {
 
       {selectedGame === 'feather-link' ? (
         <FeatherLinkGame
+          key={roundSeed}
+          questions={normalizedPool}
+          onGoFlashcard={onGoFlashcard}
+          onBackHub={() => setSelectedGame(null)}
+        />
+      ) : selectedGame === 'glyph-forge' ? (
+        <GlyphForgeGame
           key={roundSeed}
           questions={normalizedPool}
           onGoFlashcard={onGoFlashcard}
