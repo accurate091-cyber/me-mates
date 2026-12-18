@@ -16,5 +16,1787 @@
     "meaning": "รายไตรมาส (ทุก 3 เดือน)",
     "example": "We will publish the quarterly financial report next Friday.",
     "wordFamily": ["quarter (n.)"]
+  },
+  {
+    "id": "203",
+    "word": "abundant",
+    "partOfSpeech": "adj.",
+    "ipa": "/əˈbʌn.dənt/",
+    "meaning": "อุดมสมบูรณ์, มีมากมาย",
+    "example": "The region is known for its abundant supply of natural resources.",
+    "wordFamily": ["abundance (n.)", "abundantly (adv.)"]
+  },
+  {
+    "id": "204",
+    "word": "accurate",
+    "partOfSpeech": "adj.",
+    "ipa": "/ˈæk.jʊ.rət/",
+    "meaning": "ถูกต้อง, แม่นยำ",
+    "example": "Please ensure that all figures in the financial report are accurate.",
+    "wordFamily": ["accuracy (n.)", "accurately (adv.)"]
+  },
+  {
+    "id": "205",
+    "word": "adequate",
+    "partOfSpeech": "adj.",
+    "ipa": "/ˈæd.ɪ.kwət/",
+    "meaning": "เพียงพอ, เหมาะสม",
+    "example": "The warehouse has adequate space to store the upcoming shipment.",
+    "wordFamily": ["adequately (adv.)", "adequacy (n.)"]
+  },
+  {
+    "id": "206",
+    "word": "adjourn",
+    "partOfSpeech": "v.",
+    "ipa": "/əˈdʒɜːn/",
+    "meaning": "ปิดประชุมชั่วคราว, เลื่อนการประชุม",
+    "example": "The chairperson decided to adjourn the meeting until tomorrow morning.",
+    "wordFamily": ["adjournment (n.)"]
+  },
+  {
+    "id": "207",
+    "word": "advocate",
+    "partOfSpeech": "v.",
+    "ipa": "/ˈæd.və.keɪt/",
+    "meaning": "สนับสนุน, เรียกร้อง",
+    "example": "The consultant strongly advocates adopting a paperless office system.",
+    "wordFamily": ["advocacy (n.)"]
+  },
+  {
+    "id": "208",
+    "word": "affiliate",
+    "partOfSpeech": "n.",
+    "ipa": "/əˈfɪl.i.ət/",
+    "meaning": "บริษัทในเครือ, พันธมิตร",
+    "example": "Our Bangkok office works closely with our affiliate in Singapore.",
+    "wordFamily": ["affiliated (adj.)", "affiliation (n.)"]
+  },
+  {
+    "id": "209",
+    "word": "aggregate",
+    "partOfSpeech": "adj.",
+    "ipa": "/ˈæɡ.rɪ.ɡət/",
+    "meaning": "โดยรวม, รวมทั้งหมด",
+    "example": "The aggregate cost of the renovation exceeded our initial estimate.",
+    "wordFamily": ["aggregation (n.)"]
+  },
+  {
+    "id": "210",
+    "word": "align",
+    "partOfSpeech": "v.",
+    "ipa": "/əˈlaɪn/",
+    "meaning": "จัดให้สอดคล้องกัน, ปรับให้ตรงกัน",
+    "example": "All departmental goals should align with the company's annual strategy.",
+    "wordFamily": ["alignment (n.)", "aligned (adj.)"]
+  },
+  {
+    "id": "211",
+    "word": "alleviate",
+    "partOfSpeech": "v.",
+    "ipa": "/əˈliː.vi.eɪt/",
+    "meaning": "บรรเทา, ทำให้เบาลง",
+    "example": "Hiring temporary staff will help alleviate the heavy seasonal workload.",
+    "wordFamily": ["alleviation (n.)"]
+  },
+  {
+    "id": "212",
+    "word": "ambitious",
+    "partOfSpeech": "adj.",
+    "ipa": "/æmˈbɪʃ.əs/",
+    "meaning": "ทะเยอทะยาน, ตั้งเป้าไว้สูง",
+    "example": "The company set an ambitious sales target for the third quarter.",
+    "wordFamily": ["ambition (n.)", "ambitiously (adv.)"]
+  },
+  {
+    "id": "213",
+    "word": "ample",
+    "partOfSpeech": "adj.",
+    "ipa": "/ˈæm.pəl/",
+    "meaning": "เหลือเฟือ, มากพอ",
+    "example": "Please arrive early to allow ample time for parking and registration.",
+    "wordFamily": ["amply (adv.)"]
+  },
+  {
+    "id": "214",
+    "word": "apparel",
+    "partOfSpeech": "n.",
+    "ipa": "/əˈpær.əl/",
+    "meaning": "เครื่องแต่งกาย, เสื้อผ้า",
+    "example": "The retail chain specializes in affordable outdoor apparel.",
+    "wordFamily": []
+  },
+  {
+    "id": "215",
+    "word": "appliance",
+    "partOfSpeech": "n.",
+    "ipa": "/əˈplaɪ.əns/",
+    "meaning": "เครื่องใช้ไฟฟ้า",
+    "example": "Every kitchen appliance sold in this store includes a one-year warranty.",
+    "wordFamily": ["appliances (n.)"]
+  },
+  {
+    "id": "216",
+    "word": "appoint",
+    "partOfSpeech": "v.",
+    "ipa": "/əˈpɔɪnt/",
+    "meaning": "แต่งตั้ง, มอบหมายตำแหน่ง",
+    "example": "The board voted to appoint Ms. Park as the new finance director.",
+    "wordFamily": ["appointment (n.)", "appointed (adj.)"]
+  },
+  {
+    "id": "217",
+    "word": "appreciate",
+    "partOfSpeech": "v.",
+    "ipa": "/əˈpriː.ʃi.eɪt/",
+    "meaning": "ซาบซึ้ง, ขอบคุณอย่างยิ่ง",
+    "example": "We truly appreciate your prompt payment of the overdue invoice.",
+    "wordFamily": ["appreciation (n.)", "appreciative (adj.)"]
+  },
+  {
+    "id": "218",
+    "word": "approximate",
+    "partOfSpeech": "adj.",
+    "ipa": "/əˈprɒk.sɪ.mət/",
+    "meaning": "โดยประมาณ, คร่าว ๆ",
+    "example": "The approximate travel time between the two branches is two hours.",
+    "wordFamily": ["approximately (adv.)", "approximation (n.)"]
+  },
+  {
+    "id": "219",
+    "word": "archive",
+    "partOfSpeech": "v.",
+    "ipa": "/ˈɑː.kaɪv/",
+    "meaning": "จัดเก็บเข้าคลังเอกสาร",
+    "example": "Accounting staff must archive all tax receipts for at least five years.",
+    "wordFamily": ["archives (n.)", "archivist (n.)"]
+  },
+  {
+    "id": "220",
+    "word": "array",
+    "partOfSpeech": "n.",
+    "ipa": "/əˈreɪ/",
+    "meaning": "หลากหลาย, ชุดใหญ่ที่เรียงราย",
+    "example": "The conference offers a wide array of workshops for professionals.",
+    "wordFamily": []
+  },
+  {
+    "id": "221",
+    "word": "asset",
+    "partOfSpeech": "n.",
+    "ipa": "/ˈæs.et/",
+    "meaning": "ทรัพย์สิน, สิ่งที่มีคุณค่าต่อองค์กร",
+    "example": "Her fluency in three languages is a major asset to the sales team.",
+    "wordFamily": ["assets (n.)"]
+  },
+  {
+    "id": "222",
+    "word": "attribute",
+    "partOfSpeech": "v.",
+    "ipa": "/əˈtrɪb.juːt/",
+    "meaning": "ระบุว่าเป็นผลมาจาก, ให้เครดิตกับ",
+    "example": "Management attributed the surge in profits to the new online store.",
+    "wordFamily": ["attribution (n.)"]
+  },
+  {
+    "id": "223",
+    "word": "authentic",
+    "partOfSpeech": "adj.",
+    "ipa": "/ɔːˈθen.tɪk/",
+    "meaning": "ของแท้, ต้นตำรับ",
+    "example": "The restaurant is famous for serving authentic regional dishes.",
+    "wordFamily": ["authenticity (n.)", "authentically (adv.)"]
+  },
+  {
+    "id": "224",
+    "word": "banquet",
+    "partOfSpeech": "n.",
+    "ipa": "/ˈbæŋ.kwɪt/",
+    "meaning": "งานเลี้ยงรับรองอย่างเป็นทางการ",
+    "example": "The annual awards banquet will take place in the grand ballroom.",
+    "wordFamily": ["banquets (n.)"]
+  },
+  {
+    "id": "225",
+    "word": "beverage",
+    "partOfSpeech": "n.",
+    "ipa": "/ˈbev.ər.ɪdʒ/",
+    "meaning": "เครื่องดื่ม",
+    "example": "Complimentary hot and cold beverages will be provided during the break.",
+    "wordFamily": ["beverages (n.)"]
+  },
+  {
+    "id": "226",
+    "word": "bid",
+    "partOfSpeech": "n.",
+    "ipa": "/bɪd/",
+    "meaning": "การเสนอราคาประมูล",
+    "example": "Our company submitted the lowest bid for the municipal road project.",
+    "wordFamily": ["bidder (n.)", "bidding (n.)"]
+  },
+  {
+    "id": "227",
+    "word": "billing",
+    "partOfSpeech": "n.",
+    "ipa": "/ˈbɪl.ɪŋ/",
+    "meaning": "การออกใบแจ้งหนี้, การเรียกเก็บเงิน",
+    "example": "Please contact our billing department if you notice an error on your statement.",
+    "wordFamily": ["bill (n./v.)"]
+  },
+  {
+    "id": "228",
+    "word": "blueprint",
+    "partOfSpeech": "n.",
+    "ipa": "/ˈbluː.prɪnt/",
+    "meaning": "พิมพ์เขียว, แผนงานต้นแบบ",
+    "example": "The architects presented the final blueprint for the new factory.",
+    "wordFamily": ["blueprints (n.)"]
+  },
+  {
+    "id": "229",
+    "word": "board",
+    "partOfSpeech": "n.",
+    "ipa": "/bɔːd/",
+    "meaning": "คณะกรรมการบริหาร",
+    "example": "The board of directors will meet next Tuesday to approve the merger.",
+    "wordFamily": []
+  },
+  {
+    "id": "230",
+    "word": "bonus",
+    "partOfSpeech": "n.",
+    "ipa": "/ˈbəʊ.nəs/",
+    "meaning": "เงินโบนัส, เงินรางวัลพิเศษ",
+    "example": "Employees who exceed their targets will receive a year-end bonus.",
+    "wordFamily": ["bonuses (n.)"]
+  },
+  {
+    "id": "231",
+    "word": "brief",
+    "partOfSpeech": "adj.",
+    "ipa": "/briːf/",
+    "meaning": "สั้น ๆ, กระชับ",
+    "example": "The director gave a brief overview of next year's expansion plans.",
+    "wordFamily": ["briefly (adv.)", "briefing (n.)"]
+  },
+  {
+    "id": "232",
+    "word": "bulletin",
+    "partOfSpeech": "n.",
+    "ipa": "/ˈbʊl.ə.tɪn/",
+    "meaning": "ประกาศข่าวสาร, จุลสาร",
+    "example": "Updated holiday hours are posted on the office bulletin board.",
+    "wordFamily": ["bulletins (n.)"]
+  },
+  {
+    "id": "233",
+    "word": "calculate",
+    "partOfSpeech": "v.",
+    "ipa": "/ˈkæl.kjʊ.leɪt/",
+    "meaning": "คำนวณ",
+    "example": "Use the spreadsheet to calculate the total shipping expenses.",
+    "wordFamily": ["calculation (n.)", "calculator (n.)"]
+  },
+  {
+    "id": "234",
+    "word": "campaign",
+    "partOfSpeech": "n.",
+    "ipa": "/kæmˈpeɪn/",
+    "meaning": "แคมเปญ, การรณรงค์โฆษณา",
+    "example": "The new social media campaign significantly boosted brand awareness.",
+    "wordFamily": ["campaigns (n.)"]
+  },
+  {
+    "id": "235",
+    "word": "capacity",
+    "partOfSpeech": "n.",
+    "ipa": "/kəˈpæs.ə.ti/",
+    "meaning": "ความจุ, กำลังการผลิต",
+    "example": "The main auditorium has a seating capacity of 500 guests.",
+    "wordFamily": ["capacities (n.)"]
+  },
+  {
+    "id": "236",
+    "word": "carrier",
+    "partOfSpeech": "n.",
+    "ipa": "/ˈkær.i.ər/",
+    "meaning": "บริษัทขนส่ง, ผู้ให้บริการ",
+    "example": "We switched to a faster shipping carrier for international deliveries.",
+    "wordFamily": ["carriers (n.)"]
+  },
+  {
+    "id": "237",
+    "word": "catalog",
+    "partOfSpeech": "n.",
+    "ipa": "/ˈkæt.əl.ɒɡ/",
+    "meaning": "แค็ตตาล็อก, รายการสินค้า",
+    "example": "Browse our online catalog to view the latest office furniture.",
+    "wordFamily": ["cataloged (adj.)"]
+  },
+  {
+    "id": "238",
+    "word": "cater",
+    "partOfSpeech": "v.",
+    "ipa": "/ˈkeɪ.tər/",
+    "meaning": "จัดเลี้ยงอาหาร, ตอบสนองความต้องการ",
+    "example": "A local restaurant will cater the lunch for our training seminar.",
+    "wordFamily": ["catering (n.)", "caterer (n.)"]
+  },
+  {
+    "id": "239",
+    "word": "certify",
+    "partOfSpeech": "v.",
+    "ipa": "/ˈsɜː.tɪ.faɪ/",
+    "meaning": "รับรอง, ออกใบรับรองให้",
+    "example": "An independent agency will certify that our products meet safety norms.",
+    "wordFamily": ["certificate (n.)", "certification (n.)", "certified (adj.)"]
+  },
+  {
+    "id": "240",
+    "word": "challenge",
+    "partOfSpeech": "n.",
+    "ipa": "/ˈtʃæl.ɪndʒ/",
+    "meaning": "ความท้าทาย, อุปสรรค",
+    "example": "Reducing production waste remains our biggest challenge this year.",
+    "wordFamily": ["challenging (adj.)"]
+  },
+  {
+    "id": "241",
+    "word": "characteristic",
+    "partOfSpeech": "n.",
+    "ipa": "/ˌkær.ək.təˈrɪs.tɪk/",
+    "meaning": "ลักษณะเฉพาะ, คุณสมบัติเด่น",
+    "example": "Durability is a key characteristic of this industrial coating.",
+    "wordFamily": ["characteristically (adv.)"]
+  },
+  {
+    "id": "242",
+    "word": "charity",
+    "partOfSpeech": "n.",
+    "ipa": "/ˈtʃær.ə.ti/",
+    "meaning": "การกุศล, องค์กรการกุศล",
+    "example": "A portion of ticket sales will be donated to a local charity.",
+    "wordFamily": ["charitable (adj.)"]
+  },
+  {
+    "id": "243",
+    "word": "clause",
+    "partOfSpeech": "n.",
+    "ipa": "/klɔːz/",
+    "meaning": "ข้อตกลงย่อยในสัญญา",
+    "example": "Our legal team reviewed every clause before signing the lease.",
+    "wordFamily": ["clauses (n.)"]
+  },
+  {
+    "id": "244",
+    "word": "clearance",
+    "partOfSpeech": "n.",
+    "ipa": "/ˈklɪə.rəns/",
+    "meaning": "การลดราคาล้างสต็อก, การอนุญาตผ่านด่าน",
+    "example": "All winter coats are marked down 40 percent during the clearance sale.",
+    "wordFamily": ["clear (v./adj.)"]
+  },
+  {
+    "id": "245",
+    "word": "clientele",
+    "partOfSpeech": "n.",
+    "ipa": "/ˌkliː.ɒnˈtel/",
+    "meaning": "กลุ่มลูกค้าประจำ",
+    "example": "The boutique hotel attracts an international business clientele.",
+    "wordFamily": []
+  },
+  {
+    "id": "246",
+    "word": "closure",
+    "partOfSpeech": "n.",
+    "ipa": "/ˈkləʊ.ʒər/",
+    "meaning": "การปิดกิจการ, การปิดให้บริการ",
+    "example": "Management apologized for the temporary closure of the main lobby.",
+    "wordFamily": ["close (v.)"]
+  },
+  {
+    "id": "247",
+    "word": "coincide",
+    "partOfSpeech": "v.",
+    "ipa": "/ˌkəʊ.ɪnˈsaɪd/",
+    "meaning": "เกิดขึ้นพร้อมกัน, ตรงกัน",
+    "example": "The product launch will coincide with the annual trade fair.",
+    "wordFamily": ["coincidence (n.)", "coincidental (adj.)"]
+  },
+  {
+    "id": "248",
+    "word": "commission",
+    "partOfSpeech": "n.",
+    "ipa": "/kəˈmɪʃ.ən/",
+    "meaning": "ค่านายหน้า, ค่าคอมมิชชัน",
+    "example": "Sales representatives earn a base salary plus a five percent commission.",
+    "wordFamily": ["commissioned (adj.)"]
+  },
+  {
+    "id": "249",
+    "word": "commodity",
+    "partOfSpeech": "n.",
+    "ipa": "/kəˈmɒd.ə.ti/",
+    "meaning": "สินค้าโภคภัณฑ์, วัตถุดิบ",
+    "example": "Fluctuations in commodity prices directly affect manufacturing costs.",
+    "wordFamily": ["commodities (n.)"]
+  },
+  {
+    "id": "250",
+    "word": "compile",
+    "partOfSpeech": "v.",
+    "ipa": "/kəmˈpaɪl/",
+    "meaning": "รวบรวมและจัดทำ (ข้อมูล/รายงาน)",
+    "example": "Please compile the monthly attendance records before Friday noon.",
+    "wordFamily": ["compilation (n.)"]
+ },
+  {
+    "id": "251",
+    "word": "complement",
+    "partOfSpeech": "v.",
+    "ipa": "/ˈkɒm.plɪ.ment/",
+    "meaning": "เสริมให้สมบูรณ์, เข้ากันได้ดีกับ",
+    "example": "The new mobile app complements our existing desktop software.",
+    "wordFamily": ["complementary (adj.)"]
+  },
+  {
+    "id": "252",
+    "word": "compromise",
+    "partOfSpeech": "n.",
+    "ipa": "/ˈkɒm.prə.maɪz/",
+    "meaning": "การประนีประนอม, ข้อตกลงร่วมกัน",
+    "example": "After hours of negotiation, both sides reached a fair compromise.",
+    "wordFamily": ["compromised (adj.)"]
+  },
+  {
+    "id": "253",
+    "word": "concede",
+    "partOfSpeech": "v.",
+    "ipa": "/kənˈsiːd/",
+    "meaning": "ยอมรับ (ความจริง/ข้อผิดพลาด), ยอมจำนน",
+    "example": "The vendor conceded that the delay was caused by a packaging error.",
+    "wordFamily": ["concession (n.)"]
+  },
+  {
+    "id": "254",
+    "word": "concise",
+    "partOfSpeech": "adj.",
+    "ipa": "/kənˈsaɪs/",
+    "meaning": "กระชับ, สั้นแต่ได้ใจความ",
+    "example": "Please keep your executive summary clear and concise.",
+    "wordFamily": ["concisely (adv.)", "conciseness (n.)"]
+  },
+  {
+    "id": "255",
+    "word": "concur",
+    "partOfSpeech": "v.",
+    "ipa": "/kənˈkɜːr/",
+    "meaning": "เห็นพ้องต้องกัน, เห็นด้วย",
+    "example": "The finance director concurred with the committee's recommendation.",
+    "wordFamily": ["concurrence (n.)", "concurrent (adj.)"]
+  },
+  {
+    "id": "256",
+    "word": "conditional",
+    "partOfSpeech": "adj.",
+    "ipa": "/kənˈdɪʃ.ən.əl/",
+    "meaning": "ที่มีเงื่อนไข",
+    "example": "The job offer is conditional upon passing a background check.",
+    "wordFamily": ["condition (n.)", "conditionally (adv.)"]
+  },
+  {
+    "id": "257",
+    "word": "conference",
+    "partOfSpeech": "n.",
+    "ipa": "/ˈkɒn.fər.əns/",
+    "meaning": "การประชุมวิชาการ, การสัมมนาใหญ่",
+    "example": "More than 400 delegates attended the international trade conference.",
+    "wordFamily": ["confer (v.)"]
+  },
+  {
+    "id": "258",
+    "word": "confident",
+    "partOfSpeech": "adj.",
+    "ipa": "/ˈkɒn.fɪ.dənt/",
+    "meaning": "มั่นใจ",
+    "example": "We are confident that the updated product will exceed expectations.",
+    "wordFamily": ["confidence (n.)", "confidently (adv.)"]
+  },
+  {
+    "id": "259",
+    "word": "congestion",
+    "partOfSpeech": "n.",
+    "ipa": "/kənˈdʒes.tʃən/",
+    "meaning": "ความแออัด, การจราจรติดขัด",
+    "example": "Delivery trucks should avoid the city center during peak traffic congestion.",
+    "wordFamily": ["congested (adj.)"]
+  },
+  {
+    "id": "260",
+    "word": "consequence",
+    "partOfSpeech": "n.",
+    "ipa": "/ˈkɒn.sɪ.kwəns/",
+    "meaning": "ผลที่ตามมา, ผลลัพธ์",
+    "example": "Failing to follow safety procedures can have serious consequences.",
+    "wordFamily": ["consequent (adj.)", "consequently (adv.)"]
+  },
+  {
+    "id": "261",
+    "word": "conservative",
+    "partOfSpeech": "adj.",
+    "ipa": "/kənˈsɜː.və.tɪv/",
+    "meaning": "อนุรักษนิยม, ระมัดระวัง (เช่น การประเมินตัวเลขต่ำไว้ก่อน)",
+    "example": "The accountant provided a conservative estimate for next year's revenue.",
+    "wordFamily": ["conservatively (adv.)"]
+  },
+  {
+    "id": "262",
+    "word": "consider",
+    "partOfSpeech": "v.",
+    "ipa": "/kənˈsɪd.ər/",
+    "meaning": "พิจารณา, คำนึงถึง",
+    "example": "Please consider all candidates carefully before making a final decision.",
+    "wordFamily": ["consideration (n.)", "considerable (adj.)"]
+  },
+  {
+    "id": "263",
+    "word": "consignment",
+    "partOfSpeech": "n.",
+    "ipa": "/kənˈsaɪn.mənt/",
+    "meaning": "สินค้าที่ฝากขาย, การจัดส่งสินค้าล็อตใหญ่",
+    "example": "The latest consignment of raw materials cleared customs yesterday.",
+    "wordFamily": ["consign (v.)"]
+  },
+  {
+    "id": "264",
+    "word": "construct",
+    "partOfSpeech": "v.",
+    "ipa": "/kənˈstrʌkt/",
+    "meaning": "ก่อสร้าง, สร้างขึ้น",
+    "example": "The city plans to construct a new pedestrian bridge near the station.",
+    "wordFamily": ["construction (n.)", "constructive (adj.)"]
+  },
+  {
+    "id": "265",
+    "word": "consumer",
+    "partOfSpeech": "n.",
+    "ipa": "/kənˈsjuː.mər/",
+    "meaning": "ผู้บริโภค",
+    "example": "Recent surveys show growing consumer demand for eco-friendly packaging.",
+    "wordFamily": ["consume (v.)", "consumption (n.)"]
+  },
+  {
+    "id": "266",
+    "word": "contaminate",
+    "partOfSpeech": "v.",
+    "ipa": "/kənˈtæm.ɪ.neɪt/",
+    "meaning": "ทำให้ปนเปื้อน",
+    "example": "Improper storage can contaminate sensitive chemical ingredients.",
+    "wordFamily": ["contamination (n.)", "contaminated (adj.)"]
+  },
+  {
+    "id": "267",
+    "word": "contingency",
+    "partOfSpeech": "n.",
+    "ipa": "/kənˈtɪn.dʒən.si/",
+    "meaning": "แผนสำรอง, เหตุการณ์ฉุกเฉินที่อาจเกิดขึ้น",
+    "example": "Management prepared a contingency plan in case of power outages.",
+    "wordFamily": ["contingent (adj.)"]
+  },
+  {
+    "id": "268",
+    "word": "contract",
+    "partOfSpeech": "n.",
+    "ipa": "/ˈkɒn.trækt/",
+    "meaning": "สัญญา, ข้อตกลงทางกฎหมาย",
+    "example": "Both firms signed a three-year maintenance contract yesterday.",
+    "wordFamily": ["contractor (n.)", "contractual (adj.)"]
+  },
+  {
+    "id": "269",
+    "word": "controversy",
+    "partOfSpeech": "n.",
+    "ipa": "/ˈkɒn.trə.vɜː.si/",
+    "meaning": "ข้อโต้แย้ง, ประเด็นที่ถกเถียงกัน",
+    "example": "The proposed parking fee increase sparked considerable controversy.",
+    "wordFamily": ["controversial (adj.)"]
+  },
+  {
+    "id": "270",
+    "word": "convention",
+    "partOfSpeech": "n.",
+    "ipa": "/kənˈven.ʃən/",
+    "meaning": "งานประชุมใหญ่, ธรรมเนียมปฏิบัติ",
+    "example": "The annual electronics convention will be hosted in Osaka this autumn.",
+    "wordFamily": ["conventional (adj.)"]
+  },
+  {
+    "id": "271",
+    "word": "convert",
+    "partOfSpeech": "v.",
+    "ipa": "/kənˈvɜːt/",
+    "meaning": "แปลง, เปลี่ยนรูปแบบ",
+    "example": "We converted the old storage room into a bright training center.",
+    "wordFamily": ["conversion (n.)", "convertible (adj.)"]
+  },
+  {
+    "id": "272",
+    "word": "convey",
+    "partOfSpeech": "v.",
+    "ipa": "/kənˈveɪ/",
+    "meaning": "สื่อสาร, ถ่ายทอด (ข้อความ/ความรู้สึก)",
+    "example": "Please convey my apologies to the client for the delayed reply.",
+    "wordFamily": []
+  },
+  {
+    "id": "273",
+    "word": "convince",
+    "partOfSpeech": "v.",
+    "ipa": "/kənˈvɪns/",
+    "meaning": "ทำให้เชื่อ, โน้มน้าวใจ",
+    "example": "The data convinced the investors to fund the second phase of the project.",
+    "wordFamily": ["convincing (adj.)", "convinced (adj.)"]
+  },
+  {
+    "id": "274",
+    "word": "cooperate",
+    "partOfSpeech": "v.",
+    "ipa": "/kəʊˈɒp.ər.eɪt/",
+    "meaning": "ให้ความร่วมมือ",
+    "example": "All departments must cooperate closely during the annual audit.",
+    "wordFamily": ["cooperation (n.)", "cooperative (adj.)"]
+  },
+  {
+    "id": "275",
+    "word": "corporate",
+    "partOfSpeech": "adj.",
+    "ipa": "/ˈkɔː.pər.ət/",
+    "meaning": "เกี่ยวกับองค์กร/บริษัทใหญ่",
+    "example": "The firm is updating its corporate travel policy effective next month.",
+    "wordFamily": ["corporation (n.)"]
+  },
+  {
+    "id": "276",
+    "word": "correspond",
+    "partOfSpeech": "v.",
+    "ipa": "/ˌkɒr.ɪˈspɒnd/",
+    "meaning": "ติดต่อทางจดหมาย/อีเมล, สอดคล้องกัน",
+    "example": "The invoice total should correspond with the original purchase order.",
+    "wordFamily": ["correspondence (n.)", "correspondent (n.)"]
+  },
+  {
+    "id": "277",
+    "word": "corridor",
+    "partOfSpeech": "n.",
+    "ipa": "/ˈkɒr.ɪ.dɔːr/",
+    "meaning": "ทางเดินในอาคาร, โถงทางเดิน",
+    "example": "Please leave all boxes clear of the emergency exit corridor.",
+    "wordFamily": ["corridors (n.)"]
+  },
+  {
+    "id": "278",
+    "word": "courier",
+    "partOfSpeech": "n.",
+    "ipa": "/ˈkʊr.i.ər/",
+    "meaning": "พนักงานส่งเอกสาร/พัสดุด่วน",
+    "example": "The signed agreements were sent via an express courier service.",
+    "wordFamily": ["couriers (n.)"]
+  },
+  {
+    "id": "279",
+    "word": "coverage",
+    "partOfSpeech": "n.",
+    "ipa": "/ˈkʌv.ər.ɪdʒ/",
+    "meaning": "ความคุ้มครอง (ประกัน), การนำเสนอข่าว",
+    "example": "Full-time employees receive comprehensive medical coverage.",
+    "wordFamily": ["cover (v.)"]
+  },
+  {
+    "id": "280",
+    "word": "credential",
+    "partOfSpeech": "n.",
+    "ipa": "/krɪˈden.ʃəl/",
+    "meaning": "หลักฐานรับรองคุณวุฒิ, ข้อมูลยืนยันตัวตน",
+    "example": "Applicants are asked to verify their professional credentials online.",
+    "wordFamily": ["credentials (n.)"]
+  },
+  {
+    "id": "281",
+    "word": "criteria",
+    "partOfSpeech": "n.",
+    "ipa": "/kraɪˈtɪə.ri.ə/",
+    "meaning": "เกณฑ์การพิจารณา (รูปพหูพจน์)",
+    "example": "All proposals will be evaluated based on three main criteria.",
+    "wordFamily": ["criterion (n.)"]
+  },
+  {
+    "id": "282",
+    "word": "critique",
+    "partOfSpeech": "n.",
+    "ipa": "/krɪˈtiːk/",
+    "meaning": "บทวิจารณ์, การประเมินติชม",
+    "example": "The mentor offered a constructive critique of the draft presentation.",
+    "wordFamily": ["critical (adj.)"]
+  },
+  {
+    "id": "283",
+    "word": "cumulative",
+    "partOfSpeech": "adj.",
+    "ipa": "/ˈkjuː.mjʊ.lə.tɪv/",
+    "meaning": "ที่สะสมรวมกัน",
+    "example": "The chart displays our cumulative sales growth over the past five years.",
+    "wordFamily": ["accumulate (v.)"]
+  },
+  {
+    "id": "284",
+    "word": "currency",
+    "partOfSpeech": "n.",
+    "ipa": "/ˈkʌr.ən.si/",
+    "meaning": "สกุลเงิน",
+    "example": "International payments may be settled in local currency or US dollars.",
+    "wordFamily": ["currencies (n.)"]
+  },
+  {
+    "id": "285",
+    "word": "curriculum",
+    "partOfSpeech": "n.",
+    "ipa": "/kəˈrɪk.jʊ.ləm/",
+    "meaning": "หลักสูตร",
+    "example": "The updated training curriculum focuses on quality control standards.",
+    "wordFamily": ["curricula (n.)"]
+  },
+  {
+    "id": "286",
+    "word": "customize",
+    "partOfSpeech": "v.",
+    "ipa": "/ˈkʌs.tə.maɪz/",
+    "meaning": "ปรับแต่งตามความต้องการเฉพาะ",
+    "example": "Clients can customize the software dashboard to track key metrics.",
+    "wordFamily": ["customization (n.)", "customized (adj.)"]
+  },
+  {
+    "id": "287",
+    "word": "customs",
+    "partOfSpeech": "n.",
+    "ipa": "/ˈkʌs.təmz/",
+    "meaning": "ด่านศุลกากร",
+    "example": "Imported goods may be delayed slightly while awaiting customs inspection.",
+    "wordFamily": []
+  },
+  {
+    "id": "288",
+    "word": "debut",
+    "partOfSpeech": "n.",
+    "ipa": "/ˈdeɪ.bjuː/",
+    "meaning": "การเปิดตัวครั้งแรก",
+    "example": "The electric sedan will make its debut at the upcoming auto expo.",
+    "wordFamily": []
+  },
+  {
+    "id": "289",
+    "word": "decade",
+    "partOfSpeech": "n.",
+    "ipa": "/ˈdek.eɪd/",
+    "meaning": "ทศวรรษ (ระยะเวลา 10 ปี)",
+    "example": "The manufacturer has expanded steadily over the past decade.",
+    "wordFamily": ["decades (n.)"]
+  },
+  {
+    "id": "290",
+    "word": "decent",
+    "partOfSpeech": "adj.",
+    "ipa": "/ˈdiː.sənt/",
+    "meaning": "เหมาะสม, ดีพอสมควร",
+    "example": "The new supplier provides decent quality at a reasonable price.",
+    "wordFamily": ["decently (adv.)"]
+  },
+  {
+    "id": "291",
+    "word": "dedicate",
+    "partOfSpeech": "v.",
+    "ipa": "/ˈded.ɪ.keɪt/",
+    "meaning": "อุทิศ, ทุ่มเทให้",
+    "example": "The team dedicated the entire weekend to finalizing the launch.",
+    "wordFamily": ["dedication (n.)", "dedicated (adj.)"]
+  },
+  {
+    "id": "292",
+    "word": "default",
+    "partOfSpeech": "n.",
+    "ipa": "/dɪˈfɔːlt/",
+    "meaning": "ค่าเริ่มต้น, การผิดนัดชำระหนี้",
+    "example": "English is set as the default language for the web application.",
+    "wordFamily": []
+  },
+  {
+    "id": "293",
+    "word": "defer",
+    "partOfSpeech": "v.",
+    "ipa": "/dɪˈfɜːr/",
+    "meaning": "เลื่อนออกไป, ผ่อนผัน",
+    "example": "The committee agreed to defer the vote until next Monday.",
+    "wordFamily": ["deferral (n.)", "deferred (adj.)"]
+  },
+  {
+    "id": "294",
+    "word": "deficit",
+    "partOfSpeech": "n.",
+    "ipa": "/ˈdef.ɪ.sɪt/",
+    "meaning": "การขาดดุล, ยอดขาดทุน",
+    "example": "Cost-cutting measures helped shrink the department's budget deficit.",
+    "wordFamily": ["deficits (n.)"]
+  },
+  {
+    "id": "295",
+    "word": "delicate",
+    "partOfSpeech": "adj.",
+    "ipa": "/ˈdel.ɪ.kət/",
+    "meaning": "บอบบาง, ละเอียดอ่อน",
+    "example": "Use a soft cloth when cleaning the delicate optical lens.",
+    "wordFamily": ["delicately (adv.)"]
+  },
+  {
+    "id": "296",
+    "word": "deliver",
+    "partOfSpeech": "v.",
+    "ipa": "/dɪˈlɪv.ər/",
+    "meaning": "จัดส่ง, นำเสนอ (สุนทรพจน์)",
+    "example": "Our courier will deliver the replacement parts before noon.",
+    "wordFamily": ["delivery (n.)", "deliverable (n.)"]
+  },
+  {
+    "id": "297",
+    "word": "demand",
+    "partOfSpeech": "n.",
+    "ipa": "/dɪˈmɑːnd/",
+    "meaning": "ความต้องการ (ของตลาด), ข้อเรียกร้อง",
+    "example": "Strong demand for summer apparel kept the factory running at full speed.",
+    "wordFamily": ["demanding (adj.)"]
+  },
+  {
+    "id": "298",
+    "word": "demographic",
+    "partOfSpeech": "adj.",
+    "ipa": "/ˌdem.əˈɡræf.ɪk/",
+    "meaning": "เกี่ยวกับข้อมูลประชากร",
+    "example": "The report breaks down customer feedback by age and demographic group.",
+    "wordFamily": ["demographics (n.)"]
+  },
+  {
+    "id": "299",
+    "word": "depart",
+    "partOfSpeech": "v.",
+    "ipa": "/dɪˈpɑːt/",
+    "meaning": "ออกเดินทาง",
+    "example": "The shuttle bus to the airport will depart promptly at 7:30 a.m.",
+    "wordFamily": ["departure (n.)"]
+  },
+  {
+    "id": "300",
+    "word": "deposit",
+    "partOfSpeech": "n.",
+    "ipa": "/dɪˈpɒz.ɪt/",
+    "meaning": "เงินมัดจำ, เงินฝาก",
+    "example": "Guests must pay a 20 percent deposit to confirm their booking.",
+    "wordFamily": ["deposited (adj.)"]
+  },
+  {
+    "id": "301",
+    "word": "depreciate",
+    "partOfSpeech": "v.",
+    "ipa": "/dɪˈpriː.ʃi.eɪt/",
+    "meaning": "เสื่อมราคา, ลดมูลค่าลง",
+    "example": "New delivery vans tend to depreciate quickly during the first year.",
+    "wordFamily": ["depreciation (n.)"]
+  },
+  {
+    "id": "302",
+    "word": "derive",
+    "partOfSpeech": "v.",
+    "ipa": "/dɪˈraɪv/",
+    "meaning": "ได้มาจาก, มีต้นกำเนิดจาก",
+    "example": "The company derives nearly 40 percent of its income from exports.",
+    "wordFamily": ["derivation (n.)", "derivative (n./adj.)"]
+  },
+  {
+    "id": "303",
+    "word": "deserve",
+    "partOfSpeech": "v.",
+    "ipa": "/dɪˈzɜːv/",
+    "meaning": "สมควรได้รับ",
+    "example": "Every member of the project team deserves recognition for this success.",
+    "wordFamily": ["deserved (adj.)"]
+  },
+  {
+    "id": "304",
+    "word": "detect",
+    "partOfSpeech": "v.",
+    "ipa": "/dɪˈtekt/",
+    "meaning": "ตรวจจับ, ค้นพบ (ข้อผิดพลาด/ปัญหา)",
+    "example": "The automated sensor can detect minor leaks along the pipeline.",
+    "wordFamily": ["detection (n.)", "detector (n.)"]
+  },
+  {
+    "id": "305",
+    "word": "determine",
+    "partOfSpeech": "v.",
+    "ipa": "/dɪˈtɜː.mɪn/",
+    "meaning": "กำหนด, ตัดสิน, พิจารณาหาสาเหตุ",
+    "example": "Auditors are working to determine the cause of the billing error.",
+    "wordFamily": ["determination (n.)", "determined (adj.)"]
+  },
+  {
+    "id": "306",
+    "word": "develop",
+    "partOfSpeech": "v.",
+    "ipa": "/dɪˈvel.əp/",
+    "meaning": "พัฒนา, คิดค้น",
+    "example": "Our engineers plan to develop a more energy-efficient cooling system.",
+    "wordFamily": ["development (n.)", "developer (n.)"]
+  },
+  {
+    "id": "307",
+    "word": "devise",
+    "partOfSpeech": "v.",
+    "ipa": "/dɪˈvaɪz/",
+    "meaning": "คิดค้น, วางแผนออกแบบขึ้น",
+    "example": "Management needs to devise a strategy to attract repeat customers.",
+    "wordFamily": []
+  },
+  {
+    "id": "308",
+    "word": "diagnose",
+    "partOfSpeech": "v.",
+    "ipa": "/ˈdaɪ.əɡ.nəʊz/",
+    "meaning": "วินิจฉัย, ระบุสาเหตุของปัญหา",
+    "example": "IT technicians will diagnose the network slowdown this afternoon.",
+    "wordFamily": ["diagnosis (n.)", "diagnostic (adj.)"]
+  },
+  {
+    "id": "309",
+    "word": "diligence",
+    "partOfSpeech": "n.",
+    "ipa": "/ˈdɪl.ɪ.dʒəns/",
+    "meaning": "ความขยันหมั่นเพียร, ความรอบคอบถี่ถ้วน",
+    "example": "We conducted thorough due diligence before finalizing the acquisition.",
+    "wordFamily": ["diligent (adj.)", "diligently (adv.)"]
+  },
+  {
+    "id": "310",
+    "word": "diminish",
+    "partOfSpeech": "v.",
+    "ipa": "/dɪˈmɪn.ɪʃ/",
+    "meaning": "ลดลง, ทำให้ด้อยลง",
+    "example": "Rising material costs have begun to diminish our quarterly profit margins.",
+    "wordFamily": ["diminished (adj.)"]
+  },
+  {
+    "id": "311",
+    "word": "directory",
+    "partOfSpeech": "n.",
+    "ipa": "/daɪˈrek.tər.i/",
+    "meaning": "สมุดรายชื่อ, สารบบเบอร์โทรศัพท์/แผนก",
+    "example": "Please consult the building directory in the lobby to find Suite 402.",
+    "wordFamily": ["directories (n.)"]
+  },
+  {
+    "id": "312",
+    "word": "disclose",
+    "partOfSpeech": "v.",
+    "ipa": "/dɪˈskləʊz/",
+    "meaning": "เปิดเผย (ข้อมูล/ความลับ)",
+    "example": "Staff may not disclose confidential pricing details to outside parties.",
+    "wordFamily": ["disclosure (n.)"]
+  },
+  {
+    "id": "313",
+    "word": "discrepancy",
+    "partOfSpeech": "n.",
+    "ipa": "/dɪˈskrep.ən.si/",
+    "meaning": "ความคลาดเคลื่อน, ความไม่ตรงกัน",
+    "example": "The accountant noticed a small discrepancy between the two invoices.",
+    "wordFamily": ["discrepancies (n.)"]
+  },
+  {
+    "id": "314",
+    "word": "discretion",
+    "partOfSpeech": "n.",
+    "ipa": "/dɪˈskreʃ.ən/",
+    "meaning": "ดุลยพินิจ, ความรอบคอบระมัดระวัง",
+    "example": "Refunds for opened software are granted at the store manager's discretion.",
+    "wordFamily": ["discretionary (adj.)", "discreet (adj.)"]
+  },
+  {
+    "id": "315",
+    "word": "dispatch",
+    "partOfSpeech": "v.",
+    "ipa": "/dɪˈspætʃ/",
+    "meaning": "จัดส่งออกไป, ส่งตัวไปปฏิบัติงาน",
+    "example": "All online orders placed before 2 p.m. are dispatched the same day.",
+    "wordFamily": ["dispatcher (n.)"]
+  },
+  {
+    "id": "316",
+    "word": "dispose",
+    "partOfSpeech": "v.",
+    "ipa": "/dɪˈspəʊz/",
+    "meaning": "กำจัด, ทิ้ง (ขยะ/สารเคมี)",
+    "example": "Technicians must dispose of chemical waste according to local guidelines.",
+    "wordFamily": ["disposal (n.)", "disposable (adj.)"]
+  },
+  {
+    "id": "317",
+    "word": "dispute",
+    "partOfSpeech": "n.",
+    "ipa": "/dɪˈspjuːt/",
+    "meaning": "ข้อพิพาท, ข้อโต้แย้ง",
+    "example": "Legal counsel helped resolve the contract dispute out of court.",
+    "wordFamily": ["disputed (adj.)"]
+  },
+  {
+    "id": "318",
+    "word": "disrupt",
+    "partOfSpeech": "v.",
+    "ipa": "/dɪsˈrʌpt/",
+    "meaning": "ขัดขวาง, ทำให้หยุดชะงัก",
+    "example": "The scheduled server maintenance will briefly disrupt email access.",
+    "wordFamily": ["disruption (n.)", "disruptive (adj.)"]
+  },
+  {
+    "id": "319",
+    "word": "distinguish",
+    "partOfSpeech": "v.",
+    "ipa": "/dɪˈstɪŋ.ɡwɪʃ/",
+    "meaning": "แยกแยะความแตกต่าง, ทำให้โดดเด่น",
+    "example": "Quality packaging helps distinguish our brand from competing products.",
+    "wordFamily": ["distinguished (adj.)", "distinction (n.)"]
+  },
+  {
+    "id": "320",
+    "word": "dividend",
+    "partOfSpeech": "n.",
+    "ipa": "/ˈdɪv.ɪ.dend/",
+    "meaning": "เงินปันผล",
+    "example": "Shareholders will receive an annual dividend later this month.",
+    "wordFamily": ["dividends (n.)"]
+  },
+  {
+    "id": "321",
+    "word": "domestic",
+    "partOfSpeech": "adj.",
+    "ipa": "/dəˈmes.tɪk/",
+    "meaning": "ภายในประเทศ",
+    "example": "Domestic sales remained steady despite the slowdown in international trade.",
+    "wordFamily": ["domestically (adv.)"]
+  },
+  {
+    "id": "322",
+    "word": "donate",
+    "partOfSpeech": "v.",
+    "ipa": "/dəʊˈneɪt/",
+    "meaning": "บริจาค",
+    "example": "The firm agreed to donate ten refurbished computers to a local school.",
+    "wordFamily": ["donation (n.)", "donor (n.)"]
+  },
+  {
+    "id": "323",
+    "word": "downturn",
+    "partOfSpeech": "n.",
+    "ipa": "/ˈdaʊn.tɜːn/",
+    "meaning": "ภาวะตกต่ำ, ช่วงขาลง (ทางเศรษฐกิจ)",
+    "example": "We adjusted our hiring plan to weather the temporary economic downturn.",
+    "wordFamily": ["downturns (n.)"]
+  },
+  {
+    "id": "324",
+    "word": "draft",
+    "partOfSpeech": "n.",
+    "ipa": "/drɑːft/",
+    "meaning": "ฉบับร่าง",
+    "example": "Please send me the first draft of the press release by Wednesday.",
+    "wordFamily": ["drafted (adj.)"]
+  },
+  {
+    "id": "325",
+    "word": "drastic",
+    "partOfSpeech": "adj.",
+    "ipa": "/ˈdræs.tɪk/",
+    "meaning": "รุนแรง, พลิกผันอย่างมาก",
+    "example": "The store had to make drastic price cuts to clear outdated inventory.",
+    "wordFamily": ["drastically (adv.)"]
+  },
+  {
+    "id": "326",
+    "word": "durable",
+    "partOfSpeech": "adj.",
+    "ipa": "/ˈdjʊə.rə.bəl/",
+    "meaning": "ทนทาน, ใช้งานได้นาน",
+    "example": "This exterior paint provides a durable finish resistant to heavy rain.",
+    "wordFamily": ["durability (n.)"]
+  },
+  {
+    "id": "327",
+    "word": "editorial",
+    "partOfSpeech": "n.",
+    "ipa": "/ˌed.ɪˈtɔː.ri.əl/",
+    "meaning": "บทบรรณาธิการ",
+    "example": "The magazine featured an editorial highlighting sustainable packaging trends.",
+    "wordFamily": ["editor (n.)", "edit (v.)"]
+  },
+  {
+    "id": "328",
+    "word": "elaborate",
+    "partOfSpeech": "v.",
+    "ipa": "/ɪˈlæb.ə.reɪt/",
+    "meaning": "อธิบายเพิ่มเติมอย่างละเอียด",
+    "example": "Could you elaborate on the timeline proposed for phase two?",
+    "wordFamily": ["elaboration (n.)", "elaborately (adv.)"]
+  },
+  {
+    "id": "329",
+    "word": "eliminate",
+    "partOfSpeech": "v.",
+    "ipa": "/ɪˈlɪm.ɪ.neɪt/",
+    "meaning": "กำจัด, ตัดออกให้หมดไป",
+    "example": "Digitizing invoices will eliminate unnecessary paper filing errors.",
+    "wordFamily": ["elimination (n.)"]
+  },
+  {
+    "id": "330",
+    "word": "embark",
+    "partOfSpeech": "v.",
+    "ipa": "/ɪmˈbɑːk/",
+    "meaning": "เริ่มต้น (โครงการ/การเดินทาง), ลงเรือ",
+    "example": "The manufacturer is about to embark on a major factory expansion.",
+    "wordFamily": ["embarkation (n.)"]
+  },
+  {
+    "id": "331",
+    "word": "emerge",
+    "partOfSpeech": "v.",
+    "ipa": "/ɪˈmɜːdʒ/",
+    "meaning": "ปรากฏขึ้น, ก้าวขึ้นมาเป็น",
+    "example": "Southeast Asia continues to emerge as a key hub for logistics.",
+    "wordFamily": ["emergence (n.)", "emerging (adj.)"]
+  },
+  {
+    "id": "332",
+    "word": "emphasize",
+    "partOfSpeech": "v.",
+    "ipa": "/ˈem.fə.saɪz/",
+    "meaning": "เน้นย้ำ, ให้ความสำคัญกับ",
+    "example": "The trainer emphasized the need to wear protective gloves in the lab.",
+    "wordFamily": ["emphasis (n.)", "emphatic (adj.)"]
+  },
+  {
+    "id": "333",
+    "word": "employ",
+    "partOfSpeech": "v.",
+    "ipa": "/ɪmˈplɔɪ/",
+    "meaning": "ว่าจ้าง, นำมาใช้ (วิธีการ)",
+    "example": "The regional branch currently employs over 150 full-time workers.",
+    "wordFamily": ["employee (n.)", "employer (n.)", "employment (n.)"]
+  },
+  {
+    "id": "334",
+    "word": "empower",
+    "partOfSpeech": "v.",
+    "ipa": "/ɪmˈpaʊər/",
+    "meaning": "มอบอำนาจ, เสริมศักยภาพให้",
+    "example": "The new software empowers managers to approve travel requests instantly.",
+    "wordFamily": ["empowerment (n.)"]
+  },
+  {
+    "id": "335",
+    "word": "encounter",
+    "partOfSpeech": "v.",
+    "ipa": "/ɪnˈkaʊn.tər/",
+    "meaning": "เผชิญกับ, พบเจอ (ปัญหา/อุปสรรค)",
+    "example": "Please call the help desk if you encounter any login issues.",
+    "wordFamily": ["encounters (n.)"]
+  },
+  {
+    "id": "336",
+    "word": "encourage",
+    "partOfSpeech": "v.",
+    "ipa": "/ɪnˈkʌr.ɪdʒ/",
+    "meaning": "สนับสนุน, ส่งเสริม, ให้กำลังใจ",
+    "example": "All supervisors encourage open feedback during weekly team meetings.",
+    "wordFamily": ["encouragement (n.)", "encouraging (adj.)"]
+  },
+  {
+    "id": "337",
+    "word": "endeavor",
+    "partOfSpeech": "n.",
+    "ipa": "/ɪnˈdev.ər/",
+    "meaning": "ความพยายาม, โครงการที่มุ่งมั่นทำ",
+    "example": "Opening an overseas branch proved to be a rewarding business endeavor.",
+    "wordFamily": ["endeavors (n.)"]
+  },
+  {
+    "id": "338",
+    "word": "engage",
+    "partOfSpeech": "v.",
+    "ipa": "/ɪnˈɡeɪdʒ/",
+    "meaning": "มีส่วนร่วม, ดึงดูดความสนใจ, ว่าจ้าง",
+    "example": "Interactive workshops help engage participants more effectively.",
+    "wordFamily": ["engagement (n.)", "engaging (adj.)"]
+  },
+  {
+    "id": "339",
+    "word": "enroll",
+    "partOfSpeech": "v.",
+    "ipa": "/ɪnˈrəʊl/",
+    "meaning": "ลงทะเบียน, สมัครเข้าเรียน/ฝึกอบรม",
+    "example": "New hires must enroll in the health insurance plan within 30 days.",
+    "wordFamily": ["enrollment (n.)"]
+  },
+  {
+    "id": "340",
+    "word": "enterprise",
+    "partOfSpeech": "n.",
+    "ipa": "/ˈen.tə.praɪz/",
+    "meaning": "องค์กรธุรกิจ, วิสาหกิจ",
+    "example": "The software suite is tailored for medium-sized and large enterprises.",
+    "wordFamily": ["enterprising (adj.)"]
+  },
+  {
+    "id": "341",
+    "word": "entitle",
+    "partOfSpeech": "v.",
+    "ipa": "/ɪnˈtaɪ.təl/",
+    "meaning": "ให้สิทธิ์, ทำให้มีคุณสมบัติที่จะได้รับ",
+    "example": "Your conference badge entitles you to complimentary shuttle service.",
+    "wordFamily": ["entitlement (n.)", "entitled (adj.)"]
+  },
+  {
+    "id": "342",
+    "word": "equipment",
+    "partOfSpeech": "n.",
+    "ipa": "/ɪˈkwɪp.mənt/",
+    "meaning": "อุปกรณ์, เครื่องมือ (คำนามนับไม่ได้)",
+    "example": "All laboratory equipment must be calibrated once every six months.",
+    "wordFamily": ["equip (v.)", "equipped (adj.)"]
+  },
+  {
+    "id": "343",
+    "word": "equivalent",
+    "partOfSpeech": "adj.",
+    "ipa": "/ɪˈkwɪv.əl.ənt/",
+    "meaning": "เท่าเทียมกัน, เทียบเท่ากับ",
+    "example": "Applicants should hold a bachelor's degree or equivalent work experience.",
+    "wordFamily": ["equivalence (n.)"]
+  },
+  {
+    "id": "344",
+    "word": "escalate",
+    "partOfSpeech": "v.",
+    "ipa": "/ˈes.kə.leɪt/",
+    "meaning": "ทวีความรุนแรงขึ้น, ยกระดับ (ปัญหาไปสู่ผู้บริหาร)",
+    "example": "Unresolved complaints should be escalated to the regional manager.",
+    "wordFamily": ["escalation (n.)"]
+  },
+  {
+    "id": "345",
+    "word": "essential",
+    "partOfSpeech": "adj.",
+    "ipa": "/ɪˈsen.ʃəl/",
+    "meaning": "จำเป็นอย่างยิ่ง, สำคัญยิ่ง",
+    "example": "Strong attention to detail is essential for this quality control role.",
+    "wordFamily": ["essentially (adv.)"]
+  },
+  {
+    "id": "346",
+    "word": "estimate",
+    "partOfSpeech": "n.",
+    "ipa": "/ˈes.tɪ.mət/",
+    "meaning": "การประมาณการ, ใบประเมินราคา",
+    "example": "The contractor provided a written estimate for the roof repairs.",
+    "wordFamily": ["estimation (n.)", "estimated (adj.)"]
+  },
+  {
+    "id": "347",
+    "word": "evident",
+    "partOfSpeech": "adj.",
+    "ipa": "/ˈev.ɪ.dənt/",
+    "meaning": "ชัดเจน, เห็นได้ชัด",
+    "example": "It is evident from the survey that customers value faster shipping.",
+    "wordFamily": ["evidence (n.)", "evidently (adv.)"]
+  },
+  {
+    "id": "348",
+    "word": "evolve",
+    "partOfSpeech": "v.",
+    "ipa": "/ɪˈvɒlv/",
+    "meaning": "วิวัฒนาการ, พัฒนาเปลี่ยนแปลงไป",
+    "example": "Our marketing approach continues to evolve with consumer habits.",
+    "wordFamily": ["evolution (n.)"]
+  },
+  {
+    "id": "349",
+    "word": "exaggerate",
+    "partOfSpeech": "v.",
+    "ipa": "/ɪɡˈzædʒ.ə.reɪt/",
+    "meaning": "พูดเกินจริง, โอ้อวด",
+    "example": "Advertisements must never exaggerate the performance of a product.",
+    "wordFamily": ["exaggeration (n.)", "exaggerated (adj.)"]
+  },
+  {
+    "id": "350",
+    "word": "excerpt",
+    "partOfSpeech": "n.",
+    "ipa": "/ˈek.sɜːpt/",
+    "meaning": "ข้อความที่ตัดตอนมา, บทคัดย่อ",
+    "example": "The brochure includes a brief excerpt from the CEO's keynote speech.",
+    "wordFamily": ["excerpts (n.)"]
+  },
+  {
+    "id": "351",
+    "word": "execute",
+    "partOfSpeech": "v.",
+    "ipa": "/ˈek.sɪ.kjuːt/",
+    "meaning": "ดำเนินการ, ปฏิบัติตามแผนให้สำเร็จ",
+    "example": "The marketing team will execute the holiday campaign starting Monday.",
+    "wordFamily": ["execution (n.)", "executive (n./adj.)"]
+  },
+  {
+    "id": "352",
+    "word": "executive",
+    "partOfSpeech": "n.",
+    "ipa": "/ɪɡˈzek.jʊ.tɪv/",
+    "meaning": "ผู้บริหารระดับสูง",
+    "example": "Senior executives met in Singapore to review the five-year expansion plan.",
+    "wordFamily": ["executives (n.)"]
+  },
+  {
+    "id": "353",
+    "word": "exhibition",
+    "partOfSpeech": "n.",
+    "ipa": "/ˌek.sɪˈbɪʃ.ən/",
+    "meaning": "งานแสดงสินค้า, นิทรรศการ",
+    "example": "Our company will showcase its latest equipment at the trade exhibition.",
+    "wordFamily": ["exhibit (v./n.)", "exhibitor (n.)"]
+  },
+  {
+    "id": "354",
+    "word": "expenditure",
+    "partOfSpeech": "n.",
+    "ipa": "/ɪkˈspen.dɪ.tʃər/",
+    "meaning": "รายจ่าย, ค่าใช้จ่าย",
+    "example": "Quarterly expenditure on raw materials decreased by eight percent.",
+    "wordFamily": ["expend (v.)", "expense (n.)"]
+  },
+  {
+    "id": "355",
+    "word": "expertise",
+    "partOfSpeech": "n.",
+    "ipa": "/ˌek.spɜːˈtiːz/",
+    "meaning": "ความเชี่ยวชาญเฉพาะทาง",
+    "example": "We hired a consultant for her expertise in international tax law.",
+    "wordFamily": ["expert (n./adj.)"]
+  },
+  {
+    "id": "356",
+    "word": "explicit",
+    "partOfSpeech": "adj.",
+    "ipa": "/ɪkˈsplɪs.ɪt/",
+    "meaning": "ชัดเจน, ระบุไว้อย่างตรงไปตรงมา",
+    "example": "The manual gives explicit instructions for calibrating the viscometer.",
+    "wordFamily": ["explicitly (adv.)"]
+  },
+  {
+    "id": "357",
+    "word": "export",
+    "partOfSpeech": "v.",
+    "ipa": "/ɪkˈspɔːt/",
+    "meaning": "ส่งออก (สินค้าไปต่างประเทศ)",
+    "example": "The factory plans to export industrial coatings to neighboring countries.",
+    "wordFamily": ["exporter (n.)", "exportation (n.)"]
+  },
+  {
+    "id": "358",
+    "word": "external",
+    "partOfSpeech": "adj.",
+    "ipa": "/ɪkˈstɜː.nəl/",
+    "meaning": "ภายนอก (เช่น ผู้ตรวจสอบจากภายนอก)",
+    "example": "An external auditor will review our annual financial statements next week.",
+    "wordFamily": ["externally (adv.)"]
+  },
+  {
+    "id": "359",
+    "word": "extract",
+    "partOfSpeech": "v.",
+    "ipa": "/ɪkˈstrækt/",
+    "meaning": "ดึงข้อมูล, สกัดออกมา",
+    "example": "Use Power Query to extract monthly attendance totals from the spreadsheet.",
+    "wordFamily": ["extraction (n.)"]
+  },
+  {
+    "id": "360",
+    "word": "facility",
+    "partOfSpeech": "n.",
+    "ipa": "/fəˈsɪl.ə.ti/",
+    "meaning": "สถานที่ปฏิบัติงาน, โรงงาน, สิ่งอำนวยความสะดวก",
+    "example": "The new storage facility is equipped with climate control sensors.",
+    "wordFamily": ["facilities (n.)"]
+  },
+  {
+    "id": "361",
+    "word": "factor",
+    "partOfSpeech": "n.",
+    "ipa": "/ˈfæk.tər/",
+    "meaning": "ปัจจัย",
+    "example": "Shipping cost is a major factor when selecting a new supplier.",
+    "wordFamily": ["factors (n.)"]
+  },
+  {
+    "id": "362",
+    "word": "faculty",
+    "partOfSpeech": "n.",
+    "ipa": "/ˈfæk.əl.ti/",
+    "meaning": "คณะอาจารย์, ความสามารถเฉพาะตัว",
+    "example": "Several faculty members will attend the engineering conference.",
+    "wordFamily": []
+  },
+  {
+    "id": "363",
+    "word": "familiar",
+    "partOfSpeech": "adj.",
+    "ipa": "/fəˈmɪl.i.ər/",
+    "meaning": "คุ้นเคย, รู้จักเป็นอย่างดี",
+    "example": "Candidates should be familiar with standard laboratory safety rules.",
+    "wordFamily": ["familiarity (n.)", "familiarize (v.)"]
+  },
+  {
+    "id": "364",
+    "word": "fatigue",
+    "partOfSpeech": "n.",
+    "ipa": "/fəˈtiːɡ/",
+    "meaning": "ความเหนื่อยล้า, ความอ่อนเพลีย",
+    "example": "Regular short breaks help prevent operator fatigue during long shifts.",
+    "wordFamily": ["fatigued (adj.)"]
+  },
+  {
+    "id": "365",
+    "word": "feature",
+    "partOfSpeech": "n.",
+    "ipa": "/ˈfiː.tʃər/",
+    "meaning": "คุณลักษณะเด่น, ฟีเจอร์",
+    "example": "The latest app update introduces a voice playback feature for offline study.",
+    "wordFamily": ["features (n.)", "featured (adj.)"]
+  },
+  {
+    "id": "366",
+    "word": "federal",
+    "partOfSpeech": "adj.",
+    "ipa": "/ˈfed.ər.əl/",
+    "meaning": "เกี่ยวกับรัฐบาลกลาง",
+    "example": "All chemical plants must comply with federal environmental regulations.",
+    "wordFamily": []
+  },
+  {
+    "id": "367",
+    "word": "fee",
+    "partOfSpeech": "n.",
+    "ipa": "/fiː/",
+    "meaning": "ค่าธรรมเนียม",
+    "example": "There is a small processing fee for paying with an international credit card.",
+    "wordFamily": ["fees (n.)"]
+  },
+  {
+    "id": "368",
+    "word": "finance",
+    "partOfSpeech": "n.",
+    "ipa": "/ˈfaɪ.næns/",
+    "meaning": "การเงิน, ฝ่ายการเงิน",
+    "example": "Please forward all signed receipts to the finance department.",
+    "wordFamily": ["financial (adj.)", "financially (adv.)"]
+  },
+  {
+    "id": "369",
+    "word": "flexible",
+    "partOfSpeech": "adj.",
+    "ipa": "/ˈflek.sə.bəl/",
+    "meaning": "ยืดหยุ่น, ปรับเปลี่ยนได้",
+    "example": "The company offers flexible working hours for remote staff.",
+    "wordFamily": ["flexibility (n.)", "flexibly (adv.)"]
+  },
+  {
+    "id": "370",
+    "word": "flourish",
+    "partOfSpeech": "v.",
+    "ipa": "/ˈflʌr.ɪʃ/",
+    "meaning": "เจริญรุ่งเรือง, เติบโตได้ดี",
+    "example": "Local e-commerce startups continue to flourish across the region.",
+    "wordFamily": ["flourishing (adj.)"]
+  },
+  {
+    "id": "371",
+    "word": "focus",
+    "partOfSpeech": "v.",
+    "ipa": "/ˈfəʊ.kəs/",
+    "meaning": "มุ่งเน้น, ให้ความสำคัญ",
+    "example": "This quarter, we will focus on improving delivery speed.",
+    "wordFamily": ["focused (adj.)"]
+  },
+  {
+    "id": "372",
+    "word": "forbid",
+    "partOfSpeech": "v.",
+    "ipa": "/fəˈbɪd/",
+    "meaning": "ห้าม, ไม่อนุญาต",
+    "example": "Safety policies strictly forbid smoking inside the warehouse.",
+    "wordFamily": ["forbidden (adj.)"]
+  },
+  {
+    "id": "373",
+    "word": "format",
+    "partOfSpeech": "n.",
+    "ipa": "/ˈfɔː.mæt/",
+    "meaning": "รูปแบบ, โครงสร้างไฟล์",
+    "example": "Please export the vocabulary list in JSON format before uploading.",
+    "wordFamily": ["formatted (adj.)"]
+  },
+  {
+    "id": "374",
+    "word": "formulate",
+    "partOfSpeech": "v.",
+    "ipa": "/ˈfɔː.mjʊ.leɪt/",
+    "meaning": "คิดค้นสูตร, วางแผนอย่างเป็นระบบ",
+    "example": "Our lab team is working to formulate a faster-drying exterior paint.",
+    "wordFamily": ["formulation (n.)", "formula (n.)"]
+  },
+  {
+    "id": "375",
+    "word": "forward",
+    "partOfSpeech": "v.",
+    "ipa": "/ˈfɔː.wəd/",
+    "meaning": "ส่งต่อ (อีเมล/เอกสาร/พัสดุ)",
+    "example": "Could you forward the updated itinerary to all traveling colleagues?",
+    "wordFamily": []
+  },
+  {
+    "id": "376",
+    "word": "foster",
+    "partOfSpeech": "v.",
+    "ipa": "/ˈfɒs.tər/",
+    "meaning": "ส่งเสริม, บ่มเพาะ (ความร่วมมือ/วัฒนธรรม)",
+    "example": "Team-building events help foster better communication across branches.",
+    "wordFamily": []
+  },
+  {
+    "id": "377",
+    "word": "foundation",
+    "partOfSpeech": "n.",
+    "ipa": "/faʊnˈdeɪ.ʃən/",
+    "meaning": "รากฐาน, มูลนิธิ",
+    "example": "Clear documentation lays a solid foundation for future audits.",
+    "wordFamily": ["foundational (adj.)"]
+  },
+  {
+    "id": "378",
+    "word": "franchise",
+    "partOfSpeech": "n.",
+    "ipa": "/ˈfræn.tʃaɪz/",
+    "meaning": "แฟรนไชส์, สิทธิในการดำเนินธุรกิจ",
+    "example": "The coffee brand plans to open ten new franchise locations this year.",
+    "wordFamily": ["franchisee (n.)", "franchisor (n.)"]
+  },
+  {
+    "id": "379",
+    "word": "fraud",
+    "partOfSpeech": "n.",
+    "ipa": "/frɔːd/",
+    "meaning": "การฉ้อโกง, การทุจริต",
+    "example": "The bank installed new monitoring software to prevent payment fraud.",
+    "wordFamily": ["fraudulent (adj.)"]
+  },
+  {
+    "id": "380",
+    "word": "frequent",
+    "partOfSpeech": "adj.",
+    "ipa": "/ˈfriː.kwənt/",
+    "meaning": "บ่อยครั้ง, สม่ำเสมอ",
+    "example": "Our courier offers discounts for frequent corporate shippers.",
+    "wordFamily": ["frequently (adv.)", "frequency (n.)"]
+  },
+  {
+    "id": "381",
+    "word": "furnish",
+    "partOfSpeech": "v.",
+    "ipa": "/ˈfɜː.nɪʃ/",
+    "meaning": "จัดหาให้, ตกแต่งด้วยเฟอร์นิเจอร์",
+    "example": "Please furnish a copy of your business license with the application.",
+    "wordFamily": ["furnished (adj.)", "furniture (n.)"]
+  },
+  {
+    "id": "382",
+    "word": "gauge",
+    "partOfSpeech": "v.",
+    "ipa": "/ɡeɪdʒ/",
+    "meaning": "ประเมิน, วัดระดับ",
+    "example": "The survey was designed to gauge customer satisfaction with the new service.",
+    "wordFamily": []
+  },
+  {
+    "id": "383",
+    "word": "genuine",
+    "partOfSpeech": "adj.",
+    "ipa": "/ˈdʒen.ju.ɪn/",
+    "meaning": "ของแท้, จริงใจ",
+    "example": "Always buy genuine replacement parts directly from authorized dealers.",
+    "wordFamily": ["genuinely (adv.)"]
+  },
+  {
+    "id": "384",
+    "word": "global",
+    "partOfSpeech": "adj.",
+    "ipa": "/ˈɡləʊ.bəl/",
+    "meaning": "ระดับโลก, ทั่วโลก",
+    "example": "Rising energy costs are affecting global supply chains this quarter.",
+    "wordFamily": ["globally (adv.)", "globalize (v.)"]
+  },
+  {
+    "id": "385",
+    "word": "govern",
+    "partOfSpeech": "v.",
+    "ipa": "/ˈɡʌv.ən/",
+    "meaning": "ควบคุม, บังคับใช้กฎเกณฑ์",
+    "example": "Local labor laws govern overtime pay and annual leave entitlements.",
+    "wordFamily": ["government (n.)", "governance (n.)"]
+  },
+  {
+    "id": "386",
+    "word": "gradual",
+    "partOfSpeech": "adj.",
+    "ipa": "/ˈɡrædʒ.u.əl/",
+    "meaning": "ค่อยเป็นค่อยไป",
+    "example": "Analysts expect a gradual recovery in tourism over the next twelve months.",
+    "wordFamily": ["gradually (adv.)"]
+  },
+  {
+    "id": "387",
+    "word": "grant",
+    "partOfSpeech": "v.",
+    "ipa": "/ɡrɑːnt/",
+    "meaning": "อนุมัติ, มอบให้ (เงินทุน/สิทธิ์/ใบอนุญาต)",
+    "example": "Management agreed to grant her request for a three-day personal leave.",
+    "wordFamily": ["grants (n.)"]
+  },
+  {
+    "id": "388",
+    "word": "gross",
+    "partOfSpeech": "adj.",
+    "ipa": "/ɡrəʊs/",
+    "meaning": "รวมทั้งหมด (ก่อนหักค่าใช้จ่าย/ภาษี)",
+    "example": "The company reported a 14 percent increase in gross annual profit.",
+    "wordFamily": ["grossly (adv.)"]
+  },
+  {
+    "id": "389",
+    "word": "growth",
+    "partOfSpeech": "n.",
+    "ipa": "/ɡrəʊθ/",
+    "meaning": "การเติบโต",
+    "example": "Strong online demand drove rapid growth in our retail division.",
+    "wordFamily": ["grow (v.)"]
+  },
+  {
+    "id": "390",
+    "word": "handle",
+    "partOfSpeech": "v.",
+    "ipa": "/ˈhæn.dəl/",
+    "meaning": "จัดการ, รับมือ, ดูแล",
+    "example": "The customer service team will handle all refund inquiries promptly.",
+    "wordFamily": ["handling (n.)"]
+  },
+  {
+    "id": "391",
+    "word": "hazard",
+    "partOfSpeech": "n.",
+    "ipa": "/ˈhæz.əd/",
+    "meaning": "อันตราย, ความเสี่ยง",
+    "example": "Wet floors inside the production area pose a serious safety hazard.",
+    "wordFamily": ["hazardous (adj.)"]
+  },
+  {
+    "id": "392",
+    "word": "headquarters",
+    "partOfSpeech": "n.",
+    "ipa": "/ˌhedˈkwɔː.təz/",
+    "meaning": "สำนักงานใหญ่",
+    "example": "The annual strategy summit will be held at our regional headquarters.",
+    "wordFamily": []
+  },
+  {
+    "id": "393",
+    "word": "hierarchy",
+    "partOfSpeech": "n.",
+    "ipa": "/ˈhaɪə.rɑː.ki/",
+    "meaning": "ลำดับชั้นการบริหาร, โครงสร้างองค์กร",
+    "example": "The revised organizational chart clarifies the reporting hierarchy.",
+    "wordFamily": ["hierarchical (adj.)"]
+  },
+  {
+    "id": "394",
+    "word": "hinder",
+    "partOfSpeech": "v.",
+    "ipa": "/ˈhɪn.dər/",
+    "meaning": "ขัดขวาง, เป็นอุปสรรคต่อ",
+    "example": "Outdated software may hinder productivity across remote branches.",
+    "wordFamily": ["hindrance (n.)"]
+  },
+  {
+    "id": "395",
+    "word": "horizon",
+    "partOfSpeech": "n.",
+    "ipa": "/həˈraɪ.zən/",
+    "meaning": "ขอบเขต, ระยะเวลาข้างหน้า",
+    "example": "We are reviewing several new product launches on the horizon.",
+    "wordFamily": []
+  },
+  {
+    "id": "396",
+    "word": "hospitable",
+    "partOfSpeech": "adj.",
+    "ipa": "/hɒˈspɪt.ə.bəl/",
+    "meaning": "มีน้ำใจต้อนรับ, อัธยาศัยดี",
+    "example": "Guests praised the hotel staff for being warm and hospitable.",
+    "wordFamily": ["hospitality (n.)"]
+  },
+  {
+    "id": "397",
+    "word": "hub",
+    "partOfSpeech": "n.",
+    "ipa": "/hʌb/",
+    "meaning": "ศูนย์กลาง (การขนส่ง/ธุรกิจ)",
+    "example": "The port serves as a major logistics hub for Southeast Asia.",
+    "wordFamily": ["hubs (n.)"]
+  },
+  {
+    "id": "398",
+    "word": "hygiene",
+    "partOfSpeech": "n.",
+    "ipa": "/ˈhaɪ.dʒiːn/",
+    "meaning": "สุขอนามัย, ความสะอาด",
+    "example": "Food-processing plants must uphold strict hygiene standards.",
+    "wordFamily": ["hygienic (adj.)"]
+  },
+  {
+    "id": "399",
+    "word": "illustrate",
+    "partOfSpeech": "v.",
+    "ipa": "/ˈɪl.ə.streɪt/",
+    "meaning": "แสดงให้เห็นชัดเจน, ประกอบภาพ",
+    "example": "The bar chart illustrates quarterly revenue trends over three years.",
+    "wordFamily": ["illustration (n.)", "illustrative (adj.)"]
+  },
+  {
+    "id": "400",
+    "word": "immediate",
+    "partOfSpeech": "adj.",
+    "ipa": "/ɪˈmiː.di.ət/",
+    "meaning": "ทันทีทันใด, เร่งด่วน",
+    "example": "The defective wiring requires immediate attention from the technician.",
+    "wordFamily": ["immediately (adv.)"]
   }
 ]
