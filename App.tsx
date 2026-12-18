@@ -171,4 +171,106 @@ export function App() {
 
             {/* การ์ดคลังคำศัพท์แบบ 2 คอลัมน์ */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              {words.map((item
+              {words.map((item) => {
+                const isCustom = item.id.startsWith('custom-');
+                return (
+                  <div
+                    key={item.id}
+                    className={`bg-white/95 border ${theme.cardBorder} rounded-2xl p-4 shadow-sm flex flex-col justify-between gap-3`}
+                  >
+                    <div className="space-y-1.5 min-w-0">
+                      <div className="flex items-start justify-between gap-2">
+                        <span className={`text-lg font-extrabold leading-tight ${theme.accentText}`}>
+                          {item.word}
+                        </span>
+                        <div className="flex items-center gap-1 shrink-0">
+                          {isCustom && (
+                            <span className="text-[10px] px-2 py-0.5 rounded-full bg-purple-100 text-purple-700 font-semibold">
+                              เพิ่มเอง
+                            </span>
+                          )}
+                          <span className={`text-[11px] px-2.5 py-0.5 rounded-full font-semibold ${theme.accentBg} ${theme.accentText}`}>
+                            {item.partOfSpeech}
+                          </span>
+                        </div>
+                      </div>
+
+                      <p className="text-sm text-gray-700 leading-snug">
+                        {item.meaning}
+                      </p>
+
+                      {item.example && (
+                        <p className="text-xs text-gray-500 italic leading-relaxed">
+                          “{renderHighlightedExample(item.example, item.word)}”
+                        </p>
+                      )}
+
+                      {item.wordFamily && item.wordFamily.length > 0 && (
+                        <p className="text-[11px] text-gray-500 leading-snug">
+                          <span className="font-semibold">Family:</span>{' '}
+                          {item.wordFamily.join(', ')}
+                        </p>
+                      )}
+                    </div>
+
+                    <div className="pt-2 border-t border-gray-100 flex items-center justify-between gap-2">
+                      <p className="text-[11px] font-mono text-gray-500 truncate">
+                        {item.ipa || '—'}
+                      </p>
+                      <div className="flex items-center gap-1 shrink-0">
+                        <button
+                          onClick={() => audioService.speakWord(item.word, 1.0)}
+                          className={`px-2.5 py-1.5 rounded-xl border text-xs font-medium transition-colors ${theme.buttonBg} ${theme.accentText}`}
+                          title="ฟังความเร็วปกติ"
+                        >
+                          🔊
+                        </button>
+                        <button
+                          onClick={() => audioService.speakWord(item.word, 0.6)}
+                          className="px-2.5 py-1.5 rounded-xl border border-gray-200 bg-gray-50 hover:bg-gray-100 text-xs font-medium text-gray-600"
+                          title="ฟังแบบช้า"
+                        >
+                          0.6x
+                        </button>
+                        {isCustom && (
+                          <button
+                            onClick={() => deleteCustomWord(item.id)}
+                            className="px-2 py-1.5 rounded-xl border border-red-100 bg-red-50 hover:bg-red-100 text-[11px] font-medium text-red-600"
+                            title="ลบคำนี้"
+                          >
+                            ลบ
+                          </button>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        )}
+
+        {activeScreen === 'flashcard' && (
+          <FlashcardView
+            words={words}
+            onMarkMastered={markMastered}
+            onMarkLearning={markLearning}
+          />
+        )}
+
+        {activeScreen === 'quiz' && <QuizView questions={quizDeck} />}
+
+        {activeScreen === 'ipa' && (
+          <IpaGuideView
+            cardBorder={theme.cardBorder}
+            accentBg={theme.accentBg}
+            accentText={theme.accentText}
+            buttonBg={theme.buttonBg}
+          />
+        )}
+      </main>
+    </div>
+  );
+}
+
+export default App;
