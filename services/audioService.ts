@@ -3,7 +3,8 @@ class AudioService {
   private static instance: AudioService;
   private isUnlocked: boolean = false;
   private currentSpeed: number = 1.0;
-  private currentUtterance: SpeechSynthesisUtterance | null = null;
+  private audioEl: HTMLAudioElement | null = null;
+  private urlCache: Map<string, string | null> = new Map();
 
   private constructor() {}
 
@@ -14,105 +15,133 @@ class AudioService {
     return AudioService.instance;
   }
 
+  private getAudioEl(): HTMLAudioElement | null {
+    if (typeof window === 'undefined') return null;
+    if (!this.audioEl) {
+      this.audioEl = new Audio();
+      this.audioEl.preload = 'auto';
+    }
+    return this.audioEl;
+  }
+
   public unlock(): void {
     if (this.isUnlocked || typeof window === 'undefined') return;
-    try {
-      if ('AudioContext' in window || 'webkitAudioContext' in window) {
-        const AudioCtx =
-          window.AudioContext ||
-          (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
-        const ctx = new AudioCtx();
-        if (ctx.state === 'suspended') {
-          ctx.resume();
-        }
+    const el = this.getAudioEl();
+    if (el) {
+      // ปลดล็อกแท็ก Audio ครั้งแรกตอนผู้ใช้แตะปุ่ม เพื่อให้ iPadOS เล่นเสียงได้ต่อเนื่อง
+      el.src =
+        'data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA';
+      el.volume = 0;
+      const p = el.play();
+      if (p && typeof p.then === 'function') {
+        p.then(() => {
+          el.pause();
+          el.volume = 1;
+        }).catch(() => {
+          el.volume = 1;
+        });
       }
-      if ('speechSynthesis' in window && window.speechSynthesis.paused) {
-        window.speechSynthesis.resume();
-      }
-      this.isUnlocked = true;
-    } catch (e) {
-      console.warn('AudioContext init skipped:', e);
     }
+    this.isUnlocked = true;
   }
 
   public stop(): void {
+    if (this.audioEl) {
+      this.audioEl.pause();
+      this.audioEl.currentTime = 0;
+    }
     if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
       window.speechSynthesis.cancel();
-      this.currentUtterance = null;
     }
   }
 
-  public speakWord(text: string, rate: number = 1.0): Promise<void> {
-    this.unlock();
+  private async fetchMp3Url(word: string): Promise<string | null> {
+    const key = word.trim().toLowerCase();
+    if (!key || key.includes(' ')) return null;
+    if (this.urlCache.has(key)) return this.urlCache.get(key) ?? null;
 
+    try {
+      const res = await fetch(
+        `https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(key)}`
+      );
+      if (!res.ok) {
+        this.urlCache.set(key, null);
+        return null;
+      }
+      const data = await res.json();
+      const phonetics: Array<{ audio?: string }> = data?.[0]?.phonetics || [];
+      const audios = phonetics.map((p) => p.audio).filter((u): u is string => Boolean(u));
+
+      // เลือกเสียงสำเนียง UK ก่อน ถ้าไม่มีค่อยใช้เสียงแรกที่มี
+      const chosen =
+        audios.find((u) => u.includes('-uk.mp3')) ||
+        audios.find((u) => u.includes('-us.mp3')) ||
+        audios[0] ||
+        null;
+
+      this.urlCache.set(key, chosen);
+      return chosen;
+    } catch {
+      this.urlCache.set(key, null);
+      return null;
+    }
+  }
+
+  private speakFallback(text: string, rate: number): Promise<void> {
     return new Promise((resolve) => {
       if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
-        setTimeout(resolve, 400);
+        resolve();
         return;
       }
-
       const synth = window.speechSynthesis;
-      if (synth.paused) {
-        synth.resume();
-      }
+      if (synth.paused) synth.resume();
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = 'en-GB';
+      utterance.rate = rate;
+      utterance.volume = 1;
+      utterance.onend = () => resolve();
+      utterance.onerror = () => resolve();
+      synth.speak(utterance);
+    });
+  }
 
-      // ยกเลิกเฉพาะเมื่อกำลังพูดหรือมีคิวค้างอยู่ เพื่อกันบั๊กเสียงหายบน Safari iPadOS
-      const wasBusy = synth.speaking || synth.pending;
-      if (wasBusy) {
-        synth.cancel();
-      }
+  public async speakWord(text: string, rate: number = 1.0): Promise<void> {
+    this.unlock();
+    this.stop();
 
-      const doSpeak = () => {
-        const utterance = new SpeechSynthesisUtterance(text);
-        utterance.lang = 'en-GB';
-        utterance.rate = rate;
-        utterance.volume = 1;
+    const cleanText = text.trim();
+    const mp3Url = await this.fetchMp3Url(cleanText);
+    const el = this.getAudioEl();
 
-        const voices = synth.getVoices();
-        const targetVoice =
-          voices.find(
-            (v) =>
-              v.lang === 'en-GB' &&
-              (v.name.includes('Daniel') || v.name.includes('Serena') || v.name.includes('Kate'))
-          ) ||
-          voices.find((v) => v.lang.includes('en-GB')) ||
-          voices.find((v) => v.lang.startsWith('en'));
+    if (mp3Url && el) {
+      return new Promise((resolve) => {
+        el.src = mp3Url;
+        el.volume = 1;
+        el.playbackRate = rate;
 
-        if (targetVoice) {
-          utterance.voice = targetVoice;
-        }
-
-        let settled = false;
         const finish = () => {
-          if (settled) return;
-          settled = true;
-          this.currentUtterance = null;
+          el.onended = null;
+          el.onerror = null;
           resolve();
         };
 
-        // กันกรณี onend ไม่ทำงานบน iOS Safari
-        const fallbackTimer = setTimeout(finish, Math.max(2500, text.length * 200));
-
-        utterance.onend = () => {
-          clearTimeout(fallbackTimer);
+        el.onended = finish;
+        el.onerror = () => {
           finish();
-        };
-        utterance.onerror = () => {
-          clearTimeout(fallbackTimer);
-          finish();
+          this.speakFallback(cleanText, rate);
         };
 
-        // เก็บอ้างอิงไว้บน instance กันถูก garbage collect บน Safari
-        this.currentUtterance = utterance;
-        synth.speak(utterance);
-      };
+        const playPromise = el.play();
+        if (playPromise && typeof playPromise.catch === 'function') {
+          playPromise.catch(() => {
+            finish();
+            this.speakFallback(cleanText, rate);
+          });
+        }
+      });
+    }
 
-      if (wasBusy) {
-        setTimeout(doSpeak, 60);
-      } else {
-        doSpeak();
-      }
-    });
+    return this.speakFallback(cleanText, rate);
   }
 
   public async speakSequence(sequence: string[], intervalMs: number = 300): Promise<void> {
