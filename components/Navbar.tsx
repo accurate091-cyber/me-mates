@@ -8,6 +8,7 @@ import {
 } from '../themes';
 
 export type ScreenMode =
+  | 'home'
   | 'vocab'
   | 'flashcard'
   | 'quiz'
@@ -40,7 +41,7 @@ interface NavbarProps {
   stats?: ProgressStats;
 }
 
-const MAIN_NAV_ITEMS: { id: ScreenMode; label: string }[] = [
+const MAIN_NAV_ITEMS: { id: Exclude<ScreenMode, 'home'>; label: string }[] = [
   { id: 'vocab', label: 'คลังคำ' },
   { id: 'flashcard', label: 'แฟลชการ์ด' },
   { id: 'quiz', label: 'เกม' },
@@ -92,7 +93,6 @@ export function Navbar({
   const activeTheme = themes.find((t) => t.id === themeId) ?? getThemeById(themeId);
   const isDarkMode = checkIsDarkTheme(themeId);
 
-  // ชุดสีผิวสัมผัส: ธีมปกติใช้ขาว, ธีมเข้มเปลี่ยนเป็นครีมนวลถนอมสายตา
   const surfaceHeader = isDarkMode
     ? 'bg-[#FBF7EE]/90 border-[#E8DEC8]'
     : 'bg-white/80 border-gray-100';
@@ -121,7 +121,6 @@ export function Navbar({
     setDraftName(username);
   }, [username]);
 
-  // ปรับขนาดตัวอักษรทั้งหน้าและบันทึกค่าไว้
   useEffect(() => {
     const selected = FONT_SIZE_OPTIONS.find((opt) => opt.id === fontSize);
     if (selected) {
@@ -130,7 +129,6 @@ export function Navbar({
     }
   }, [fontSize]);
 
-  // ปิดดรอปดาวน์คู่มือเมื่อแตะพื้นที่อื่น
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
       if (guideRef.current && !guideRef.current.contains(e.target as Node)) {
@@ -160,9 +158,20 @@ export function Navbar({
       className={`sticky top-0 z-20 backdrop-blur border-b transition-colors ${surfaceHeader}`}
     >
       <div className="max-w-2xl mx-auto px-6 h-14 flex items-center justify-between gap-2">
-        <h1 className={`font-extrabold text-lg whitespace-nowrap ${textPrimary}`}>
+        <button
+          type="button"
+          onClick={() => {
+            onScreenChange('home');
+            setIsGuideOpen(false);
+            setIsMenuOpen(false);
+          }}
+          className={`font-extrabold text-lg whitespace-nowrap rounded-lg px-1.5 py-0.5 transition-opacity hover:opacity-80 cursor-pointer ${textPrimary} ${
+            activeScreen === 'home' ? 'underline underline-offset-4 decoration-2' : ''
+          }`}
+          title="กลับหน้าโฮม"
+        >
           Vocab Studio
-        </h1>
+        </button>
 
         <div className="flex items-center gap-2 min-w-0">
           <nav className={`flex items-center gap-1 p-1 rounded-xl ${navTrack}`}>
@@ -171,6 +180,7 @@ export function Navbar({
               return (
                 <button
                   key={item.id}
+                  type="button"
                   onClick={() => {
                     onScreenChange(item.id);
                     setIsGuideOpen(false);
@@ -252,7 +262,6 @@ export function Navbar({
               <div
                 className={`absolute right-0 mt-2 w-72 border rounded-2xl shadow-xl p-2 z-30 space-y-1.5 ${surfacePopup}`}
               >
-                {/* หัวเมนู + ปุ่มปิด */}
                 <div className={`flex items-center justify-between px-2.5 pt-1 pb-1.5 border-b ${dividerColor}`}>
                   <span className={`text-xs font-bold truncate ${textPrimary}`}>
                     สวัสดี, {username || 'ผู้เรียน'}
@@ -305,7 +314,7 @@ export function Navbar({
                   )}
                 </div>
 
-                {/* 2. เมนูธีมสี (ถาดจานสีน้ำ) */}
+                {/* 2. เมนูธีมสี */}
                 <div className={`border rounded-xl overflow-hidden ${dividerColor}`}>
                   <button
                     type="button"
@@ -347,7 +356,6 @@ export function Navbar({
                         })}
                       </div>
 
-                      {/* แสดงเฉพาะชื่อธีมที่กำลังเลือกอยู่ */}
                       {activeTheme && (
                         <div
                           className={`mt-2.5 flex items-center justify-center gap-1.5 px-2.5 py-1.5 border rounded-lg ${surfaceInput}`}
@@ -401,7 +409,6 @@ export function Navbar({
                   )}
                 </div>
 
-                {/* เวอร์ชัน */}
                 <p className={`text-[10px] text-center pt-1 ${textMuted}`}>
                   เวอร์ชัน 1.5.0
                 </p>
