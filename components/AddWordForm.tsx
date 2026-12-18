@@ -90,7 +90,7 @@ export function AddWordForm({
         className="w-full px-4 py-3 flex items-center justify-between text-left hover:bg-gray-50/70 transition-colors"
       >
         <span className={`font-bold text-sm ${accentText}`}>
-          ➕ เพิ่มคำศัพท์เอง (มี AI ช่วยเติม & ออกเสียง)
+          ➕ เพิ่มคำศัพท์เอง 
         </span>
         <span className="text-xs text-gray-500">{isOpen ? 'ซ่อนฟอร์ม ▲' : 'เปิดฟอร์ม ▼'}</span>
       </button>
@@ -112,7 +112,7 @@ export function AddWordForm({
               disabled={isLoading}
               className={`px-3 py-2 rounded-xl text-xs font-bold transition-all ${accentBg} ${accentText} disabled:opacity-60`}
             >
-              {isLoading ? 'กำลังค้นหา...' : '✨ AI ช่วยเติม'}
+              {isLoading ? 'กำลังค้นหา...' : '✨ AI เติม'}
             </button>
             <button
               type="button"
