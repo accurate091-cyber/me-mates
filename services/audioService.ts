@@ -2,8 +2,6 @@
 class AudioService {
   private static instance: AudioService;
   private currentSpeed: number = 1.0;
-  private audioEl: HTMLAudioElement | null = null;
-  private urlCache: Map<string, string | null> = new Map();
 
   private constructor() {}
 
@@ -22,84 +20,63 @@ class AudioService {
   }
 
   public stop(): void {
-    if (this.audioEl) {
-      this.audioEl.pause();
-      this.audioEl.currentTime = 0;
-    }
     if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
       window.speechSynthesis.cancel();
     }
   }
 
-  private async fetchMp3Url(word: string): Promise<string | null> {
-    const key = word.trim().toLowerCase();
-    if (!key || key.includes(' ')) return null;
-    if (this.urlCache.has(key)) return this.urlCache.get(key) ?? null;
-
-    try {
-      const res = await fetch(
-        `https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(key)}`
-      );
-      if (!res.ok) {
-        this.urlCache.set(key, null);
-        return null;
-      }
-      const data = await res.json();
-      const phonetics: Array<{ audio?: string }> = data?.[0]?.phonetics || [];
-      const audios = phonetics
-        .map((p) => p.audio)
-        .filter((u): u is string => Boolean(u));
-
-      const chosen =
-        audios.find((u) => u.includes('-uk.mp3')) ||
-        audios.find((u) => u.includes('-us.mp3')) ||
-        audios[0] ||
-        null;
-
-      this.urlCache.set(key, chosen);
-      return chosen;
-    } catch {
-      this.urlCache.set(key, null);
-      return null;
-    }
-  }
-
-  public async speakWord(text: string, rate: number = 1.0): Promise<void> {
-    this.stop();
-    const cleanText = text.trim();
-    const triedSpeech =
-      typeof window !== 'undefined' && 'speechSynthesis' in window;
-
-    const mp3Url = await this.fetchMp3Url(cleanText);
-
-    if (mp3Url) {
-      if (!this.audioEl) {
-        this.audioEl = new Audio();
-        this.audioEl.setAttribute('playsinline', 'true');
-      }
-      this.audioEl.src = mp3Url;
-      this.audioEl.playbackRate = rate;
-      try {
-        await this.audioEl.play();
+  public speakWord(text: string, rate: number = 1.0): Promise<void> {
+    return new Promise((resolve) => {
+      if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
+        resolve();
         return;
-      } catch (err) {
-        alert(`เล่น MP3 ไม่ได้: ${err instanceof Error ? err.message : String(err)}`);
       }
-    }
 
-    if (triedSpeech) {
       const synth = window.speechSynthesis;
-      if (synth.paused) synth.resume();
-      const utterance = new SpeechSynthesisUtterance(cleanText);
+      if (synth.paused) {
+        synth.resume();
+      }
+
+      // ไม่ใส่ await ก่อนสั่งพูด เพื่อให้ iPhone/iPad Safari ยอมรับการกดปุ่มทันที
+      const wasBusy = synth.speaking || synth.pending;
+      if (wasBusy) {
+        synth.cancel();
+      }
+
+      const utterance = new SpeechSynthesisUtterance(text.trim());
       utterance.lang = 'en-GB';
       utterance.rate = rate;
-      utterance.onerror = (e) => {
-        alert(`เล่นเสียงพูดไม่ได้: ${e.error}`);
+      utterance.volume = 1;
+
+      const voices = synth.getVoices();
+      const matchedVoice =
+        voices.find((v) => v.lang === 'en-GB') ||
+        voices.find((v) => v.lang.startsWith('en'));
+      if (matchedVoice) {
+        utterance.voice = matchedVoice;
+      }
+
+      let settled = false;
+      const finish = () => {
+        if (settled) return;
+        settled = true;
+        resolve();
       };
+
+      const fallbackTimer = setTimeout(finish, Math.max(2500, text.length * 200));
+
+      utterance.onend = () => {
+        clearTimeout(fallbackTimer);
+        finish();
+      };
+      utterance.onerror = (e) => {
+        clearTimeout(fallbackTimer);
+        alert(`เสียงพูด Error: ${e.error}`);
+        finish();
+      };
+
       synth.speak(utterance);
-    } else {
-      alert('เบราว์เซอร์นี้ไม่รองรับการเล่นเสียง');
-    }
+    });
   }
 
   public async speakSequence(
