@@ -3,11 +3,12 @@ import React, { useState, useEffect } from 'react';
 import { Navbar } from './components/Navbar';
 import { FlashcardView } from './components/FlashcardView';
 import { QuizView } from './components/QuizView';
+import { AddWordForm } from './components/AddWordForm';
+import { IpaGuideView } from './components/IpaGuideView';
 import { useStudyLogic } from './hooks/useStudyLogic';
 import { audioService } from './services/audioService';
 
-type ScreenMode = 'vocab' | 'flashcard' | 'quiz';
-
+type ScreenMode = 'vocab' | 'flashcard' | 'quiz' | 'ipa';
 type ThemeId = 'cream' | 'sakura' | 'lavender' | 'mint' | 'sky' | 'unicorn';
 
 interface ThemeConfig {
@@ -91,7 +92,15 @@ export function App() {
     return THEMES.some((t) => t.id === saved) ? (saved as ThemeId) : 'unicorn';
   });
 
-  const { words, quizDeck, markMastered, markLearning } = useStudyLogic();
+  const {
+    words,
+    quizDeck,
+    markMastered,
+    markLearning,
+    addCustomWord,
+    deleteCustomWord,
+  } = useStudyLogic();
+
   const theme = THEMES.find((t) => t.id === themeId) || THEMES[0];
 
   useEffect(() => {
@@ -102,7 +111,6 @@ export function App() {
     <div className={`min-h-screen transition-all duration-300 text-[#2D3142] ${theme.bg}`}>
       <Navbar activeScreen={activeScreen} onScreenChange={setActiveScreen} />
 
-      {/* แถบเลือก 6 ธีมพาสเทล */}
       <div className="max-w-2xl mx-auto px-6 pt-4 flex flex-wrap items-center gap-2">
         <span className="text-xs font-semibold text-gray-500 mr-1">ธีม:</span>
         {THEMES.map((t) => {
@@ -127,7 +135,14 @@ export function App() {
       <main className="py-5">
         {activeScreen === 'vocab' && (
           <div className="px-6 max-w-2xl mx-auto space-y-4">
-            <div className="flex items-center justify-between">
+            <AddWordForm
+              onAddWord={addCustomWord}
+              cardBorder={theme.cardBorder}
+              accentBg={theme.accentBg}
+              accentText={theme.accentText}
+            />
+
+            <div className="flex items-center justify-between pt-1">
               <h2 className={`text-xl font-bold ${theme.accentText}`}>
                 คลังคำศัพท์ ({words.length} คำ)
               </h2>
@@ -137,29 +152,61 @@ export function App() {
             </div>
 
             <div className="space-y-3">
-              {words.map((item) => (
-                <div
-                  key={item.id}
-                  className={`bg-white/95 border ${theme.cardBorder} rounded-2xl p-4 flex items-center justify-between shadow-sm`}
-                >
-                  <div>
-                    <div className="flex items-center gap-2">
-                      <span className="font-bold text-lg">{item.word}</span>
-                      <span className="text-xs text-gray-400">
-                        ({item.partOfSpeech})
-                      </span>
-                    </div>
-                    <p className="text-xs font-mono text-gray-500">{item.ipa}</p>
-                    <p className="text-sm text-gray-700 mt-1">{item.meaning}</p>
-                  </div>
-                  <button
-                    onClick={() => audioService.speakWord(item.word, 1.0)}
-                    className={`px-3.5 py-1.5 rounded-xl border text-sm font-medium transition-colors ${theme.buttonBg} ${theme.accentText}`}
+              {words.map((item) => {
+                const isCustom = item.id.startsWith('custom-');
+                return (
+                  <div
+                    key={item.id}
+                    className={`bg-white/95 border ${theme.cardBorder} rounded-2xl p-4 flex items-start justify-between gap-3 shadow-sm`}
                   >
-                    ฟัง
-                  </button>
-                </div>
-              ))}
+                    <div className="min-w-0">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="font-bold text-lg">{item.word}</span>
+                        <span className="text-xs text-gray-400">
+                          ({item.partOfSpeech})
+                        </span>
+                        {isCustom && (
+                          <span className="text-[10px] px-2 py-0.5 rounded-full bg-purple-100 text-purple-700 font-semibold">
+                            เพิ่มเอง
+                          </span>
+                        )}
+                      </div>
+                      {item.ipa && (
+                        <p className="text-xs font-mono text-gray-500">{item.ipa}</p>
+                      )}
+                      <p className="text-sm text-gray-700 mt-1">{item.meaning}</p>
+                      {item.example && (
+                        <p className="text-xs text-gray-500 italic mt-1">
+                          “{item.example}”
+                        </p>
+                      )}
+                      {item.wordFamily && item.wordFamily.length > 0 && (
+                        <p className="text-xs text-gray-500 mt-1">
+                          <span className="font-semibold">Family:</span>{' '}
+                          {item.wordFamily.join(', ')}
+                        </p>
+                      )}
+                    </div>
+
+                    <div className="flex flex-col gap-1.5 shrink-0">
+                      <button
+                        onClick={() => audioService.speakWord(item.word, 1.0)}
+                        className={`px-3.5 py-1.5 rounded-xl border text-sm font-medium transition-colors ${theme.buttonBg} ${theme.accentText}`}
+                      >
+                        ฟัง
+                      </button>
+                      {isCustom && (
+                        <button
+                          onClick={() => deleteCustomWord(item.id)}
+                          className="px-3 py-1 rounded-xl border border-red-100 bg-red-50 hover:bg-red-100 text-xs text-red-600"
+                        >
+                          ลบ
+                        </button>
+                      )}
+                    </div>
+                  </div>
+                );
+              })}
             </div>
           </div>
         )}
@@ -173,6 +220,15 @@ export function App() {
         )}
 
         {activeScreen === 'quiz' && <QuizView questions={quizDeck} />}
+
+        {activeScreen === 'ipa' && (
+          <IpaGuideView
+            cardBorder={theme.cardBorder}
+            accentBg={theme.accentBg}
+            accentText={theme.accentText}
+            buttonBg={theme.buttonBg}
+          />
+        )}
       </main>
     </div>
   );
