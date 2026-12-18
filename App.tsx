@@ -60,7 +60,7 @@ function renderHighlightedExample(example: string, targetWord: string) {
 }
 
 export function App() {
-  const [activeScreen, setActiveScreen] = useState<ScreenMode>('vocab');
+  const [activeScreen, setActiveScreen] = useState<ScreenMode>('home');
   const [themeId, setThemeId] = useState<ThemeId>(() => {
     const saved = localStorage.getItem('me-mates-theme') as ThemeId | null;
     return THEMES.some((t) => t.id === saved)
@@ -103,7 +103,6 @@ export function App() {
   const theme = getThemeById(themeId);
   const darkMode = isDarkTheme(themeId);
 
-  // ผิวครีมนวลสำหรับธีมโทนเข้ม ส่วนธีมสว่างคงโทนเดิม
   const cardSurface = darkMode
     ? 'bg-[#FBF7EE]/95 border-[#E3D7BE] text-[#2D2A24]'
     : `bg-white/95 ${theme.cardBorder}`;
@@ -128,7 +127,6 @@ export function App() {
     return { total: words.length, mastered, learning, newCount };
   }, [words]);
 
-  // กรองคำศัพท์จากทั้ง คำศัพท์, ความหมาย, คำอ่าน IPA, ประเภทคำ และ Word Family
   const filteredWords = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     if (!q) return words;
@@ -206,6 +204,66 @@ export function App() {
       />
 
       <main className="py-5">
+        {activeScreen === 'home' && (
+          <div className="px-6 max-w-2xl mx-auto space-y-4">
+            <div className={`border rounded-2xl p-6 shadow-sm space-y-4 ${cardSurface}`}>
+              <div className="space-y-1">
+                <span className={`inline-block text-[11px] px-3 py-1 rounded-full font-semibold ${theme.accentBg} ${theme.accentText}`}>
+                  หน้าโฮม
+                </span>
+                <h2 className={`text-2xl font-extrabold ${theme.accentText}`}>
+                  สวัสดี, {username || 'ผู้เรียน'}
+                </h2>
+                <p className="text-sm text-gray-600">
+                  เลือกโหมดฝึกคำศัพท์หรือเปิดคู่มือทบทวนต่อได้จากด้านล่าง
+                </p>
+              </div>
+
+              <div className="grid grid-cols-3 gap-2.5 text-center">
+                <div className={`border rounded-xl p-3 ${softBoxSurface}`}>
+                  <p className={`text-lg font-extrabold ${theme.accentText}`}>{stats.total}</p>
+                  <p className="text-[11px] text-gray-500">คำทั้งหมด</p>
+                </div>
+                <div className={`border rounded-xl p-3 ${softBoxSurface}`}>
+                  <p className="text-lg font-extrabold text-[#1E7A45]">{stats.mastered}</p>
+                  <p className="text-[11px] text-gray-500">จำได้แล้ว</p>
+                </div>
+                <div className={`border rounded-xl p-3 ${softBoxSurface}`}>
+                  <p className="text-lg font-extrabold text-[#92600A]">{stats.learning}</p>
+                  <p className="text-[11px] text-gray-500">กำลังฝึก</p>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1">
+                <button
+                  type="button"
+                  onClick={() => setActiveScreen('vocab')}
+                  className={`p-3.5 rounded-xl border text-left transition-colors ${theme.buttonBg} ${theme.accentText}`}
+                >
+                  <p className="text-sm font-extrabold">คลังคำศัพท์</p>
+                  <p className="text-[11px] text-gray-600 mt-0.5">ค้นหาและเพิ่มคำใหม่</p>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setActiveScreen('flashcard')}
+                  className={`p-3.5 rounded-xl border text-left transition-colors ${theme.buttonBg} ${theme.accentText}`}
+                >
+                  <p className="text-sm font-extrabold">แฟลชการ์ด</p>
+                  <p className="text-[11px] text-gray-600 mt-0.5">ทบทวนคำที่ยังไม่แม่น</p>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setActiveScreen('quiz')}
+                  className={`p-3.5 rounded-xl border text-left transition-colors ${theme.buttonBg} ${theme.accentText}`}
+                >
+                  <p className="text-sm font-extrabold">เกม</p>
+                  <p className="text-[11px] text-gray-600 mt-0.5">ทดสอบคำที่จำได้แล้ว</p>
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
+
         {activeScreen === 'vocab' && (
           <div className="px-6 max-w-2xl mx-auto space-y-4">
             {/* ช่องค้นหาสไตล์ดิกชันนารี + AI */}
@@ -259,7 +317,6 @@ export function App() {
                 <p className="text-xs text-red-600 px-1">{aiError}</p>
               )}
 
-              {/* การ์ดแสดงผลลัพธ์จากการค้นหาด้วย AI */}
               {aiResult && (
                 <div className={`border rounded-xl p-3.5 space-y-2 ${softBoxSurface}`}>
                   <div className="flex items-start justify-between gap-2">
