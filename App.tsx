@@ -1,6 +1,6 @@
 // App.tsx
 import React, { useState, useEffect, useMemo } from 'react';
-import { Navbar } from './components/Navbar';
+import { Navbar, type ScreenMode } from './components/Navbar';
 import { FlashcardView } from './components/FlashcardView';
 import { QuizView } from './components/QuizView';
 import { AddWordForm } from './components/AddWordForm';
@@ -14,7 +14,6 @@ import {
   type AutoFillResult,
 } from './services/wordHelperService';
 
-type ScreenMode = 'vocab' | 'flashcard' | 'quiz' | 'ipa' | 'tense';
 type ThemeId = 'cream' | 'sakura' | 'lavender' | 'mint' | 'sky' | 'unicorn';
 
 interface ThemeConfig {
@@ -91,6 +90,27 @@ const THEMES: ThemeConfig[] = [
   },
 ];
 
+const UPCOMING_GUIDES: Partial<
+  Record<ScreenMode, { title: string; desc: string }>
+> = {
+  pos: {
+    title: 'Part of Speech',
+    desc: 'สรุปหน้าที่คำ ชนิดของคำ และ Suffix ที่เจอบ่อยในข้อสอบ TOEIC',
+  },
+  advanced: {
+    title: 'โครงสร้างประโยคขั้นสูง',
+    desc: 'รวมโครงสร้างประโยคสำคัญ เช่น การลดรูปประโยคและโครงสร้างซับซ้อน',
+  },
+  connectors: {
+    title: 'การเชื่อมโยงประโยค',
+    desc: 'รวมคำเชื่อม (Conjunctions / Transitions) และวิธีเลือกใช้ให้ถูกบริบท',
+  },
+  collocations: {
+    title: 'คำศัพท์คู่ใช้ร่วม',
+    desc: 'รวมกลุ่มคำและ Collocations ยอดฮิตที่มักออกคู่กันในข้อสอบ',
+  },
+};
+
 function renderHighlightedExample(example: string, targetWord: string) {
   const clean = targetWord.trim();
   if (!clean) return example;
@@ -129,6 +149,7 @@ export function App() {
   useEffect(() => {
     localStorage.setItem('me-mates-username', username);
   }, [username]);
+
   const {
     words,
     markMastered,
@@ -136,7 +157,8 @@ export function App() {
     addCustomWord,
     deleteCustomWord,
   } = useStudyLogic(username);
-const masteredWords = useMemo(
+
+  const masteredWords = useMemo(
     () => words.filter((w) => w.status === 'mastered'),
     [words]
   );
@@ -145,12 +167,12 @@ const masteredWords = useMemo(
     () => vocabService.getQuizDeck(masteredWords, words),
     [masteredWords, words]
   );
+
   const theme = THEMES.find((t) => t.id === themeId) || THEMES[0];
 
   useEffect(() => {
     localStorage.setItem('me-mates-theme', themeId);
   }, [themeId]);
-
 
   const stats = useMemo(() => {
     const mastered = words.filter((w) => w.status === 'mastered').length;
@@ -216,6 +238,8 @@ const masteredWords = useMemo(
   const isAlreadyInDeck = aiResult
     ? words.some((w) => w.word.toLowerCase() === aiResult.word.toLowerCase())
     : false;
+
+  const upcomingGuide = UPCOMING_GUIDES[activeScreen];
 
   return (
     <div className={`min-h-screen transition-all duration-300 text-[#2D3142] ${theme.bg}`}>
@@ -490,7 +514,7 @@ const masteredWords = useMemo(
           />
         )}
 
-     {activeScreen === 'quiz' &&
+        {activeScreen === 'quiz' &&
           (masteredQuizDeck.length > 0 ? (
             <QuizView questions={masteredQuizDeck} />
           ) : (
@@ -499,7 +523,7 @@ const masteredWords = useMemo(
                 ยังไม่มีคำศัพท์ที่จำได้แล้ว
               </p>
               <p className="text-sm text-gray-500">
-                ลองไปฝึกในหน้าแฟลชการ์ดแล้วกด “จำได้แล้ว” ก่อนนะครับ แล้วคำเหล่านั้นจะมาออกในควิซนี้
+                ลองไปฝึกในหน้าแฟลชการ์ดแล้วกด “จำได้แล้ว” ก่อนนะครับ แล้วคำเหล่านั้นจะมาออกในเกมนี้
               </p>
               <button
                 type="button"
@@ -519,6 +543,7 @@ const masteredWords = useMemo(
             buttonBg={theme.buttonBg}
           />
         )}
+
         {activeScreen === 'tense' && (
           <TenseGuideView
             cardBorder={theme.cardBorder}
@@ -526,6 +551,33 @@ const masteredWords = useMemo(
             accentText={theme.accentText}
             buttonBg={theme.buttonBg}
           />
+        )}
+
+        {upcomingGuide && (
+          <div className="px-6 max-w-2xl mx-auto py-10">
+            <div
+              className={`bg-white/95 border ${theme.cardBorder} rounded-2xl p-8 text-center space-y-3 shadow-sm`}
+            >
+              <span
+                className={`inline-block text-[11px] px-3 py-1 rounded-full font-semibold ${theme.accentBg} ${theme.accentText}`}
+              >
+                กำลังจัดเตรียมเนื้อหา
+              </span>
+              <h2 className={`text-xl font-extrabold ${theme.accentText}`}>
+                {upcomingGuide.title}
+              </h2>
+              <p className="text-sm text-gray-600">{upcomingGuide.desc}</p>
+              <div className="pt-2">
+                <button
+                  type="button"
+                  onClick={() => setActiveScreen('vocab')}
+                  className={`px-4 py-2 rounded-xl border text-xs font-bold transition-colors ${theme.buttonBg} ${theme.accentText}`}
+                >
+                  กลับไปหน้าคลังคำศัพท์
+                </button>
+              </div>
+            </div>
+          </div>
         )}
       </main>
     </div>
