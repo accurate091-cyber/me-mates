@@ -352,6 +352,27 @@ export const THEMES: ThemeConfig[] = [
     accentText: 'text-[#5C3A21]',
     buttonBg: 'bg-[#FBF7EE] hover:bg-[#F4EDE0] border-[#E3D7BE]',
     isDark: true,
+  },  {
+    id: 'burgundy-cream',
+    name: 'Burgundy Cream',
+    dot: 'bg-[#6D283A]',
+    bg: 'bg-[#461724]',
+    cardBorder: 'border-[#E3D7BE]',
+    accentBg: 'bg-[#F4EDE0]',
+    accentText: 'text-[#6D283A]',
+    buttonBg: 'bg-[#FBF7EE] hover:bg-[#F4EDE0] border-[#E3D7BE]',
+    isDark: true,
+  },
+  {
+    id: 'petrol-cream',
+    name: 'Petrol Cream',
+    dot: 'bg-[#1F5A6E]',
+    bg: 'bg-[#133845]',
+    cardBorder: 'border-[#E3D7BE]',
+    accentBg: 'bg-[#F4EDE0]',
+    accentText: 'text-[#1F5A6E]',
+    buttonBg: 'bg-[#FBF7EE] hover:bg-[#F4EDE0] border-[#E3D7BE]',
+    isDark: true,
   },
   ];
 
