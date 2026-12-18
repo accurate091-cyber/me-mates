@@ -20,6 +20,7 @@ class AudioService {
     if (!this.audioEl) {
       this.audioEl = new Audio();
       this.audioEl.preload = 'auto';
+      this.audioEl.setAttribute('playsinline', 'true');
     }
     return this.audioEl;
   }
@@ -27,26 +28,32 @@ class AudioService {
   public unlock(): void {
     if (this.isUnlocked || typeof window === 'undefined') return;
     const el = this.getAudioEl();
-    if (el) {
-      // ปลดล็อกแท็ก Audio ครั้งแรกตอนผู้ใช้แตะปุ่ม เพื่อให้ iPadOS เล่นเสียงได้ต่อเนื่อง
+    if (!el) return;
+
+    try {
+      // เล่นไฟล์เสียงเงียบสั้น ๆ เพื่อให้ Safari บน iPadOS ยอมรับสิทธิ์เล่นเสียงของแท็กนี้
       el.src =
         'data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA';
-      el.volume = 0;
+      el.muted = true;
       const p = el.play();
       if (p && typeof p.then === 'function') {
         p.then(() => {
-          el.pause();
-          el.volume = 1;
+          el.muted = false;
+          this.isUnlocked = true;
         }).catch(() => {
-          el.volume = 1;
+          el.muted = false;
         });
+      } else {
+        el.muted = false;
+        this.isUnlocked = true;
       }
+    } catch {
+      el.muted = false;
     }
-    this.isUnlocked = true;
   }
 
   public stop(): void {
-    if (this.audioEl) {
+    if (this.audioEl && !this.audioEl.src.startsWith('data:audio/wav')) {
       this.audioEl.pause();
       this.audioEl.currentTime = 0;
     }
@@ -70,9 +77,10 @@ class AudioService {
       }
       const data = await res.json();
       const phonetics: Array<{ audio?: string }> = data?.[0]?.phonetics || [];
-      const audios = phonetics.map((p) => p.audio).filter((u): u is string => Boolean(u));
+      const audios = phonetics
+        .map((p) => p.audio)
+        .filter((u): u is string => Boolean(u));
 
-      // เลือกเสียงสำเนียง UK ก่อน ถ้าไม่มีค่อยใช้เสียงแรกที่มี
       const chosen =
         audios.find((u) => u.includes('-uk.mp3')) ||
         audios.find((u) => u.includes('-us.mp3')) ||
@@ -98,7 +106,6 @@ class AudioService {
       const utterance = new SpeechSynthesisUtterance(text);
       utterance.lang = 'en-GB';
       utterance.rate = rate;
-      utterance.volume = 1;
       utterance.onend = () => resolve();
       utterance.onerror = () => resolve();
       synth.speak(utterance);
@@ -106,8 +113,9 @@ class AudioService {
   }
 
   public async speakWord(text: string, rate: number = 1.0): Promise<void> {
-    this.unlock();
+    // หยุดเฉพาะเสียงคำศัพท์เดิมก่อน แล้วค่อยปลดล็อก
     this.stop();
+    this.unlock();
 
     const cleanText = text.trim();
     const mp3Url = await this.fetchMp3Url(cleanText);
@@ -115,8 +123,8 @@ class AudioService {
 
     if (mp3Url && el) {
       return new Promise((resolve) => {
+        el.muted = false;
         el.src = mp3Url;
-        el.volume = 1;
         el.playbackRate = rate;
 
         const finish = () => {
@@ -144,7 +152,10 @@ class AudioService {
     return this.speakFallback(cleanText, rate);
   }
 
-  public async speakSequence(sequence: string[], intervalMs: number = 300): Promise<void> {
+  public async speakSequence(
+    sequence: string[],
+    intervalMs: number = 300
+  ): Promise<void> {
     for (const item of sequence) {
       await this.speakWord(item, this.currentSpeed);
       if (intervalMs > 0) {
