@@ -342,7 +342,14 @@ export const THEMES: ThemeConfig[] = [
     buttonBg: 'bg-[#FBF7EE] hover:bg-[#F4EDE0] border-[#E3D7BE]',
     isDark: true,
   },
-  {
+    {
     id: 'midnight-amber',
     name: 'Espresso Cream',
-    dot: 'bg-[#5C3A
+    dot: 'bg-[#5C3A21]',
+    bg: 'bg-[#3B2414]',
+    cardBorder: 'border-[#E3D7BE]',
+    accentBg: 'bg-[#F4EDE0]',
+    accentText: 'text-[#5C3A21]',
+    buttonBg: 'bg-[#FBF7EE] hover:bg-[#F4EDE0] border-[#E3D7BE]',
+    isDark: true,
+  },
