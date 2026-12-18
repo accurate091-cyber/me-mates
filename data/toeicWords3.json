@@ -43,5 +43,455 @@
     "meaning": "การจัดส่งสินค้า, สินค้าที่จัดส่ง",
     "example": "The latest shipment of raw materials arrived two days ahead of schedule.",
     "wordFamily": ["ship (v.)", "shipper (n.)"]
+  },
+  {
+    "id": "401",
+    "word": "immune",
+    "partOfSpeech": "adj.",
+    "ipa": "/ɪˈmjuːn/",
+    "meaning": "มีภูมิคุ้มกัน, ไม่ได้รับผลกระทบจาก",
+    "example": "No industry is completely immune to rising inflation.",
+    "wordFamily": ["immunity (n.)", "immunize (v.)"]
+  },
+  {
+    "id": "402",
+    "word": "impartial",
+    "partOfSpeech": "adj.",
+    "ipa": "/ɪmˈpɑː.ʃəl/",
+    "meaning": "เป็นกลาง, ไม่ลำเอียง",
+    "example": "An impartial mediator was hired to settle the labor dispute.",
+    "wordFamily": ["impartially (adv.)", "impartiality (n.)"]
+  },
+  {
+    "id": "403",
+    "word": "imperative",
+    "partOfSpeech": "adj.",
+    "ipa": "/ɪmˈper.ə.tɪv/",
+    "meaning": "จำเป็นอย่างยิ่ง, เร่งด่วน",
+    "example": "It is imperative that all technicians wear safety goggles on site.",
+    "wordFamily": ["imperatively (adv.)"]
+  },
+  {
+    "id": "404",
+    "word": "implication",
+    "partOfSpeech": "n.",
+    "ipa": "/ˌɪm.plɪˈkeɪ.ʃən/",
+    "meaning": "ผลกระทบที่ตามมา, ความหมายโดยนัย",
+    "example": "Management reviewed the financial implications of the proposed merger.",
+    "wordFamily": ["imply (v.)", "implied (adj.)"]
+  },
+  {
+    "id": "405",
+    "word": "implicit",
+    "partOfSpeech": "adj.",
+    "ipa": "/ɪmˈplɪs.ɪt/",
+    "meaning": "โดยนัย, ไม่ได้พูดออกมาตรง ๆ",
+    "example": "There is an implicit agreement that confidential data stays private.",
+    "wordFamily": ["implicitly (adv.)"]
+  },
+  {
+    "id": "406",
+    "word": "import",
+    "partOfSpeech": "v.",
+    "ipa": "/ɪmˈpɔːt/",
+    "meaning": "นำเข้า (สินค้าจากต่างประเทศ)",
+    "example": "We import specialized pigments from suppliers in Germany.",
+    "wordFamily": ["importer (n.)", "importation (n.)"]
+  },
+  {
+    "id": "407",
+    "word": "incident",
+    "partOfSpeech": "n.",
+    "ipa": "/ˈɪn.sɪ.dənt/",
+    "meaning": "เหตุการณ์ (มักเป็นเหตุไม่คาดคิด/ปัญหา)",
+    "example": "Please file a formal report following any workplace safety incident.",
+    "wordFamily": ["incidental (adj.)"]
+  },
+  {
+    "id": "408",
+    "word": "incorporate",
+    "partOfSpeech": "v.",
+    "ipa": "/ɪnˈkɔː.pər.eɪt/",
+    "meaning": "รวมเข้าด้วยกัน, นำมารวมไว้ใน",
+    "example": "We will incorporate customer feedback into the next software release.",
+    "wordFamily": ["incorporation (n.)", "incorporated (adj.)"]
+  },
+  {
+    "id": "409",
+    "word": "index",
+    "partOfSpeech": "n.",
+    "ipa": "/ˈɪn.deks/",
+    "meaning": "ดัชนี, สารบัญ",
+    "example": "The consumer price index rose slightly over the last quarter.",
+    "wordFamily": ["indexes (n.)", "indices (n.)"]
+  },
+  {
+    "id": "410",
+    "word": "indispensable",
+    "partOfSpeech": "adj.",
+    "ipa": "/ˌɪn.dɪˈspen.sə.bəl/",
+    "meaning": "ขาดไม่ได้, จำเป็นอย่างยิ่ง",
+    "example": "Good Excel skills are indispensable for this operations analyst role.",
+    "wordFamily": ["indispensably (adv.)"]
+  },
+  {
+    "id": "411",
+    "word": "individual",
+    "partOfSpeech": "n.",
+    "ipa": "/ˌɪn.dɪˈvɪdʒ.u.əl/",
+    "meaning": "บุคคล, รายบุคคล",
+    "example": "Each individual must present a photo ID at the reception desk.",
+    "wordFamily": ["individually (adv.)"]
+  },
+  {
+    "id": "412",
+    "word": "induce",
+    "partOfSpeech": "v.",
+    "ipa": "/ɪnˈdjuːs/",
+    "meaning": "ชักจูง, ก่อให้เกิด",
+    "example": "Lower interest rates may induce businesses to borrow and expand.",
+    "wordFamily": ["inducement (n.)"]
+  },
+  {
+    "id": "413",
+    "word": "industry",
+    "partOfSpeech": "n.",
+    "ipa": "/ˈɪn.də.stri/",
+    "meaning": "อุตสาหกรรม",
+    "example": "She has worked in the chemical manufacturing industry for eight years.",
+    "wordFamily": ["industrial (adj.)"]
+  },
+  {
+    "id": "414",
+    "word": "inevitable",
+    "partOfSpeech": "adj.",
+    "ipa": "/ɪˈnev.ɪ.tə.bəl/",
+    "meaning": "หลีกเลี่ยงไม่ได้",
+    "example": "Minor delays are inevitable during peak holiday shipping periods.",
+    "wordFamily": ["inevitably (adv.)", "inevitability (n.)"]
+  },
+  {
+    "id": "415",
+    "word": "inflation",
+    "partOfSpeech": "n.",
+    "ipa": "/ɪnˈfleɪ.ʃən/",
+    "meaning": "ภาวะเงินเฟ้อ",
+    "example": "Salaries were adjusted slightly to help offset rising inflation.",
+    "wordFamily": ["inflationary (adj.)"]
+  },
+  {
+    "id": "416",
+    "word": "infrastructure",
+    "partOfSpeech": "n.",
+    "ipa": "/ˈɪn.frə.strʌk.tʃər/",
+    "meaning": "โครงสร้างพื้นฐาน (ถนน/ระบบไอที/ไฟฟ้า)",
+    "example": "The city plans to upgrade its public transit infrastructure next year.",
+    "wordFamily": []
+  },
+  {
+    "id": "417",
+    "word": "inherent",
+    "partOfSpeech": "adj.",
+    "ipa": "/ɪnˈhɪə.rənt/",
+    "meaning": "ที่มีอยู่โดยธรรมชาติ, ติดตัวมา",
+    "example": "Every overseas investment carries some inherent financial risk.",
+    "wordFamily": ["inherently (adv.)"]
+  },
+  {
+    "id": "418",
+    "word": "inhibit",
+    "partOfSpeech": "v.",
+    "ipa": "/ɪnˈhɪb.ɪt/",
+    "meaning": "ยับยั้ง, ขัดขวาง",
+    "example": "High raw material costs may inhibit growth in the construction sector.",
+    "wordFamily": ["inhibition (n.)", "inhibitor (n.)"]
+  },
+  {
+    "id": "419",
+    "word": "initial",
+    "partOfSpeech": "adj.",
+    "ipa": "/ɪˈnɪʃ.əl/",
+    "meaning": "เริ่มต้น, ขั้นแรก",
+    "example": "Our initial budget estimate was approved by the steering committee.",
+    "wordFamily": ["initially (adv.)"]
+  },
+  {
+    "id": "420",
+    "word": "initiative",
+    "partOfSpeech": "n.",
+    "ipa": "/ɪˈnɪʃ.ə.tɪv/",
+    "meaning": "ความคิดริเริ่ม, โครงการใหม่",
+    "example": "The firm launched a green packaging initiative to reduce plastic waste.",
+    "wordFamily": ["initiate (v.)"]
+  },
+  {
+    "id": "421",
+    "word": "innovate",
+    "partOfSpeech": "v.",
+    "ipa": "/ˈɪn.ə.veɪt/",
+    "meaning": "คิดค้นนวัตกรรมใหม่ ๆ",
+    "example": "Competitors must constantly innovate to keep customers engaged.",
+    "wordFamily": ["innovation (n.)", "innovative (adj.)"]
+  },
+  {
+    "id": "422",
+    "word": "insight",
+    "partOfSpeech": "n.",
+    "ipa": "/ˈɪn.saɪt/",
+    "meaning": "ข้อมูลเชิงลึก, ความเข้าใจอย่างถ่องแท้",
+    "example": "The survey gives valuable insight into changing consumer preferences.",
+    "wordFamily": ["insightful (adj.)"]
+  },
+  {
+    "id": "423",
+    "word": "instill",
+    "partOfSpeech": "v.",
+    "ipa": "/ɪnˈstɪl/",
+    "meaning": "ปลูกฝัง (ทัศนคติ/ค่านิยม)",
+    "example": "The training program aims to instill a strong culture of safety.",
+    "wordFamily": []
+  },
+  {
+    "id": "424",
+    "word": "institution",
+    "partOfSpeech": "n.",
+    "ipa": "/ˌɪn.stɪˈtjuː.ʃən/",
+    "meaning": "สถาบัน, องค์กร",
+    "example": "Several major financial institutions backed the infrastructure loan.",
+    "wordFamily": ["institutional (adj.)"]
+  },
+  {
+    "id": "425",
+    "word": "instruct",
+    "partOfSpeech": "v.",
+    "ipa": "/ɪnˈstrʌkt/",
+    "meaning": "สั่งการ, แนะนำวิธีปฏิบัติ",
+    "example": "Please instruct all visitors to sign in at the security gate.",
+    "wordFamily": ["instruction (n.)", "instructor (n.)"]
+  },
+  {
+    "id": "426",
+    "word": "intangible",
+    "partOfSpeech": "adj.",
+    "ipa": "/ɪnˈtæn.dʒə.bəl/",
+    "meaning": "ที่จับต้องไม่ได้ (เช่น ชื่อเสียง/แบรนด์)",
+    "example": "Customer goodwill is a valuable intangible asset for any brand.",
+    "wordFamily": []
+  },
+  {
+    "id": "427",
+    "word": "integral",
+    "partOfSpeech": "adj.",
+    "ipa": "/ˈɪn.tɪ.ɡrəl/",
+    "meaning": "ที่เป็นส่วนสำคัญขาดไม่ได้",
+    "example": "Quality assurance is an integral part of our manufacturing process.",
+    "wordFamily": ["integrally (adv.)"]
+  },
+  {
+    "id": "428",
+    "word": "integrate",
+    "partOfSpeech": "v.",
+    "ipa": "/ˈɪn.tɪ.ɡreɪt/",
+    "meaning": "ผสานรวมเข้าด้วยกัน",
+    "example": "IT plans to integrate the attendance system with monthly payroll.",
+    "wordFamily": ["integration (n.)", "integrated (adj.)"]
+  },
+  {
+    "id": "429",
+    "word": "integrity",
+    "partOfSpeech": "n.",
+    "ipa": "/ɪnˈteɡ.rə.ti/",
+    "meaning": "ความซื่อสัตย์สุจริต, ความสมบูรณ์ของข้อมูล",
+    "example": "The company prides itself on maintaining high ethical integrity.",
+    "wordFamily": []
+  },
+  {
+    "id": "430",
+    "word": "intensify",
+    "partOfSpeech": "v.",
+    "ipa": "/ɪnˈten.sɪ.faɪ/",
+    "meaning": "ทวีความรุนแรงขึ้น, เข้มข้นขึ้น",
+    "example": "Competition in the online retail market continues to intensify.",
+    "wordFamily": ["intense (adj.)", "intensity (n.)"]
+  },
+  {
+    "id": "431",
+    "word": "interim",
+    "partOfSpeech": "adj.",
+    "ipa": "/ˈɪn.tər.ɪm/",
+    "meaning": "ชั่วคราว, รักษาการ",
+    "example": "Mr. Chen will serve as interim director until a replacement is hired.",
+    "wordFamily": []
+  },
+  {
+    "id": "432",
+    "word": "internal",
+    "partOfSpeech": "adj.",
+    "ipa": "/ɪnˈtɜː.nəl/",
+    "meaning": "ภายในองค์กร",
+    "example": "This memo is strictly for internal distribution among full-time staff.",
+    "wordFamily": ["internally (adv.)"]
+  },
+  {
+    "id": "433",
+    "word": "interpret",
+    "partOfSpeech": "v.",
+    "ipa": "/ɪnˈtɜː.prɪt/",
+    "meaning": "ตีความ, แปลความหมาย",
+    "example": "Analysts interpret the sales figures as a sign of steady recovery.",
+    "wordFamily": ["interpretation (n.)", "interpreter (n.)"]
+  },
+  {
+    "id": "434",
+    "word": "intervene",
+    "partOfSpeech": "v.",
+    "ipa": "/ˌɪn.təˈviːn/",
+    "meaning": "เข้าแทรกแซง, เข้ามาช่วยไกล่เกลี่ย",
+    "example": "The regional manager had to intervene to resolve the scheduling conflict.",
+    "wordFamily": ["intervention (n.)"]
+  },
+  {
+    "id": "435",
+    "word": "intricate",
+    "partOfSpeech": "adj.",
+    "ipa": "/ˈɪn.trɪ.kət/",
+    "meaning": "ซับซ้อน, ละเอียดประณีต",
+    "example": "Assembling the intricate electronic panel requires specialized tools.",
+    "wordFamily": ["intricacy (n.)", "intricately (adv.)"]
+  },
+  {
+    "id": "436",
+    "word": "intrinsic",
+    "partOfSpeech": "adj.",
+    "ipa": "/ɪnˈtrɪn.zɪk/",
+    "meaning": "ที่แท้จริงภายใน, มีคุณค่าในตัวเอง",
+    "example": "Reliability adds intrinsic value to every product we manufacture.",
+    "wordFamily": ["intrinsically (adv.)"]
+  },
+  {
+    "id": "437",
+    "word": "invalid",
+    "partOfSpeech": "adj.",
+    "ipa": "/ɪnˈvæl.ɪd/",
+    "meaning": "ไม่ถูกต้อง, ใช้ไม่ได้, เป็นโมฆะ",
+    "example": "The discount code is invalid because the promotion ended yesterday.",
+    "wordFamily": ["invalidate (v.)", "invalidity (n.)"]
+  },
+  {
+    "id": "438",
+    "word": "invest",
+    "partOfSpeech": "v.",
+    "ipa": "/ɪnˈvest/",
+    "meaning": "ลงทุน",
+    "example": "The board voted to invest heavily in automated warehouse equipment.",
+    "wordFamily": ["investment (n.)", "investor (n.)"]
+  },
+  {
+    "id": "439",
+    "word": "isolate",
+    "partOfSpeech": "v.",
+    "ipa": "/ˈaɪ.sə.leɪt/",
+    "meaning": "แยกออก, คัดแยกออกมา",
+    "example": "Engineers worked quickly to isolate the faulty network switch.",
+    "wordFamily": ["isolation (n.)", "isolated (adj.)"]
+  },
+  {
+    "id": "440",
+    "word": "issue",
+    "partOfSpeech": "v.",
+    "ipa": "/ˈɪʃ.uː/",
+    "meaning": "ออกให้ (ใบเสร็จ/บัตร/ประกาศ)",
+    "example": "The airline will issue a travel voucher for the canceled flight.",
+    "wordFamily": ["issuance (n.)"]
+  },
+  {
+    "id": "441",
+    "word": "jeopardize",
+    "partOfSpeech": "v.",
+    "ipa": "/ˈdʒep.ə.daɪz/",
+    "meaning": "ทำให้ตกอยู่ในความเสี่ยง, เป็นอันตรายต่อ",
+    "example": "Missing the submission deadline could jeopardize our entire bid.",
+    "wordFamily": ["jeopardy (n.)"]
+  },
+  {
+    "id": "442",
+    "word": "joint",
+    "partOfSpeech": "adj.",
+    "ipa": "/dʒɔɪnt/",
+    "meaning": "ร่วมกัน (เช่น การร่วมทุน/แถลงการณ์ร่วม)",
+    "example": "The two companies launched a joint venture to expand into Laos.",
+    "wordFamily": ["jointly (adv.)"]
+  },
+  {
+    "id": "443",
+    "word": "journal",
+    "partOfSpeech": "n.",
+    "ipa": "/ˈdʒɜː.nəl/",
+    "meaning": "วารสารวิชาการ, สมุดบันทึกรายวัน",
+    "example": "Her research findings were published in an engineering journal.",
+    "wordFamily": ["journalist (n.)", "journalism (n.)"]
+  },
+  {
+    "id": "444",
+    "word": "justify",
+    "partOfSpeech": "v.",
+    "ipa": "/ˈdʒʌs.tɪ.faɪ/",
+    "meaning": "ให้เหตุผลสนับสนุน, พิสูจน์ความเหมาะสม",
+    "example": "Strong sales growth helps justify the higher marketing budget.",
+    "wordFamily": ["justification (n.)", "justified (adj.)"]
+  },
+  {
+    "id": "445",
+    "word": "keynote",
+    "partOfSpeech": "n.",
+    "ipa": "/ˈkiː.nəʊt/",
+    "meaning": "สุนทรพจน์เปิดงาน/หัวใจสำคัญของการประชุม",
+    "example": "The CEO will deliver the keynote address at 9:00 a.m. sharp.",
+    "wordFamily": []
+  },
+  {
+    "id": "446",
+    "word": "labor",
+    "partOfSpeech": "n.",
+    "ipa": "/ˈleɪ.bər/",
+    "meaning": "แรงงาน, ค่าแรง",
+    "example": "Rising labor costs prompted the plant to automate packaging lines.",
+    "wordFamily": ["laborer (n.)"]
+  },
+  {
+    "id": "447",
+    "word": "landscape",
+    "partOfSpeech": "n.",
+    "ipa": "/ˈlænd.skeɪp/",
+    "meaning": "ภาพรวมตลาด/สถานการณ์, ภูมิทัศน์",
+    "example": "Digital banking has transformed the regional financial landscape.",
+    "wordFamily": []
+  },
+  {
+    "id": "448",
+    "word": "legitimate",
+    "partOfSpeech": "adj.",
+    "ipa": "/lɪˈdʒɪt.ɪ.mət/",
+    "meaning": "ถูกต้องตามกฎหมาย, สมเหตุสมผล",
+    "example": "Customers raised a legitimate concern regarding the delivery fee.",
+    "wordFamily": ["legitimately (adv.)", "legitimacy (n.)"]
+  },
+  {
+    "id": "449",
+    "word": "leverage",
+    "partOfSpeech": "v.",
+    "ipa": "/ˈliː.vər.ɪdʒ/",
+    "meaning": "ใช้ประโยชน์สูงสุดจาก (ทรัพยากร/จุดแข็ง)",
+    "example": "We can leverage our existing distribution network to cut costs.",
+    "wordFamily": []
+  },
+  {
+    "id": "450",
+    "word": "license",
+    "partOfSpeech": "n.",
+    "ipa": "/ˈlaɪ.səns/",
+    "meaning": "ใบอนุญาตประกอบวิชาชีพ/กิจการ",
+    "example": "All drivers must carry a valid commercial license while on duty.",
+    "wordFamily": ["licensed (adj.)", "licensing (n.)"]
   }
 ]
