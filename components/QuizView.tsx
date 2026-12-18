@@ -1,100 +1,169 @@
 // components/QuizView.tsx
 import React, { useState } from 'react';
+import { type QuizQuestion } from '../services/vocabService';
 import { audioService } from '../services/audioService';
 
-interface Word {
-  id: string;
-  word: string;
-  ipa: string;
-  meaning: string;
-  partOfSpeech: string;
+interface QuizViewProps {
+  questions: QuizQuestion[];
 }
 
-interface Props {
-  questions: Word[];
-}
-
-export const QuizView: React.FC<Props> = ({ questions }) => {
+export function QuizView({ questions }: QuizViewProps) {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [selectedOption, setSelectedOption] = useState<string | null>(null);
-  const [isAnswered, setIsAnswered] = useState(false);
-  const [queueRetry, setQueueRetry] = useState<Word[]>([]);
+  const [score, setScore] = useState(0);
+  const [isFinished, setIsFinished] = useState(false);
 
-  const currentWord = questions[currentIndex];
-
-  if (!currentWord) {
-    return <div>จบการทดสอบแล้วครับ</div>;
+  if (!questions || questions.length === 0) {
+    return (
+      <div className="px-6 max-w-2xl mx-auto text-center py-12 text-gray-500">
+        ยังไม่มีคำศัพท์สำหรับทำควิซครับ
+      </div>
+    );
   }
+
+  const handleRestart = () => {
+    setCurrentIndex(0);
+    setSelectedOption(null);
+    setScore(0);
+    setIsFinished(false);
+  };
+
+  if (isFinished) {
+    return (
+      <div className="px-6 max-w-2xl mx-auto">
+        <div className="bg-white border border-gray-100 rounded-3xl shadow-sm p-8 text-center space-y-4">
+          <p className="text-sm font-semibold text-gray-500">สรุปผลคะแนน</p>
+          <h2 className="text-4xl font-extrabold text-[#2D3142]">
+            {score} / {questions.length}
+          </h2>
+          <p className="text-sm text-gray-600">
+            ตอบถูก {Math.round((score / questions.length) * 100)}%
+          </p>
+          <button
+            onClick={handleRestart}
+            className="mt-2 px-6 py-2.5 rounded-2xl bg-[#2D3142] text-white font-bold text-sm hover:opacity-90"
+          >
+            ทำควิซใหม่อีกครั้ง
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  const current = questions[currentIndex];
+  const isAnswered = selectedOption !== null;
+  const isCorrect = selectedOption === current.correctMeaning;
 
   const handleSelect = (option: string) => {
     if (isAnswered) return;
     setSelectedOption(option);
-    setIsAnswered(true);
-
-    // ตรวจคำตอบ
-    if (option === currentWord.meaning) {
-      audioService.speakWord('Correct'); // หรือเล่นเสียงยืนยัน
-    } else {
-      audioService.speakWord('Try again');
-      // เพิ่มเข้าคิวทบทวนถ้าตอบผิด
-      setQueueRetry((prev) => [...prev, currentWord]);
+    if (option === current.correctMeaning) {
+      setScore((prev) => prev + 1);
     }
   };
 
   const handleNext = () => {
-    setSelectedOption(null);
-    setIsAnswered(false);
-
-    if (currentIndex + 1 < questions.length) {
-      setCurrentIndex(currentIndex + 1);
-    } else if (queueRetry.length > 0) {
-      // ถ้ายังมีข้อผิด ให้วนลูปเฉพาะข้อผิด
-      alert('มีบางคำที่ต้องทบทวน ระบบจะพาวนดูข้อที่ผิดครับ');
-      // สามารถ reset state ด้วย queueRetry เพื่อเริ่มลูปใหม่
+    if (currentIndex + 1 >= questions.length) {
+      setIsFinished(true);
+    } else {
+      setCurrentIndex((prev) => prev + 1);
+      setSelectedOption(null);
     }
   };
 
   return (
-    <div className="p-6 max-w-2xl mx-auto space-y-6">
-      <div className="text-center space-y-2">
-        <h2 className="text-3xl font-bold">{currentWord.word}</h2>
-        <p className="text-gray-500 font-mono">{currentWord.ipa}</p>
-        <button 
-          onClick={() => audioService.speakWord(currentWord.word)}
-          className="mt-2 px-4 py-2 bg-blue-100 text-blue-700 rounded-lg"
-        >
-          ฟังเสียงคำถาม
-        </button>
+    <div className="px-6 max-w-2xl mx-auto space-y-5">
+      {/* แถบความคืบหน้า + คะแนน */}
+      <div className="flex items-center justify-between text-sm text-gray-500">
+        <span>
+          ข้อที่ {currentIndex + 1} / {questions.length}
+        </span>
+        <span className="font-semibold text-[#2D3142]">คะแนน: {score}</span>
       </div>
 
-      <div className="grid grid-cols-1 gap-3">
-        {/* ตัวอย่างตัวเลือก (ในระบบจริงจะสุ่ม choice จากคำอื่นมาผสม) */}
-        {[currentWord.meaning, 'ความหมายลวง 1', 'ความหมายลวง 2'].map((option, idx) => (
+      {/* การ์ดคำถาม */}
+      <div className="bg-white border border-gray-100 rounded-3xl shadow-sm p-6 text-center space-y-3">
+        {current.partOfSpeech && (
+          <span className="inline-block px-3 py-0.5 rounded-full bg-gray-100 text-xs text-gray-500 font-medium">
+            {current.partOfSpeech}
+          </span>
+        )}
+        <h2 className="text-3xl font-extrabold text-[#2D3142]">
+          {current.word}
+        </h2>
+        {current.ipa && (
+          <p className="text-xs font-mono text-gray-500">{current.ipa}</p>
+        )}
+
+        <div className="flex items-center justify-center gap-2 pt-1">
           <button
-            key={idx}
-            onClick={() => handleSelect(option)}
-            disabled={isAnswered}
-            className={`p-4 rounded-xl border text-left transition-all ${
-              selectedOption === option
-                ? option === currentWord.meaning
-                  ? 'bg-green-100 border-green-500'
-                  : 'bg-red-100 border-red-500'
-                : 'bg-white hover:bg-gray-50'
+            onClick={() => audioService.speakWord(current.word, 1.0)}
+            className="px-4 py-1.5 rounded-xl bg-[#E0F2FE] hover:bg-[#BAE6FD] text-[#1D5FA8] text-xs font-semibold transition-colors"
+          >
+            🔊 ฟังเสียงคำถาม
+          </button>
+          <button
+            onClick={() => audioService.speakWord(current.word, 0.6)}
+            className="px-3 py-1.5 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-600 text-xs font-medium transition-colors"
+          >
+            0.6x
+          </button>
+        </div>
+      </div>
+
+      {/* ตัวเลือกคำตอบ */}
+      <div className="space-y-2.5">
+        {current.options.map((option, idx) => {
+          const isThisCorrect = option === current.correctMeaning;
+          const isThisSelected = option === selectedOption;
+
+          let styleClass =
+            'bg-white border-gray-200 text-[#2D3142] hover:bg-gray-50';
+
+          if (isAnswered) {
+            if (isThisCorrect) {
+              styleClass =
+                'bg-[#DDFBE8] border-[#86EFAC] text-[#1E7A45] font-bold';
+            } else if (isThisSelected && !isThisCorrect) {
+              styleClass = 'bg-red-50 border-red-300 text-red-700';
+            } else {
+              styleClass = 'bg-white/60 border-gray-100 text-gray-400';
+            }
+          }
+
+          return (
+            <button
+              key={`${option}-${idx}`}
+              onClick={() => handleSelect(option)}
+              disabled={isAnswered}
+              className={`w-full text-left px-4 py-3.5 rounded-2xl border text-sm transition-all ${styleClass}`}
+            >
+              {option}
+            </button>
+          );
+        })}
+      </div>
+
+      {/* เฉลยและปุ่มข้อถัดไป */}
+      {isAnswered && (
+        <div className="flex items-center justify-between gap-3 pt-1">
+          <p
+            className={`text-sm font-bold ${
+              isCorrect ? 'text-[#1E7A45]' : 'text-red-600'
             }`}
           >
-            {option}
+            {isCorrect
+              ? '✅ ตอบถูกต้อง!'
+              : `❌ คำตอบที่ถูกคือ: ${current.correctMeaning}`}
+          </p>
+          <button
+            onClick={handleNext}
+            className="px-5 py-2.5 rounded-2xl bg-[#2D3142] text-white font-bold text-sm hover:opacity-90 shrink-0"
+          >
+            {currentIndex + 1 >= questions.length ? 'ดูคะแนน' : 'ข้อถัดไป'}
           </button>
-        ))}
-      </div>
-
-      {isAnswered && (
-        <button
-          onClick={handleNext}
-          className="w-full py-3 bg-blue-600 text-white rounded-xl font-semibold"
-        >
-          {currentIndex + 1 < questions.length ? 'ข้อถัดไป' : 'ดูสรุปผล'}
-        </button>
+        </div>
       )}
     </div>
   );
-};
+}
