@@ -45,15 +45,45 @@ export function HomeView({
 
   return (
     <div className="px-6 max-w-2xl mx-auto space-y-4">
-      {/* ประโยคเชียร์อัพ (ไม่ใส่ป้าย welcome code) */}
-      <section className={`border rounded-2xl p-6 shadow-sm space-y-3 ${surface}`}>
-        <div className="space-y-1">
-          <p className="text-xs font-semibold text-gray-500">
-            สวัสดี, {username || 'ผู้เรียน'}
-          </p>
-          <h2 className={`text-xl sm:text-2xl font-extrabold leading-snug ${theme.accentText}`}>
-            {cheerLine}
-          </h2>
+      {/* 1. ประโยคเชียร์อัพ + ทางลัดเริ่มท่องศัพท์ทันที */}
+      <section className={`border rounded-2xl p-5 shadow-sm space-y-3 ${surface}`}>
+        <div className="flex items-start justify-between gap-3 flex-wrap">
+          <div className="space-y-1">
+            <p className="text-xs font-semibold text-gray-500">
+              สวัสดี, {username || 'ผู้เรียน'}
+            </p>
+            <h2 className={`text-xl sm:text-2xl font-extrabold leading-snug ${theme.accentText}`}>
+              {cheerLine}
+            </h2>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => onNavigate('flashcard')}
+            className={`px-4 py-2 rounded-xl border text-xs font-extrabold transition-colors shrink-0 ${theme.buttonBg} ${theme.accentText}`}
+          >
+            เริ่มท่องศัพท์ →
+          </button>
+        </div>
+      </section>
+
+      {/* 2. Word of the Day (สลับขึ้นมาอยู่ก่อนความคืบหน้า) */}
+      <WordOfDayCard
+        words={words}
+        darkMode={darkMode}
+        theme={theme}
+        onOpenVocab={() => onNavigate('vocab')}
+      />
+
+      {/* 3. ความคืบหน้าและสถิติ */}
+      <section className={`border rounded-2xl p-5 shadow-sm space-y-3 ${surface}`}>
+        <div className="flex items-center justify-between">
+          <h3 className={`text-sm font-extrabold ${theme.accentText}`}>
+            ความคืบหน้า
+          </h3>
+          <span className="text-xs font-semibold text-gray-500">
+            {masteredPercent}%
+          </span>
         </div>
 
         <div className="grid grid-cols-3 gap-2.5 text-center">
@@ -71,35 +101,26 @@ export function HomeView({
           </div>
         </div>
 
-        <div className="space-y-1 pt-0.5">
-          <div className="flex items-center justify-between text-[11px] text-gray-500">
-            <span>ความคืบหน้าคำที่จำได้</span>
-            <span className="font-semibold">{masteredPercent}%</span>
-          </div>
-          <div className="w-full h-2 rounded-full bg-black/10 overflow-hidden">
-            <div
-              className="h-full rounded-full bg-[#1E7A45] transition-all duration-300"
-              style={{ width: `${masteredPercent}%` }}
-            />
-          </div>
+        <div className="w-full h-2 rounded-full bg-black/10 overflow-hidden">
+          <div
+            className="h-full rounded-full bg-[#1E7A45] transition-all duration-300"
+            style={{ width: `${masteredPercent}%` }}
+          />
         </div>
       </section>
 
-      <WordOfDayCard
-        words={words}
-        darkMode={darkMode}
-        theme={theme}
-        onOpenVocab={() => onNavigate('vocab')}
-      />
+      {/* 4. วิเคราะห์โดย AI ครึ่งซ้าย + เว้นครึ่งขวาไว้รอไอเดีย */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-start">
+        <AiInsightCard
+          words={words}
+          stats={stats}
+          darkMode={darkMode}
+          theme={theme}
+        />
+        <div aria-hidden="true" className="hidden md:block" />
+      </div>
 
-      <AiInsightCard
-        words={words}
-        stats={stats}
-        darkMode={darkMode}
-        theme={theme}
-      />
-
-      {/* ทางลัดไปโหมดหลักและคู่มือ */}
+      {/* 5. ทางลัดไปโหมดหลักและคู่มือ */}
       <section className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
         <button
           type="button"
