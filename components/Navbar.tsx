@@ -1,7 +1,7 @@
 // components/Navbar.tsx
 import React, { useState, useEffect } from 'react';
 
-type ScreenMode = 'vocab' | 'flashcard' | 'quiz' | 'ipa';
+type ScreenMode = 'vocab' | 'flashcard' | 'quiz' | 'ipa' | 'tense';
 type MenuSection = 'profile' | 'progress' | 'theme' | null;
 
 interface ThemeOption {
@@ -33,6 +33,7 @@ const NAV_ITEMS: { id: ScreenMode; label: string }[] = [
   { id: 'flashcard', label: 'แฟลชการ์ด' },
   { id: 'quiz', label: 'ควิซ' },
   { id: 'ipa', label: 'คู่มือ IPA' },
+  { id: 'tense', label: 'คู่มือ Tense' },
 ];
 
 export function Navbar({
