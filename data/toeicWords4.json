@@ -1,1 +1,47 @@
-
+[
+  {
+    "id": "701",
+    "word": "specify",
+    "partOfSpeech": "v.",
+    "ipa": "/ˈspes.ɪ.faɪ/",
+    "meaning": "ระบุ, กำหนดให้ชัดเจน",
+    "example": "Please specify your preferred delivery date on the order form.",
+    "wordFamily": ["specification (n.)", "specific (adj.)"]
+  },
+  {
+    "id": "702",
+    "word": "subsequent",
+    "partOfSpeech": "adj.",
+    "ipa": "/ˈsʌb.sɪ.kwənt/",
+    "meaning": "ที่ตามมา, ในภายหลัง",
+    "example": "The details will be discussed in subsequent team meetings.",
+    "wordFamily": ["subsequently (adv.)"]
+  },
+  {
+    "id": "703",
+    "word": "substitute",
+    "partOfSpeech": "v.",
+    "ipa": "/ˈsʌb.stɪ.tʃuːt/",
+    "meaning": "แทนที่, ใช้สิ่งอื่นแทน",
+    "example": "Customers may substitute a side salad for fries at no extra charge.",
+    "wordFamily": ["substitution (n.)"]
+  },
+  {
+    "id": "704",
+    "word": "sufficient",
+    "partOfSpeech": "adj.",
+    "ipa": "/səˈfɪʃ.ənt/",
+    "meaning": "เพียงพอ",
+    "example": "We do not have sufficient time to review all the proposals today.",
+    "wordFamily": ["sufficiently (adv.)", "sufficiency (n.)"]
+  },
+  {
+    "id": "705",
+    "word": "summarize",
+    "partOfSpeech": "v.",
+    "ipa": "/ˈsʌm.ər.aɪz/",
+    "meaning": "สรุปความ, ย่อใจความสำคัญ",
+    "example": "The manager asked me to summarize the key points of the report.",
+    "wordFamily": ["summary (n.)"]
+  }
+]
