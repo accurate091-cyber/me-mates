@@ -1,130 +1,200 @@
 // components/FlashcardView.tsx
 import React, { useState } from 'react';
+import { type Word } from '../services/vocabService';
 import { audioService } from '../services/audioService';
-import type { Word } from '../services/vocabService';
 
-interface Props {
+interface FlashcardViewProps {
   words: Word[];
   onMarkMastered: (id: string) => void;
   onMarkLearning: (id: string) => void;
 }
 
-export const FlashcardView: React.FC<Props> = ({
+interface ParsedFamilyItem {
+  word: string;
+  partOfSpeech?: string;
+  meaning?: string;
+}
+
+function parseFamilyItem(entry: unknown): ParsedFamilyItem {
+  if (typeof entry === 'string') {
+    const trimmed = entry.trim();
+    const match = trimmed.match(/^(.+?)\s*\(([^)]+)\)\s*$/);
+    if (match) {
+      return {
+        word: match[1].trim(),
+        partOfSpeech: match[2].trim(),
+      };
+    }
+    return { word: trimmed };
+  }
+
+  if (entry && typeof entry === 'object') {
+    const obj = entry as {
+      word?: string;
+      partOfSpeech?: string;
+      meaning?: string;
+    };
+    return {
+      word: obj.word || '',
+      partOfSpeech: obj.partOfSpeech,
+      meaning: obj.meaning,
+    };
+  }
+
+  return { word: '' };
+}
+
+export function FlashcardView({
   words,
   onMarkMastered,
   onMarkLearning,
-}) => {
+}: FlashcardViewProps) {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isFlipped, setIsFlipped] = useState(false);
-  const [showFamily, setShowFamily] = useState(false);
+  const [showFamily, setShowFamily] = useState(true);
 
-  const currentWord = words[currentIndex];
-
-  if (!currentWord) {
+  if (!words || words.length === 0) {
     return (
-      <div className="p-8 text-center text-[#2D3142]">
+      <div className="px-6 max-w-2xl mx-auto text-center py-12 text-gray-500">
         ยังไม่มีคำศัพท์ในคลังครับ
       </div>
     );
   }
 
-  const goNext = () => {
+  const safeIndex = currentIndex % words.length;
+  const currentWord = words[safeIndex];
+
+  const familyItems: ParsedFamilyItem[] = Array.isArray(currentWord.wordFamily)
+    ? currentWord.wordFamily
+        .map(parseFamilyItem)
+        .filter((item) => item.word.length > 0)
+    : [];
+
+  const handleNext = () => {
     setIsFlipped(false);
-    setShowFamily(false);
-    setCurrentIndex((prev) => (prev + 1 < words.length ? prev + 1 : 0));
+    setCurrentIndex((prev) => (prev + 1) % words.length);
   };
 
   const handleMastered = () => {
     onMarkMastered(currentWord.id);
-    goNext();
+    handleNext();
   };
 
-  const handleNext = () => {
-    onMarkLearning(currentWord.id);
-    goNext();
-  };
+  const statusLabel =
+    currentWord.status === 'mastered'
+      ? 'Mastered'
+      : currentWord.status === 'learning'
+        ? 'Learning'
+        : 'New';
 
   return (
-    <div className="p-6 max-w-xl mx-auto space-y-5 text-[#2D3142]">
-      <div className="flex justify-between text-sm text-gray-500">
+    <div className="px-6 max-w-2xl mx-auto space-y-5">
+      {/* แถบตัวนับด้านบน */}
+      <div className="flex items-center justify-between text-sm text-gray-500">
         <span>
-          คำที่ {currentIndex + 1} / {words.length}
+          คำที่ {safeIndex + 1} / {words.length}
         </span>
-        <span className="capitalize">{currentWord.status ?? 'new'}</span>
+        <span className="font-medium">{statusLabel}</span>
       </div>
 
-      {/* ตัวการ์ด (แตะเพื่อพลิก) */}
+      {/* การ์ดคำศัพท์ */}
       <div
-        onClick={() => setIsFlipped((prev) => !prev)}
-        className="min-h-[260px] bg-white border border-gray-200 rounded-2xl shadow-sm p-8 flex flex-col items-center justify-center text-center cursor-pointer select-none transition-all hover:shadow-md"
+        onClick={() => {
+          setIsFlipped((prev) => !prev);
+          if (currentWord.status === 'new') {
+            onMarkLearning(currentWord.id);
+          }
+        }}
+        className="bg-white border border-gray-100 rounded-3xl shadow-sm p-8 min-h-[240px] flex flex-col items-center justify-center text-center cursor-pointer transition-all hover:shadow-md select-none"
       >
         {!isFlipped ? (
           <div className="space-y-3">
-            <span className="inline-block px-3 py-1 text-xs rounded-full bg-[#FAF8F5] text-gray-600 border border-gray-200">
+            <span className="inline-block px-3 py-0.5 rounded-full bg-gray-100 text-xs text-gray-500 font-medium">
               {currentWord.partOfSpeech}
             </span>
-            <h2 className="text-4xl font-bold tracking-tight">
+            <h2 className="text-4xl font-extrabold text-[#2D3142]">
               {currentWord.word}
             </h2>
-            <p className="text-gray-500 font-mono text-sm">{currentWord.ipa}</p>
-            <p className="text-xs text-gray-400 pt-4">แตะการ์ดเพื่อดูความหมาย</p>
+            {currentWord.ipa && (
+              <p className="text-sm font-mono text-gray-500">
+                {currentWord.ipa}
+              </p>
+            )}
+            <p className="text-xs text-gray-400 pt-2">
+              แตะการ์ดเพื่อดูความหมาย
+            </p>
           </div>
         ) : (
           <div className="space-y-3">
-            <p className="text-2xl font-semibold">{currentWord.meaning}</p>
+            <h3 className="text-2xl font-bold text-[#2D3142]">
+              {currentWord.meaning}
+            </h3>
             {currentWord.example && (
-              <p className="text-sm text-gray-600 italic pt-2">
-                "{currentWord.example}"
+              <p className="text-sm text-gray-500 italic">
+                “{currentWord.example}”
               </p>
             )}
-            <p className="text-xs text-gray-400 pt-4">แตะอีกครั้งเพื่อกลับด้านหน้า</p>
+            <p className="text-xs text-gray-400 pt-2">
+              แตะอีกครั้งเพื่อกลับด้านหน้า
+            </p>
           </div>
         )}
       </div>
 
       {/* ปุ่มฟังเสียง */}
-      <div className="flex justify-center gap-3">
+      <div className="flex items-center justify-center gap-3">
         <button
           onClick={() => audioService.speakWord(currentWord.word, 1.0)}
-          className="px-4 py-2 rounded-xl bg-white border border-gray-200 text-sm font-medium hover:bg-gray-50"
+          className="px-4 py-2 rounded-xl bg-white border border-gray-200 shadow-sm text-sm font-medium text-[#2D3142] hover:bg-gray-50"
         >
           🔊 ฟังเสียงปกติ
         </button>
         <button
           onClick={() => audioService.speakWord(currentWord.word, 0.6)}
-          className="px-4 py-2 rounded-xl bg-white border border-gray-200 text-sm font-medium hover:bg-gray-50"
+          className="px-4 py-2 rounded-xl bg-white border border-gray-200 shadow-sm text-sm font-medium text-[#2D3142] hover:bg-gray-50"
         >
           🐢 ฟังช้า (0.6x)
         </button>
       </div>
 
-      {/* แถบตระกูลคำ (Word Family) */}
-      {currentWord.wordFamily && currentWord.wordFamily.length > 0 && (
-        <div className="bg-white border border-gray-200 rounded-2xl overflow-hidden">
+      {/* กล่อง Word Family */}
+      {familyItems.length > 0 && (
+        <div className="bg-white border border-gray-100 rounded-2xl shadow-sm overflow-hidden">
           <button
+            type="button"
             onClick={() => setShowFamily((prev) => !prev)}
-            className="w-full px-4 py-3 flex justify-between items-center text-sm font-medium hover:bg-gray-50"
+            className="w-full px-4 py-3 flex items-center justify-between text-sm font-semibold text-[#2D3142] hover:bg-gray-50"
           >
-            <span>Word Family ({currentWord.wordFamily.length})</span>
-            <span>{showFamily ? 'ซ่อน' : 'ดูเพิ่ม'}</span>
+            <span>Word Family ({familyItems.length})</span>
+            <span className="text-xs text-gray-500">
+              {showFamily ? 'ซ่อน' : 'แสดง'}
+            </span>
           </button>
+
           {showFamily && (
             <div className="divide-y divide-gray-100 border-t border-gray-100">
-              {currentWord.wordFamily.map((item, idx) => (
+              {familyItems.map((fam, idx) => (
                 <div
-                  key={idx}
-                  className="px-4 py-3 flex items-center justify-between text-sm"
+                  key={`${fam.word}-${idx}`}
+                  className="px-4 py-2.5 flex items-center justify-between gap-2"
                 >
-                  <div>
-                    <span className="font-semibold">{item.word}</span>{' '}
-                    <span className="text-xs text-gray-400">
-                      ({item.partOfSpeech})
+                  <div className="min-w-0">
+                    <span className="text-sm font-semibold text-[#2D3142]">
+                      {fam.word}
                     </span>
-                    <p className="text-gray-600 text-xs">{item.meaning}</p>
+                    {fam.partOfSpeech && (
+                      <span className="text-xs text-gray-400 ml-1.5">
+                        ({fam.partOfSpeech})
+                      </span>
+                    )}
+                    {fam.meaning && (
+                      <p className="text-xs text-gray-500">{fam.meaning}</p>
+                    )}
                   </div>
                   <button
-                    onClick={() => audioService.speakWord(item.word, 1.0)}
-                    className="px-3 py-1.5 rounded-lg bg-[#FAF8F5] border border-gray-200 text-xs hover:bg-gray-100"
+                    type="button"
+                    onClick={() => audioService.speakWord(fam.word, 1.0)}
+                    className="px-3 py-1 rounded-xl border border-gray-200 bg-gray-50 hover:bg-gray-100 text-xs font-medium text-[#2D3142] shrink-0"
                   >
                     ฟัง
                   </button>
@@ -135,21 +205,21 @@ export const FlashcardView: React.FC<Props> = ({
         </div>
       )}
 
-      {/* ปุ่มจัดการสถานะ */}
-      <div className="grid grid-cols-2 gap-3 pt-2">
+      {/* ปุ่มจำได้แล้ว / คำถัดไป */}
+      <div className="grid grid-cols-2 gap-3">
         <button
           onClick={handleMastered}
-          className="py-3 rounded-xl bg-emerald-100 text-emerald-800 border border-emerald-200 font-semibold hover:bg-emerald-200/70"
+          className="py-3 rounded-2xl bg-[#DDFBE8] hover:bg-[#CBEFD8] text-[#1E7A45] font-bold text-sm transition-colors"
         >
           จำได้แล้ว
         </button>
         <button
           onClick={handleNext}
-          className="py-3 rounded-xl bg-[#2D3142] text-white font-semibold hover:opacity-90"
+          className="py-3 rounded-2xl bg-[#2D3142] hover:opacity-90 text-white font-bold text-sm transition-opacity"
         >
           คำถัดไป
         </button>
       </div>
     </div>
   );
-};
+}
