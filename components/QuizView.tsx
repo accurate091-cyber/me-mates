@@ -2,13 +2,14 @@
 import React, { useMemo, useState } from 'react';
 import { ANGEL_GAMES, type AngelGameId, type QuizQuestionItem } from '../types/game';
 import { audioService } from '../services/audioService';
+import { FeatherLinkGame } from './games/FeatherLinkGame';
 
 interface QuizViewProps {
   questions?: QuizQuestionItem[];
   onGoFlashcard?: () => void;
 }
 
-const READY_GAMES: AngelGameId[] = ['seraph-pick'];
+const READY_GAMES: AngelGameId[] = ['seraph-pick', 'feather-link'];
 
 function shuffleArray<T>(items: T[]): T[] {
   const copy = [...items];
@@ -38,7 +39,9 @@ function normalizeQuestions(questions?: QuizQuestionItem[]): QuizQuestionItem[] 
         '';
 
       const rawOptions = Array.isArray(q.options)
-        ? q.options.filter((opt): opt is string => typeof opt === 'string' && opt.trim().length > 0)
+        ? q.options.filter(
+            (opt): opt is string => typeof opt === 'string' && opt.trim().length > 0
+          )
         : [];
 
       return {
@@ -126,7 +129,7 @@ export function QuizView({ questions, onGoFlashcard }: QuizViewProps) {
           </span>
           <h2 className="text-xl font-extrabold text-[#2D3142]">เลือกโหมดเกม</h2>
           <p className="text-xs text-gray-500">
-            เริ่มจาก Seraph Pick ก่อน ส่วนอีก 5 โหมดจะทยอยเปิดต่อทีละขั้น · พร้อมเล่น {normalizedPool.length} คำ
+            เปิดเล่นแล้ว 2 โหมด (Seraph Pick, Feather Link) · พร้อมเล่น {normalizedPool.length} คำ
           </p>
         </div>
 
@@ -179,12 +182,21 @@ export function QuizView({ questions, onGoFlashcard }: QuizViewProps) {
         >
           ← เลือกเกมอื่น
         </button>
-        <span className="text-xs font-bold text-purple-700">
-          Seraph Pick · {score}/{deck.length}
-        </span>
+        {selectedGame === 'seraph-pick' && (
+          <span className="text-xs font-bold text-purple-700">
+            Seraph Pick · {score}/{deck.length}
+          </span>
+        )}
       </div>
 
-      {deck.length === 0 ? (
+      {selectedGame === 'feather-link' ? (
+        <FeatherLinkGame
+          key={roundSeed}
+          questions={normalizedPool}
+          onGoFlashcard={onGoFlashcard}
+          onBackHub={() => setSelectedGame(null)}
+        />
+      ) : deck.length === 0 ? (
         <div className="bg-white/95 border border-purple-100 rounded-2xl p-6 text-center space-y-3 shadow-sm">
           <h3 className="text-lg font-extrabold text-[#2D3142]">
             ยังไม่มีโจทย์พร้อมเล่นในรอบนี้
