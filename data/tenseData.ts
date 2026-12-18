@@ -46,7 +46,11 @@ export const TENSE_DATA: TenseItem[] = [
   // ================= PRESENT =================
   {
     id: 'present-simple',
-    group: 'present',    negative: 'S + do/does + not + V.0',
+    group: 'present',
+    name: 'Present Simple',
+    shortLabel: 'S + V.1 (s/es)',
+    affirmative: 'S + V.1 (s/es)',
+    negative: 'S + do/does + not + V.0',
     question: 'Do/Does + S + V.0?',
     summary: 'ความจริงทั่วไป, กิจวัตร, ตารางเวลา',
     focus: 'เน้นความเป็นจริงหรือทำเป็นประจำ',
