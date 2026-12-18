@@ -69,6 +69,7 @@ export function Navbar({
   const guideRef = useRef<HTMLDivElement>(null);
 
   const isGuideActive = GUIDE_ITEMS.some((item) => item.id === activeScreen);
+  const activeTheme = themes.find((t) => t.id === themeId);
 
   useEffect(() => {
     setDraftName(username);
@@ -270,12 +271,11 @@ export function Navbar({
                                   : 'border-white hover:scale-105 shadow-sm'
                               }`}
                               title={t.name}
+                              aria-label={t.name}
                             >
-                              <span
-                                className={`w-6 h-6 rounded-full ${t.dot}`}
-                              />
+                              <span className={`w-6 h-6 rounded-full ${t.dot}`} />
                               {isActive && (
-                                <span className="text-[9px] text-[#2D3142] font-bold">
+                                <span className="absolute inset-0 flex items-center justify-center text-[10px] text-[#2D3142] font-bold drop-shadow-[0_0_2px_rgba(255,255,255,0.9)]">
                                   ✓
                                 </span>
                               )}
@@ -283,7 +283,18 @@ export function Navbar({
                           );
                         })}
                       </div>
-                      <p className="text-[10px] text-gray-400 text-center mt-2.5">
+
+                      {/* แสดงเฉพาะชื่อธีมที่กำลังเลือกอยู่ */}
+                      {activeTheme && (
+                        <div className="mt-2.5 flex items-center justify-center gap-1.5 px-2.5 py-1.5 bg-white border border-gray-100 rounded-lg">
+                          <span className={`w-2.5 h-2.5 rounded-full shrink-0 ${activeTheme.dot}`} />
+                          <span className="text-xs font-semibold text-[#2D3142] truncate">
+                            {activeTheme.name}
+                          </span>
+                        </div>
+                      )}
+
+                      <p className="text-[10px] text-gray-400 text-center mt-2">
                         เวอร์ชัน 1.5.0
                       </p>
                     </div>
