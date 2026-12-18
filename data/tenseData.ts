@@ -6,6 +6,18 @@ export interface TenseExample {
   th: string;
   note: string;
 }
+export interface TenseContraction {
+  short: string;
+  full: string;
+  speakText?: string;
+}
+
+export interface GrammarPopupTopic {
+  id: string;
+  title: string;
+  points: string[];
+  examples: { en: string; th: string }[];
+}
 
 export interface TenseItem {
   id: string;
@@ -24,9 +36,9 @@ export interface TenseItem {
 }
 
 export const TENSE_GROUPS: { id: TenseGroup | 'summary'; label: string }[] = [
-  { id: 'present', label: 'ปัจจุบัน (4)' },
-  { id: 'past', label: 'อดีต (4)' },
-  { id: 'future', label: 'อนาคต (4)' },
+  { id: 'present', label: 'ปัจจุบัน' },
+  { id: 'past', label: 'อดีต' },
+  { id: 'future', label: 'อนาคต' },
   { id: 'summary', label: 'สรุปแพทเทิร์น' },
 ];
 
@@ -34,11 +46,7 @@ export const TENSE_DATA: TenseItem[] = [
   // ================= PRESENT =================
   {
     id: 'present-simple',
-    group: 'present',
-    name: 'Present Simple',
-    shortLabel: 'S + V.1 (s/es)',
-    affirmative: 'S + V.1 (s/es)',
-    negative: 'S + do/does + not + V.0',
+    group: 'present',    negative: 'S + do/does + not + V.0',
     question: 'Do/Does + S + V.0?',
     summary: 'ความจริงทั่วไป, กิจวัตร, ตารางเวลา',
     focus: 'เน้นความเป็นจริงหรือทำเป็นประจำ',
@@ -471,3 +479,144 @@ export const CONFUSED_PAIRS = [
     tip: 'หลัง when, before, after, until, by the time, as soon as, if, unless ให้ใช้ Present Simple เสมอ (ห้ามใส่ will)',
   },
 ];
+export const TENSE_CONTRACTIONS: Record<string, TenseContraction[]> = {
+  'present-simple': [
+    { short: "don't", full: 'do not' },
+    { short: "doesn't", full: 'does not' },
+    { short: "isn't", full: 'is not' },
+    { short: "aren't", full: 'are not' },
+  ],
+  'present-continuous': [
+    { short: "I'm", full: 'I am' },
+    { short: "he's / she's", full: 'he is / she is', speakText: "he's" },
+    { short: "isn't", full: 'is not' },
+    { short: "aren't", full: 'are not' },
+  ],
+  'present-perfect': [
+    { short: "I've / we've", full: 'I have / we have', speakText: "I've" },
+    { short: "he's / she's", full: 'he has / she has', speakText: "she's" },
+    { short: "haven't", full: 'have not' },
+    { short: "hasn't", full: 'has not' },
+  ],
+  'present-perfect-cont': [
+    { short: "I've been", full: 'I have been' },
+    { short: "she's been", full: 'she has been' },
+    { short: "haven't been", full: 'have not been' },
+    { short: "hasn't been", full: 'has not been' },
+  ],
+  'past-simple': [
+    { short: "didn't", full: 'did not' },
+    { short: "wasn't", full: 'was not' },
+    { short: "weren't", full: 'were not' },
+  ],
+  'past-continuous': [
+    { short: "wasn't", full: 'was not' },
+    { short: "weren't", full: 'were not' },
+  ],
+  'past-perfect': [
+    { short: "I'd / she'd", full: 'I had / she had', speakText: "I'd" },
+    { short: "hadn't", full: 'had not' },
+  ],
+  'past-perfect-cont': [
+    { short: "I'd been", full: 'I had been' },
+    { short: "hadn't been", full: 'had not been' },
+  ],
+  'future-simple': [
+    { short: "I'll / we'll", full: 'I will / we will', speakText: "I'll" },
+    { short: "won't", full: 'will not' },
+  ],
+  'future-continuous': [
+    { short: "I'll be", full: 'I will be' },
+    { short: "won't be", full: 'will not be' },
+  ],
+  'future-perfect': [
+    { short: "I'll have", full: 'I will have' },
+    { short: "won't have", full: 'will not have' },
+  ],
+  'future-perfect-cont': [
+    { short: "I'll have been", full: 'I will have been' },
+    { short: "won't have been", full: 'will not have been' },
+  ],
+};
+
+export const TENSE_POPUP_IDS: Record<string, string[]> = {
+  'present-simple': ['s-es-rules', 'v0-rule'],
+  'present-continuous': ['stative-verbs'],
+  'present-perfect': ['since-for'],
+  'present-perfect-cont': ['stative-verbs', 'since-for'],
+  'past-simple': ['v0-rule'],
+  'past-continuous': ['stative-verbs'],
+  'past-perfect-cont': ['stative-verbs'],
+  'future-simple': ['no-will-time'],
+  'future-continuous': ['stative-verbs'],
+  'future-perfect': ['no-will-time'],
+  'future-perfect-cont': ['stative-verbs'],
+};
+
+export const GRAMMAR_POPUPS: Record<string, GrammarPopupTopic> = {
+  's-es-rules': {
+    id: 's-es-rules',
+    title: 'กฎการเติม -s / -es ท้ายกริยา',
+    points: [
+      'กริยาทั่วไปเติม -s ได้เลย (รวมถึงคำลงท้ายด้วย -f / -fe)',
+      'ลงท้ายด้วย -s, -ss, -sh, -ch, -x, -o ให้เติม -es',
+      'ลงท้ายด้วย พยัญชนะ + y ให้เปลี่ยน y เป็น i แล้วเติม -es',
+      'ลงท้ายด้วย สระ + y เติม -s ได้เลย',
+      'คำเปลี่ยนรูปพิเศษ: have → has, be → is / am / are',
+    ],
+    examples: [
+      { en: 'work → works / watch → watches', th: 'ทำงาน / ดู' },
+      { en: 'study → studies / play → plays', th: 'เรียน / เล่น' },
+    ],
+  },
+  'v0-rule': {
+    id: 'v0-rule',
+    title: 'V.0 (กริยารูปตั้งต้นไม่ผัน) คืออะไร?',
+    points: [
+      'V.0 คือรูปดั้งเดิมของคำกริยา ไม่เติม -s, -es, -ed หรือ -ing',
+      'ต้องใช้ V.0 เสมอหลัง do / does / did และ modal verbs (will, can, should, must)',
+    ],
+    examples: [
+      { en: 'She does not like coffee. (ไม่ใช่ likes)', th: 'เธอไม่ชอบกาแฟ' },
+      { en: 'Did you go yesterday? (ไม่ใช่ went)', th: 'เมื่อวานคุณไปไหม' },
+    ],
+  },
+  'stative-verbs': {
+    id: 'stative-verbs',
+    title: 'Stative Verbs (กริยาที่ไม่นิยมเติม -ing)',
+    points: [
+      'เป็นกริยาบอกสภาพ ความรู้ ความรู้สึก หรือความเป็นเจ้าของ ไม่ใช่การกระทำที่มองเห็นได้',
+      'เช่น know, believe, understand, want, need, like, love, own, belong, seem',
+      'ให้ใช้รูป Simple แทน Continuous และ Perfect แทน Perfect Continuous',
+    ],
+    examples: [
+      { en: 'I know the answer. (ไม่ใช่ am knowing)', th: 'ฉันรู้คำตอบ' },
+      { en: 'I have known him for 5 years.', th: 'ฉันรู้จักเขามา 5 ปีแล้ว' },
+    ],
+  },
+  'since-for': {
+    id: 'since-for',
+    title: 'แยก since กับ for ให้เป๊ะ',
+    points: [
+      'since + จุดเริ่มต้นเวลา (บอกว่าเริ่มเมื่อไหร่)',
+      'for + ระยะเวลา (บอกจำนวนเวลาที่ผ่านไป)',
+    ],
+    examples: [
+      { en: 'since 2020 / since Monday / since morning', th: 'ตั้งแต่ปี 2020 / วันจันทร์ / เช้า' },
+      { en: 'for 3 years / for two weeks / for an hour', th: 'เป็นเวลา 3 ปี / 2 สัปดาห์ / 1 ชั่วโมง' },
+    ],
+  },
+  'no-will-time': {
+    id: 'no-will-time',
+    title: 'กฎเหล็กคำเชื่อมเวลา/เงื่อนไข (ห้ามใส่ will)',
+    points: [
+      'หลังคำเชื่อมเวลา: when, before, after, until, as soon as, by the time',
+      'หลังคำเชื่อมเงื่อนไข: if, unless',
+      'แม้ความหมายจะเป็นอนาคต ให้ใช้ Present Simple แทนเสมอ',
+    ],
+    examples: [
+      { en: 'I will call you when I arrive.', th: 'ฉันจะโทรหาคุณเมื่อไปถึง' },
+      { en: 'By the time you arrive, we will have finished.', th: 'พอคุณมาถึง เราคงทำเสร็จแล้ว' },
+    ],
+  },
+};
