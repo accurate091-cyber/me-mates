@@ -135,6 +135,20 @@ export function App() {
   useEffect(() => {
     localStorage.setItem('me-mates-theme', themeId);
   }, [themeId]);
+  const [username, setUsername] = useState<string>(() => {
+    return localStorage.getItem('me-mates-username') || 'ผู้เรียน';
+  });
+
+  useEffect(() => {
+    localStorage.setItem('me-mates-username', username);
+  }, [username]);
+
+  const stats = useMemo(() => {
+    const mastered = words.filter((w) => w.status === 'mastered').length;
+    const learning = words.filter((w) => w.status === 'learning').length;
+    const newCount = words.filter((w) => w.status === 'new').length;
+    return { total: words.length, mastered, learning, newCount };
+  }, [words]);
 
   // กรองคำศัพท์จากทั้ง คำศัพท์, ความหมาย, คำอ่าน IPA, ประเภทคำ และ Word Family
   const filteredWords = useMemo(() => {
@@ -196,28 +210,16 @@ export function App() {
 
   return (
     <div className={`min-h-screen transition-all duration-300 text-[#2D3142] ${theme.bg}`}>
-      <Navbar activeScreen={activeScreen} onScreenChange={setActiveScreen} />
-
-      <div className="max-w-2xl mx-auto px-6 pt-4 flex flex-wrap items-center gap-2">
-        <span className="text-xs font-semibold text-gray-500 mr-1">ธีม:</span>
-        {THEMES.map((t) => {
-          const isActive = t.id === themeId;
-          return (
-            <button
-              key={t.id}
-              onClick={() => setThemeId(t.id)}
-              className={`flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium border transition-all ${
-                isActive
-                  ? 'bg-white shadow-sm border-gray-300 scale-105 text-[#2D3142]'
-                  : 'bg-white/60 border-transparent hover:bg-white text-gray-500'
-              }`}
-            >
-              <span className={`w-3 h-3 rounded-full border border-black/10 ${t.dot}`} />
-              {t.name}
-            </button>
-          );
-        })}
-      </div>
+      <Navbar
+        activeScreen={activeScreen}
+        onScreenChange={setActiveScreen}
+        themes={THEMES}
+        themeId={themeId}
+        onThemeChange={setThemeId}
+        username={username}
+        onUsernameChange={setUsername}
+        stats={stats}
+      />
 
       <main className="py-5">
         {activeScreen === 'vocab' && (
