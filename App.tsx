@@ -1,5 +1,5 @@
 // App.tsx
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Navbar } from './components/Navbar';
 import { FlashcardView } from './components/FlashcardView';
 import { QuizView } from './components/QuizView';
@@ -8,23 +8,139 @@ import { audioService } from './services/audioService';
 
 type ScreenMode = 'vocab' | 'flashcard' | 'quiz';
 
+type ThemeId = 'cream' | 'sakura' | 'lavender' | 'mint' | 'sky' | 'unicorn';
+
+interface ThemeConfig {
+  id: ThemeId;
+  name: string;
+  dot: string;
+  bg: string;
+  cardBorder: string;
+  accentBg: string;
+  accentText: string;
+  buttonBg: string;
+}
+
+const THEMES: ThemeConfig[] = [
+  {
+    id: 'cream',
+    name: 'ครีม',
+    dot: 'bg-[#F5E6D3]',
+    bg: 'bg-[#FAF8F5]',
+    cardBorder: 'border-[#EAE2D6]',
+    accentBg: 'bg-[#F4ECE1]',
+    accentText: 'text-[#6B4F3A]',
+    buttonBg: 'bg-[#FAF3EA] hover:bg-[#F1E5D6] border-[#E5D7C5]',
+  },
+  {
+    id: 'sakura',
+    name: 'ซากุระ',
+    dot: 'bg-[#FFB7CE]',
+    bg: 'bg-[#FFF0F5]',
+    cardBorder: 'border-[#FFD6E4]',
+    accentBg: 'bg-[#FFE4EE]',
+    accentText: 'text-[#B83B68]',
+    buttonBg: 'bg-[#FFF5F8] hover:bg-[#FFE3EC] border-[#FFCBD9]',
+  },
+  {
+    id: 'lavender',
+    name: 'ลาเวนเดอร์',
+    dot: 'bg-[#C4B5FD]',
+    bg: 'bg-[#F4F1FF]',
+    cardBorder: 'border-[#DDD6FE]',
+    accentBg: 'bg-[#EBE5FF]',
+    accentText: 'text-[#5B3FC4]',
+    buttonBg: 'bg-[#F7F5FF] hover:bg-[#ECE6FF] border-[#D8CFFE]',
+  },
+  {
+    id: 'mint',
+    name: 'มินต์',
+    dot: 'bg-[#86EFAC]',
+    bg: 'bg-[#F0FDF6]',
+    cardBorder: 'border-[#BBF7D0]',
+    accentBg: 'bg-[#DCFCE7]',
+    accentText: 'text-[#1E7A45]',
+    buttonBg: 'bg-[#F2FFF8] hover:bg-[#DCFCE7] border-[#B7F2CC]',
+  },
+  {
+    id: 'sky',
+    name: 'สกาย',
+    dot: 'bg-[#93C5FD]',
+    bg: 'bg-[#F0F8FF]',
+    cardBorder: 'border-[#BFDBFE]',
+    accentBg: 'bg-[#E0F2FE]',
+    accentText: 'text-[#1D5FA8]',
+    buttonBg: 'bg-[#F2F9FF] hover:bg-[#E0F2FE] border-[#BAE0FD]',
+  },
+  {
+    id: 'unicorn',
+    name: 'ยูนิคอร์น',
+    dot: 'bg-gradient-to-tr from-[#FFB7CE] via-[#FDE68A] to-[#A5F3FC]',
+    bg: 'bg-gradient-to-br from-[#FFF0F6] via-[#F5F3FF] to-[#ECFEFF]',
+    cardBorder: 'border-[#E9D5FF]',
+    accentBg: 'bg-gradient-to-r from-[#FCE7F3] to-[#E0F2FE]',
+    accentText: 'text-[#6D28D9]',
+    buttonBg: 'bg-white hover:bg-[#FAF5FF] border-[#E9D5FF]',
+  },
+];
+
 export function App() {
   const [activeScreen, setActiveScreen] = useState<ScreenMode>('vocab');
+  const [themeId, setThemeId] = useState<ThemeId>(() => {
+    const saved = localStorage.getItem('me-mates-theme') as ThemeId | null;
+    return THEMES.some((t) => t.id === saved) ? (saved as ThemeId) : 'unicorn';
+  });
+
   const { words, quizDeck, markMastered, markLearning } = useStudyLogic();
+  const theme = THEMES.find((t) => t.id === themeId) || THEMES[0];
+
+  useEffect(() => {
+    localStorage.setItem('me-mates-theme', themeId);
+  }, [themeId]);
 
   return (
-    <div className="min-h-screen bg-[#FAF8F5] text-[#2D3142]">
+    <div className={`min-h-screen transition-all duration-300 text-[#2D3142] ${theme.bg}`}>
       <Navbar activeScreen={activeScreen} onScreenChange={setActiveScreen} />
 
-      <main className="py-6">
+      {/* แถบเลือก 6 ธีมพาสเทล */}
+      <div className="max-w-2xl mx-auto px-6 pt-4 flex flex-wrap items-center gap-2">
+        <span className="text-xs font-semibold text-gray-500 mr-1">ธีม:</span>
+        {THEMES.map((t) => {
+          const isActive = t.id === themeId;
+          return (
+            <button
+              key={t.id}
+              onClick={() => setThemeId(t.id)}
+              className={`flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium border transition-all ${
+                isActive
+                  ? 'bg-white shadow-sm border-gray-300 scale-105 text-[#2D3142]'
+                  : 'bg-white/60 border-transparent hover:bg-white text-gray-500'
+              }`}
+            >
+              <span className={`w-3 h-3 rounded-full border border-black/10 ${t.dot}`} />
+              {t.name}
+            </button>
+          );
+        })}
+      </div>
+
+      <main className="py-5">
         {activeScreen === 'vocab' && (
-          <div className="p-6 max-w-2xl mx-auto space-y-4">
-            <h2 className="text-xl font-bold">คลังคำศัพท์ ({words.length} คำ)</h2>
+          <div className="px-6 max-w-2xl mx-auto space-y-4">
+            <div className="flex items-center justify-between">
+              <h2 className={`text-xl font-bold ${theme.accentText}`}>
+                คลังคำศัพท์ ({words.length} คำ)
+              </h2>
+              <span className={`text-xs px-3 py-1 rounded-full font-semibold ${theme.accentBg} ${theme.accentText}`}>
+                TOEIC Practice
+              </span>
+            </div>
+
             <div className="space-y-3">
               {words.map((item) => (
                 <div
                   key={item.id}
-                  className="bg-white border border-gray-200 rounded-2xl p-4 flex items-center justify-between"
+                  className={`bg-white/95 border ${theme.cardBorder} rounded-2xl p-4 flex items-center justify-between shadow-sm`}
                 >
                   <div>
                     <div className="flex items-center gap-2">
@@ -38,7 +154,7 @@ export function App() {
                   </div>
                   <button
                     onClick={() => audioService.speakWord(item.word, 1.0)}
-                    className="px-3 py-1.5 rounded-xl bg-[#FAF8F5] border border-gray-200 text-sm hover:bg-gray-100"
+                    className={`px-3.5 py-1.5 rounded-xl border text-sm font-medium transition-colors ${theme.buttonBg} ${theme.accentText}`}
                   >
                     ฟัง
                   </button>
