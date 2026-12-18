@@ -1,5 +1,11 @@
 // components/Navbar.tsx
 import React, { useState, useEffect, useRef } from 'react';
+import {
+  getThemeById,
+  isDarkTheme as checkIsDarkTheme,
+  type ThemeConfig,
+  type ThemeId,
+} from '../themes';
 
 export type ScreenMode =
   | 'vocab'
@@ -16,13 +22,6 @@ export type FontSizeOption = 'sm' | 'md' | 'lg';
 
 type MenuSection = 'profile' | 'theme' | 'font' | null;
 
-interface ThemeOption {
-  id: string;
-  name: string;
-  dot: string;
-  isDark?: boolean;
-}
-
 interface ProgressStats {
   total: number;
   mastered: number;
@@ -33,9 +32,9 @@ interface ProgressStats {
 interface NavbarProps {
   activeScreen: ScreenMode;
   onScreenChange: (screen: ScreenMode) => void;
-  themes: ThemeOption[];
-  themeId: string;
-  onThemeChange: (id: any) => void;
+  themes: ThemeConfig[];
+  themeId: ThemeId;
+  onThemeChange: (id: ThemeId) => void;
   username: string;
   onUsernameChange: (name: string) => void;
   stats?: ProgressStats;
@@ -67,18 +66,6 @@ const FONT_SIZE_OPTIONS: {
   { id: 'lg', label: 'ใหญ่', sample: 'A+', px: '18px' },
 ];
 
-const DARK_THEME_KEYWORDS = [
-  'dark',
-  'black',
-  'night',
-  'midnight',
-  'obsidian',
-  'forest-sage',
-  'plum-dusk',
-  'charcoal',
-  'noir',
-];
-
 const FONT_STORAGE_KEY = 'vocab-studio-font-size';
 
 export function Navbar({
@@ -102,40 +89,33 @@ export function Navbar({
   const guideRef = useRef<HTMLDivElement>(null);
 
   const isGuideActive = GUIDE_ITEMS.some((item) => item.id === activeScreen);
-  const activeTheme = themes.find((t) => t.id === themeId);
-
-  // ตรวจจับว่าเป็นธีมโทนเข้มหรือไม่
-  const isDarkTheme = Boolean(
-    activeTheme?.isDark ||
-      DARK_THEME_KEYWORDS.some((kw) =>
-        (activeTheme?.id ?? themeId).toLowerCase().includes(kw)
-      )
-  );
+  const activeTheme = themes.find((t) => t.id === themeId) ?? getThemeById(themeId);
+  const isDarkMode = checkIsDarkTheme(themeId);
 
   // ชุดสีผิวสัมผัส: ธีมปกติใช้ขาว, ธีมเข้มเปลี่ยนเป็นครีมนวลถนอมสายตา
-  const surfaceHeader = isDarkTheme
+  const surfaceHeader = isDarkMode
     ? 'bg-[#FBF7EE]/90 border-[#E8DEC8]'
     : 'bg-white/80 border-gray-100';
-  const surfacePopup = isDarkTheme
+  const surfacePopup = isDarkMode
     ? 'bg-[#FBF7EE] border-[#E3D7BE]'
     : 'bg-white border-gray-200';
-  const surfaceSubtle = isDarkTheme
+  const surfaceSubtle = isDarkMode
     ? 'bg-[#F4EDE0]/70 border-[#E3D7BE]'
     : 'bg-gray-50/50 border-gray-100';
-  const surfacePill = isDarkTheme
+  const surfacePill = isDarkMode
     ? 'bg-[#FBF7EE] text-[#2D2A24] shadow-sm'
     : 'bg-white text-[#2D3142] shadow-sm';
-  const surfaceButton = isDarkTheme
+  const surfaceButton = isDarkMode
     ? 'bg-[#FBF7EE] border-[#E3D7BE] hover:bg-[#F4EDE0]'
     : 'bg-white border-gray-200 hover:bg-gray-50';
-  const surfaceInput = isDarkTheme
+  const surfaceInput = isDarkMode
     ? 'bg-[#FFFDF7] border-[#DFD2B7] text-[#2D2A24]'
     : 'bg-white border-gray-200 text-[#2D3142]';
-  const navTrack = isDarkTheme ? 'bg-[#EFE7D6]/85' : 'bg-gray-100/80';
-  const dividerColor = isDarkTheme ? 'border-[#E8DEC8]' : 'border-gray-100';
-  const textPrimary = isDarkTheme ? 'text-[#2D2A24]' : 'text-[#2D3142]';
-  const textMuted = isDarkTheme ? 'text-[#6B6254]' : 'text-gray-500';
-  const hoverItem = isDarkTheme ? 'hover:bg-[#F1E8D6]' : 'hover:bg-gray-50';
+  const navTrack = isDarkMode ? 'bg-[#EFE7D6]/85' : 'bg-gray-100/80';
+  const dividerColor = isDarkMode ? 'border-[#E8DEC8]' : 'border-gray-100';
+  const textPrimary = isDarkMode ? 'text-[#2D2A24]' : 'text-[#2D3142]';
+  const textMuted = isDarkMode ? 'text-[#6B6254]' : 'text-gray-500';
+  const hoverItem = isDarkMode ? 'hover:bg-[#F1E8D6]' : 'hover:bg-gray-50';
 
   useEffect(() => {
     setDraftName(username);
@@ -237,7 +217,7 @@ export function Navbar({
                         onClick={() => handleSelectGuide(item.id)}
                         className={`w-full text-left px-3 py-2 rounded-xl text-xs transition-colors flex items-center justify-between ${
                           isActive
-                            ? `${isDarkTheme ? 'bg-[#EFE7D6]' : 'bg-gray-100'} ${textPrimary} font-bold`
+                            ? `${isDarkMode ? 'bg-[#EFE7D6]' : 'bg-gray-100'} ${textPrimary} font-bold`
                             : `${textMuted} ${hoverItem} font-medium`
                         }`}
                       >
@@ -263,9 +243,9 @@ export function Navbar({
               aria-label="เปิดเมนู"
               title="เมนูผู้ใช้ / ธีม / ขนาดตัวอักษร"
             >
-              <span className={`w-4 h-0.5 rounded-full ${isDarkTheme ? 'bg-[#2D2A24]' : 'bg-[#2D3142]'}`} />
-              <span className={`w-4 h-0.5 rounded-full ${isDarkTheme ? 'bg-[#2D2A24]' : 'bg-[#2D3142]'}`} />
-              <span className={`w-4 h-0.5 rounded-full ${isDarkTheme ? 'bg-[#2D2A24]' : 'bg-[#2D3142]'}`} />
+              <span className={`w-4 h-0.5 rounded-full ${isDarkMode ? 'bg-[#2D2A24]' : 'bg-[#2D3142]'}`} />
+              <span className={`w-4 h-0.5 rounded-full ${isDarkMode ? 'bg-[#2D2A24]' : 'bg-[#2D3142]'}`} />
+              <span className={`w-4 h-0.5 rounded-full ${isDarkMode ? 'bg-[#2D2A24]' : 'bg-[#2D3142]'}`} />
             </button>
 
             {isMenuOpen && (
@@ -316,7 +296,7 @@ export function Navbar({
                         type="button"
                         onClick={handleSaveName}
                         className={`w-full py-1.5 rounded-lg text-white text-xs font-bold hover:opacity-90 ${
-                          isDarkTheme ? 'bg-[#3D362B]' : 'bg-[#2D3142]'
+                          isDarkMode ? 'bg-[#3D362B]' : 'bg-[#2D3142]'
                         }`}
                       >
                         บันทึกชื่อ
@@ -350,8 +330,8 @@ export function Navbar({
                               onClick={() => onThemeChange(t.id)}
                               className={`w-8 h-8 rounded-full border-2 transition-all relative flex items-center justify-center mx-auto ${
                                 isActive
-                                  ? `${isDarkTheme ? 'border-[#3D362B]' : 'border-[#2D3142]'} scale-110 shadow-sm`
-                                  : `${isDarkTheme ? 'border-[#FBF7EE]' : 'border-white'} hover:scale-105 shadow-sm`
+                                  ? `${isDarkMode ? 'border-[#3D362B]' : 'border-[#2D3142]'} scale-110 shadow-sm`
+                                  : `${isDarkMode ? 'border-[#FBF7EE]' : 'border-white'} hover:scale-105 shadow-sm`
                               }`}
                               title={t.name}
                               aria-label={t.name}
@@ -407,7 +387,7 @@ export function Navbar({
                               onClick={() => setFontSize(opt.id)}
                               className={`py-1.5 rounded-lg border text-xs transition-all flex flex-col items-center gap-0.5 ${
                                 isActive
-                                  ? `${isDarkTheme ? 'bg-[#3D362B] border-[#3D362B]' : 'bg-[#2D3142] border-[#2D3142]'} text-white font-bold shadow-sm`
+                                  ? `${isDarkMode ? 'bg-[#3D362B] border-[#3D362B]' : 'bg-[#2D3142] border-[#2D3142]'} text-white font-bold shadow-sm`
                                   : `${surfaceInput} hover:opacity-85`
                               }`}
                             >
