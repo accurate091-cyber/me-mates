@@ -1,1 +1,47 @@
-
+[
+  {
+    "id": "901",
+    "word": "target",
+    "partOfSpeech": "n.",
+    "ipa": "/ˈtɑː.ɡɪt/",
+    "meaning": "เป้าหมาย, กลุ่มเป้าหมาย",
+    "example": "The sales team exceeded its annual target by ten percent.",
+    "wordFamily": ["targeted (adj.)"]
+  },
+  {
+    "id": "902",
+    "word": "thorough",
+    "partOfSpeech": "adj.",
+    "ipa": "/ˈθʌr.ə/",
+    "meaning": "ละเอียดถี่ถ้วน, รอบคอบ",
+    "example": "Technicians conducted a thorough inspection of the machinery.",
+    "wordFamily": ["thoroughly (adv.)", "thoroughness (n.)"]
+  },
+  {
+    "id": "903",
+    "word": "transaction",
+    "partOfSpeech": "n.",
+    "ipa": "/trænˈzæk.ʃən/",
+    "meaning": "ธุรกรรม, รายการซื้อขาย",
+    "example": "Please keep a copy of the receipt for every online transaction.",
+    "wordFamily": ["transact (v.)", "transactional (adj.)"]
+  },
+  {
+    "id": "904",
+    "word": "utilize",
+    "partOfSpeech": "v.",
+    "ipa": "/ˈjuː.tɪ.laɪz/",
+    "meaning": "ใช้ประโยชน์, นำมาใช้งาน",
+    "example": "The warehouse was redesigned to utilize the available space more efficiently.",
+    "wordFamily": ["utilization (n.)"]
+  },
+  {
+    "id": "905",
+    "word": "verify",
+    "partOfSpeech": "v.",
+    "ipa": "/ˈver.ɪ.faɪ/",
+    "meaning": "ตรวจสอบยืนยัน, พิสูจน์ความถูกต้อง",
+    "example": "Please verify your shipping address before completing the order.",
+    "wordFamily": ["verification (n.)", "verified (adj.)"]
+  }
+]
