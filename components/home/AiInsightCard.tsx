@@ -33,23 +33,23 @@ export function AiInsightCard({
       stats.total === 0
         ? 'โครงสร้างคลังพร้อมใช้งานแล้ว แม้ยังไม่มีคำศัพท์ในรายการ'
         : stats.mastered > 0
-          ? `จำได้แล้ว ${stats.mastered}/${stats.total} คำ (${masteredPct}%) มีฐานคำที่เริ่มนำไปต่อยอดในเกมได้`
-          : `สะสมคลังไว้ ${stats.total} คำแล้ว พร้อมเริ่มคัดคำที่คุ้นไปปักหมุดเป็น mastered`;
+          ? `จำได้แล้ว ${stats.mastered}/${stats.total} คำ (${masteredPct}%)`
+          : `สะสมคลังไว้ ${stats.total} คำแล้ว`;
 
     const bottleneck =
       stats.total === 0
-        ? 'ยังขาดข้อมูลการฝึกจริง จึงยังไม่เห็นหมวดคำที่สะดุด'
+        ? 'ยังไม่มีข้อมูลการฝึกจริง'
         : stats.learning > 0
-          ? `ยังมีคำค้างในกลุ่มกำลังฝึก ${stats.learning} คำ และคำใหม่ ${stats.newCount} คำที่รอทบทวนซ้ำ`
+          ? `ค้างในกลุ่มกำลังฝึก ${stats.learning} คำ และคำใหม่ ${stats.newCount} คำ`
           : stats.newCount > 0
-            ? `คำใหม่ ${stats.newCount} คำยังไม่ถูกย้ายเข้าโหมดกำลังฝึก เสี่ยงลืมหลังอ่านรอบแรก`
-            : 'คำในคลังถูกจัดสถานะครบแล้ว ควรระวังการทวนห่างเกินไป';
+            ? `คำใหม่ ${stats.newCount} คำยังไม่ถูกย้ายเข้าโหมดกำลังฝึก`
+            : 'จัดสถานะครบแล้ว ควรทวนสม่ำเสมอ';
 
     const missingPosCount = words.filter((w) => !w.partOfSpeech).length;
     const nextAddition =
       missingPosCount > 0
-        ? `เติมชนิดคำ (part of speech) ให้ครบอีก ${missingPosCount} คำ และเพิ่มประโยคตัวอย่างบริบท TOEIC`
-        : 'เพิ่มคำศัพท์คู่ใช้ร่วม (collocations) และแยกเด็คตามหัวข้อออฟฟิศ/สัญญาเพื่อทวนได้ตรงจุดขึ้น';
+        ? `เติมชนิดคำอีก ${missingPosCount} คำ และเพิ่มตัวอย่าง TOEIC`
+        : 'เพิ่ม collocations และแยกเด็คตามหัวข้อ';
 
     return { strength, bottleneck, nextAddition };
   }, [words, stats]);
@@ -62,16 +62,13 @@ export function AiInsightCard({
     : `bg-gray-50/75 ${theme.cardBorder}`;
 
   return (
-    <section className={`border rounded-2xl p-5 shadow-sm space-y-3 ${surface}`}>
+    <section className={`border rounded-2xl p-4 shadow-sm space-y-2.5 ${surface}`}>
       <div className="flex items-center justify-between gap-2">
         <div className="flex items-center gap-2">
           <span
             className={`text-[11px] px-2.5 py-0.5 rounded-full font-bold ${theme.accentBg} ${theme.accentText}`}
           >
             วิเคราะห์โดย AI
-          </span>
-          <span className="text-[11px] text-gray-500">
-            สรุปจากคลังคำปัจจุบัน
           </span>
         </div>
 
@@ -86,18 +83,18 @@ export function AiInsightCard({
 
       {!collapsed && (
         <div className="space-y-2 text-xs">
-          <div className={`border rounded-xl p-3 ${rowSurface}`}>
-            <p className="font-bold text-[#1E7A45]">จุดเด่น / จุดดี</p>
+          <div className={`border rounded-xl p-2.5 ${rowSurface}`}>
+            <p className="font-bold text-[#1E7A45]">จุดเด่น</p>
             <p className="text-gray-700 mt-0.5 leading-relaxed">{insight.strength}</p>
           </div>
 
-          <div className={`border rounded-xl p-3 ${rowSurface}`}>
-            <p className="font-bold text-[#92600A]">จุดด้อย / จุดที่ยังสะดุด</p>
+          <div className={`border rounded-xl p-2.5 ${rowSurface}`}>
+            <p className="font-bold text-[#92600A]">จุดที่ยังสะดุด</p>
             <p className="text-gray-700 mt-0.5 leading-relaxed">{insight.bottleneck}</p>
           </div>
 
-          <div className={`border rounded-xl p-3 ${rowSurface}`}>
-            <p className={`font-bold ${theme.accentText}`}>สิ่งที่ควรเพิ่ม</p>
+          <div className={`border rounded-xl p-2.5 ${rowSurface}`}>
+            <p className={`font-bold ${theme.accentText}`}>ควรเพิ่ม</p>
             <p className="text-gray-700 mt-0.5 leading-relaxed">{insight.nextAddition}</p>
           </div>
         </div>
