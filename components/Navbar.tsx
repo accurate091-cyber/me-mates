@@ -1,8 +1,18 @@
 // components/Navbar.tsx
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 
-type ScreenMode = 'vocab' | 'flashcard' | 'quiz' | 'ipa' | 'tense';
-type MenuSection = 'profile' | 'progress' | 'theme' | null;
+export type ScreenMode =
+  | 'vocab'
+  | 'flashcard'
+  | 'quiz'
+  | 'ipa'
+  | 'tense'
+  | 'pos'
+  | 'advanced'
+  | 'connectors'
+  | 'collocations';
+
+type MenuSection = 'profile' | 'theme' | null;
 
 interface ThemeOption {
   id: string;
@@ -25,15 +35,22 @@ interface NavbarProps {
   onThemeChange: (id: any) => void;
   username: string;
   onUsernameChange: (name: string) => void;
-  stats: ProgressStats;
+  stats?: ProgressStats; // ใส่ ? ไว้กัน error ชั่วคราวระหว่างรอแก้หน้าอื่น
 }
 
-const NAV_ITEMS: { id: ScreenMode; label: string }[] = [
+const MAIN_NAV_ITEMS: { id: ScreenMode; label: string }[] = [
   { id: 'vocab', label: 'คลังคำ' },
   { id: 'flashcard', label: 'แฟลชการ์ด' },
-  { id: 'quiz', label: 'ควิซ' },
+  { id: 'quiz', label: 'เกม' },
+];
+
+const GUIDE_ITEMS: { id: ScreenMode; label: string }[] = [
   { id: 'ipa', label: 'คู่มือ IPA' },
   { id: 'tense', label: 'คู่มือ Tense' },
+  { id: 'pos', label: 'Part of Speech' },
+  { id: 'advanced', label: 'โครงสร้างประโยคขั้นสูง' },
+  { id: 'connectors', label: 'การเชื่อมโยงประโยค' },
+  { id: 'collocations', label: 'คำศัพท์คู่ใช้ร่วม' },
 ];
 
 export function Navbar({
@@ -44,15 +61,29 @@ export function Navbar({
   onThemeChange,
   username,
   onUsernameChange,
-  stats,
 }: NavbarProps) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [openSection, setOpenSection] = useState<MenuSection>('progress');
+  const [isGuideOpen, setIsGuideOpen] = useState(false);
+  const [openSection, setOpenSection] = useState<MenuSection>('profile');
   const [draftName, setDraftName] = useState(username);
+  const guideRef = useRef<HTMLDivElement>(null);
+
+  const isGuideActive = GUIDE_ITEMS.some((item) => item.id === activeScreen);
 
   useEffect(() => {
     setDraftName(username);
   }, [username]);
+
+  // ปิดดรอปดาวน์คู่มือเมื่อแตะพื้นที่อื่น
+  useEffect(() => {
+    const handleClickOutside = (e: MouseEvent) => {
+      if (guideRef.current && !guideRef.current.contains(e.target as Node)) {
+        setIsGuideOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, []);
 
   const toggleSection = (section: MenuSection) => {
     setOpenSection((prev) => (prev === section ? null : section));
@@ -63,10 +94,10 @@ export function Navbar({
     onUsernameChange(trimmed || 'ผู้เรียน');
   };
 
-  const masteredPct =
-    stats.total > 0 ? Math.round((stats.mastered / stats.total) * 100) : 0;
-  const learningPct =
-    stats.total > 0 ? Math.round((stats.learning / stats.total) * 100) : 0;
+  const handleSelectGuide = (id: ScreenMode) => {
+    onScreenChange(id);
+    setIsGuideOpen(false);
+  };
 
   return (
     <header className="sticky top-0 z-20 bg-white/80 backdrop-blur border-b border-gray-100">
@@ -76,13 +107,16 @@ export function Navbar({
         </h1>
 
         <div className="flex items-center gap-2 min-w-0">
-          <nav className="flex items-center gap-1 bg-gray-100/80 p-1 rounded-xl overflow-x-auto">
-            {NAV_ITEMS.map((item) => {
+          <nav className="flex items-center gap-1 bg-gray-100/80 p-1 rounded-xl">
+            {MAIN_NAV_ITEMS.map((item) => {
               const isActive = item.id === activeScreen;
               return (
                 <button
                   key={item.id}
-                  onClick={() => onScreenChange(item.id)}
+                  onClick={() => {
+                    onScreenChange(item.id);
+                    setIsGuideOpen(false);
+                  }}
                   className={`px-3 py-1 rounded-lg text-xs font-semibold whitespace-nowrap transition-all ${
                     isActive
                       ? 'bg-white text-[#2D3142] shadow-sm'
@@ -93,16 +127,61 @@ export function Navbar({
                 </button>
               );
             })}
+
+            {/* ดรอปดาวน์คู่มือ */}
+            <div className="relative" ref={guideRef}>
+              <button
+                type="button"
+                onClick={() => {
+                  setIsGuideOpen((prev) => !prev);
+                  setIsMenuOpen(false);
+                }}
+                className={`px-3 py-1 rounded-lg text-xs font-semibold whitespace-nowrap transition-all flex items-center gap-1 ${
+                  isGuideActive || isGuideOpen
+                    ? 'bg-white text-[#2D3142] shadow-sm'
+                    : 'text-gray-500 hover:text-[#2D3142]'
+                }`}
+              >
+                <span>คู่มือ</span>
+                <span className="text-[9px]">{isGuideOpen ? '▲' : '▼'}</span>
+              </button>
+
+              {isGuideOpen && (
+                <div className="absolute right-0 mt-2 w-52 bg-white border border-gray-200 rounded-2xl shadow-xl p-1.5 z-30 space-y-0.5">
+                  {GUIDE_ITEMS.map((item) => {
+                    const isActive = item.id === activeScreen;
+                    return (
+                      <button
+                        key={item.id}
+                        type="button"
+                        onClick={() => handleSelectGuide(item.id)}
+                        className={`w-full text-left px-3 py-2 rounded-xl text-xs transition-colors flex items-center justify-between ${
+                          isActive
+                            ? 'bg-gray-100 text-[#2D3142] font-bold'
+                            : 'text-gray-600 hover:bg-gray-50 font-medium'
+                        }`}
+                      >
+                        <span>{item.label}</span>
+                        {isActive && <span className="text-[10px]">✓</span>}
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
           </nav>
 
           {/* ปุ่มขีด 3 ขีด */}
           <div className="relative shrink-0">
             <button
               type="button"
-              onClick={() => setIsMenuOpen((prev) => !prev)}
+              onClick={() => {
+                setIsMenuOpen((prev) => !prev);
+                setIsGuideOpen(false);
+              }}
               className="w-9 h-9 rounded-xl border border-gray-200 bg-white hover:bg-gray-50 flex flex-col items-center justify-center gap-1 transition-colors"
               aria-label="เปิดเมนู"
-              title="เมนูผู้ใช้ / ความก้าวหน้า / ธีม"
+              title="เมนูผู้ใช้ / ธีม"
             >
               <span className="w-4 h-0.5 bg-[#2D3142] rounded-full" />
               <span className="w-4 h-0.5 bg-[#2D3142] rounded-full" />
@@ -162,69 +241,7 @@ export function Navbar({
                   )}
                 </div>
 
-                {/* 2. เมนูวิเคราะห์ความก้าวหน้า */}
-                <div className="border border-gray-100 rounded-xl overflow-hidden">
-                  <button
-                    type="button"
-                    onClick={() => toggleSection('progress')}
-                    className="w-full px-3 py-2 flex items-center justify-between text-xs font-semibold text-[#2D3142] hover:bg-gray-50"
-                  >
-                    <span>📊 วิเคราะห์ความก้าวหน้า</span>
-                    <span className="text-[10px] text-gray-400">
-                      {openSection === 'progress' ? '▲' : '▼'}
-                    </span>
-                  </button>
-
-                  {openSection === 'progress' && (
-                    <div className="px-3 pb-3 pt-2 space-y-2.5 border-t border-gray-100 bg-gray-50/50">
-                      <div className="flex items-center justify-between text-xs">
-                        <span className="text-gray-500">ความคืบหน้าทั้งหมด</span>
-                        <span className="font-bold text-[#1E7A45]">
-                          {masteredPct}%
-                        </span>
-                      </div>
-
-                      {/* แถบ Progress Bar */}
-                      <div className="w-full h-2 bg-gray-200 rounded-full overflow-hidden flex">
-                        <div
-                          className="h-full bg-[#4ADE80] transition-all duration-300"
-                          style={{ width: `${masteredPct}%` }}
-                        />
-                        <div
-                          className="h-full bg-[#FBBF24] transition-all duration-300"
-                          style={{ width: `${learningPct}%` }}
-                        />
-                      </div>
-
-                      <div className="grid grid-cols-3 gap-1.5 text-center">
-                        <div className="bg-white rounded-lg p-1.5 border border-gray-100">
-                          <p className="text-sm font-extrabold text-[#1E7A45]">
-                            {stats.mastered}
-                          </p>
-                          <p className="text-[10px] text-gray-500">จำได้แล้ว</p>
-                        </div>
-                        <div className="bg-white rounded-lg p-1.5 border border-gray-100">
-                          <p className="text-sm font-extrabold text-[#D97706]">
-                            {stats.learning}
-                          </p>
-                          <p className="text-[10px] text-gray-500">กำลังฝึก</p>
-                        </div>
-                        <div className="bg-white rounded-lg p-1.5 border border-gray-100">
-                          <p className="text-sm font-extrabold text-gray-600">
-                            {stats.newCount}
-                          </p>
-                          <p className="text-[10px] text-gray-500">ยังไม่เริ่ม</p>
-                        </div>
-                      </div>
-
-                      <p className="text-[11px] text-gray-500 text-center">
-                        ทั้งหมด {stats.total} คำในคลัง
-                      </p>
-                    </div>
-                  )}
-                </div>
-
-                {/* 3. เมนูธีมสี */}
+                {/* 2. เมนูธีมสี */}
                 <div className="border border-gray-100 rounded-xl overflow-hidden">
                   <button
                     type="button"
