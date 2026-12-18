@@ -353,3 +353,14 @@ export const THEMES: ThemeConfig[] = [
     buttonBg: 'bg-[#FBF7EE] hover:bg-[#F4EDE0] border-[#E3D7BE]',
     isDark: true,
   },
+  ];
+
+export function getThemeById(themeId: string): ThemeConfig {
+  return THEMES.find((t) => t.id === themeId) ?? THEMES[0];
+}
+
+export function isDarkTheme(themeId: string): boolean {
+  const theme = THEMES.find((t) => t.id === themeId);
+  if (theme?.isDark !== undefined) return theme.isDark;
+  return DARK_THEME_KEYWORDS.some((kw) => themeId.toLowerCase().includes(kw));
+}
