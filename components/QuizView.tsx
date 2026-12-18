@@ -25,6 +25,7 @@ function normalizeQuestions(questions?: QuizQuestionItem[]): QuizQuestionItem[] 
       const anyQ = q as unknown as Record<string, unknown>;
       const resolvedMeaning =
         q.meaning ||
+        (typeof anyQ.correctMeaning === 'string' ? anyQ.correctMeaning : '') ||
         (typeof anyQ.thai === 'string' ? anyQ.thai : '') ||
         (typeof anyQ.definition === 'string' ? anyQ.definition : '') ||
         (typeof anyQ.translation === 'string' ? anyQ.translation : '') ||
@@ -36,12 +37,17 @@ function normalizeQuestions(questions?: QuizQuestionItem[]): QuizQuestionItem[] 
         (typeof anyQ.term === 'string' ? anyQ.term : '') ||
         '';
 
+      const rawOptions = Array.isArray(q.options)
+        ? q.options.filter((opt): opt is string => typeof opt === 'string' && opt.trim().length > 0)
+        : [];
+
       return {
         ...q,
         id: q.id || `q-${idx}`,
         word: resolvedWord.trim(),
         meaning: resolvedMeaning.trim(),
         answer: (q.answer || resolvedMeaning).trim(),
+        options: rawOptions.length > 0 ? rawOptions : undefined,
       };
     })
     .filter((q) => q.word.length > 0 && q.meaning.length > 0);
@@ -66,6 +72,11 @@ export function QuizView({ questions, onGoFlashcard }: QuizViewProps) {
 
   const choices = useMemo(() => {
     if (!currentQuestion) return [];
+
+    if (currentQuestion.options && currentQuestion.options.length >= 2) {
+      return shuffleArray(Array.from(new Set(currentQuestion.options)));
+    }
+
     const distractors = shuffleArray(
       normalizedPool
         .filter(
@@ -76,8 +87,7 @@ export function QuizView({ questions, onGoFlashcard }: QuizViewProps) {
         .map((q) => q.meaning)
     ).slice(0, 3);
 
-    const uniquePool = Array.from(new Set([currentQuestion.meaning, ...distractors]));
-    return shuffleArray(uniquePool);
+    return shuffleArray(Array.from(new Set([currentQuestion.meaning, ...distractors])));
   }, [currentQuestion, normalizedPool]);
 
   const startGame = (gameId: AngelGameId) => {
