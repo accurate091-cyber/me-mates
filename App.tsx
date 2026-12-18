@@ -84,7 +84,23 @@ const THEMES: ThemeConfig[] = [
     buttonBg: 'bg-white hover:bg-[#FAF5FF] border-[#E9D5FF]',
   },
 ];
+function renderHighlightedExample(example: string, targetWord: string) {
+  const clean = targetWord.trim();
+  if (!clean) return example;
+  const escaped = clean.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const regex = new RegExp(`(\\b${escaped}\\w*\\b)`, 'gi');
+  const parts = example.split(regex);
 
+  return parts.map((part, idx) =>
+    idx % 2 === 1 ? (
+      <strong key={idx} className="font-extrabold text-[#2D3142] not-italic">
+        {part}
+      </strong>
+    ) : (
+      <React.Fragment key={idx}>{part}</React.Fragment>
+    )
+  );
+}
 export function App() {
   const [activeScreen, setActiveScreen] = useState<ScreenMode>('vocab');
   const [themeId, setThemeId] = useState<ThemeId>(() => {
@@ -175,11 +191,11 @@ export function App() {
                         <p className="text-xs font-mono text-gray-500">{item.ipa}</p>
                       )}
                       <p className="text-sm text-gray-700 mt-1">{item.meaning}</p>
-                      {item.example && (
-                        <p className="text-xs text-gray-500 italic mt-1">
-                          “{item.example}”
-                        </p>
-                      )}
+                {item.example && (
+  <p className="text-xs text-gray-500 italic mt-1">
+    “{renderHighlightedExample(item.example, item.word)}”
+  </p>
+)}
                       {item.wordFamily && item.wordFamily.length > 0 && (
                         <p className="text-xs text-gray-500 mt-1">
                           <span className="font-semibold">Family:</span>{' '}
