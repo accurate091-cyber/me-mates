@@ -4,7 +4,7 @@ import { ANGEL_GAMES, type AngelGameId, type QuizQuestionItem } from '../types/g
 import { audioService } from '../services/audioService';
 
 interface QuizViewProps {
-  questions: QuizQuestionItem[];
+  questions?: QuizQuestionItem[];
   onGoFlashcard?: () => void;
 }
 
@@ -19,6 +19,34 @@ function shuffleArray<T>(items: T[]): T[] {
   return copy;
 }
 
+function normalizeQuestions(questions?: QuizQuestionItem[]): QuizQuestionItem[] {
+  return (questions ?? [])
+    .map((q, idx) => {
+      const anyQ = q as unknown as Record<string, unknown>;
+      const resolvedMeaning =
+        q.meaning ||
+        (typeof anyQ.thai === 'string' ? anyQ.thai : '') ||
+        (typeof anyQ.definition === 'string' ? anyQ.definition : '') ||
+        (typeof anyQ.translation === 'string' ? anyQ.translation : '') ||
+        q.answer ||
+        '';
+
+      const resolvedWord =
+        q.word ||
+        (typeof anyQ.term === 'string' ? anyQ.term : '') ||
+        '';
+
+      return {
+        ...q,
+        id: q.id || `q-${idx}`,
+        word: resolvedWord.trim(),
+        meaning: resolvedMeaning.trim(),
+        answer: (q.answer || resolvedMeaning).trim(),
+      };
+    })
+    .filter((q) => q.word.length > 0 && q.meaning.length > 0);
+}
+
 export function QuizView({ questions, onGoFlashcard }: QuizViewProps) {
   const [selectedGame, setSelectedGame] = useState<AngelGameId | null>(null);
   const [roundSeed, setRoundSeed] = useState(0);
@@ -27,23 +55,30 @@ export function QuizView({ questions, onGoFlashcard }: QuizViewProps) {
   const [score, setScore] = useState(0);
   const [finished, setFinished] = useState(false);
 
+  const normalizedPool = useMemo(() => normalizeQuestions(questions), [questions]);
+
   const deck = useMemo(() => {
-    const base = questions.filter((q) => q.meaning);
-    return shuffleArray(base).slice(0, 10);
+    return shuffleArray(normalizedPool).slice(0, 10);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [questions, roundSeed]);
+  }, [normalizedPool, roundSeed]);
 
   const currentQuestion = deck[currentIndex];
 
   const choices = useMemo(() => {
     if (!currentQuestion) return [];
     const distractors = shuffleArray(
-      questions
-        .filter((q) => q.id !== currentQuestion.id && q.meaning !== currentQuestion.meaning)
+      normalizedPool
+        .filter(
+          (q) =>
+            q.id !== currentQuestion.id &&
+            q.meaning.toLowerCase() !== currentQuestion.meaning.toLowerCase()
+        )
         .map((q) => q.meaning)
     ).slice(0, 3);
-    return shuffleArray([currentQuestion.meaning, ...distractors]);
-  }, [currentQuestion, questions]);
+
+    const uniquePool = Array.from(new Set([currentQuestion.meaning, ...distractors]));
+    return shuffleArray(uniquePool);
+  }, [currentQuestion, normalizedPool]);
 
   const startGame = (gameId: AngelGameId) => {
     if (!READY_GAMES.includes(gameId)) return;
@@ -81,7 +116,7 @@ export function QuizView({ questions, onGoFlashcard }: QuizViewProps) {
           </span>
           <h2 className="text-xl font-extrabold text-[#2D3142]">เลือกโหมดเกม</h2>
           <p className="text-xs text-gray-500">
-            เริ่มจาก Seraph Pick ก่อน ส่วนอีก 5 โหมดจะทยอยเปิดต่อทีละขั้น
+            เริ่มจาก Seraph Pick ก่อน ส่วนอีก 5 โหมดจะทยอยเปิดต่อทีละขั้น · พร้อมเล่น {normalizedPool.length} คำ
           </p>
         </div>
 
@@ -139,7 +174,34 @@ export function QuizView({ questions, onGoFlashcard }: QuizViewProps) {
         </span>
       </div>
 
-      {finished || !currentQuestion ? (
+      {deck.length === 0 ? (
+        <div className="bg-white/95 border border-purple-100 rounded-2xl p-6 text-center space-y-3 shadow-sm">
+          <h3 className="text-lg font-extrabold text-[#2D3142]">
+            ยังไม่มีโจทย์พร้อมเล่นในรอบนี้
+          </h3>
+          <p className="text-xs text-gray-600">
+            ข้อมูล <code>questions</code> ที่ส่งเข้ามาจาก <code>App.tsx</code> ยังว่างหรือไม่มีคำแปลครบ
+          </p>
+          <div className="flex items-center justify-center gap-2 pt-1">
+            <button
+              type="button"
+              onClick={() => setSelectedGame(null)}
+              className="px-4 py-2 rounded-xl bg-[#2D3142] text-white text-xs font-bold"
+            >
+              กลับไปเลือกเกมอื่น
+            </button>
+            {onGoFlashcard && (
+              <button
+                type="button"
+                onClick={onGoFlashcard}
+                className="px-4 py-2 rounded-xl border border-gray-200 bg-white text-xs font-bold text-[#2D3142]"
+              >
+                ไปหน้าแฟลชการ์ด
+              </button>
+            )}
+          </div>
+        </div>
+      ) : finished || !currentQuestion ? (
         <div className="bg-white/95 border border-purple-100 rounded-2xl p-6 text-center space-y-3 shadow-sm">
           <h3 className="text-xl font-extrabold text-[#2D3142]">จบรอบนี้แล้ว</h3>
           <p className="text-sm text-gray-600">
@@ -167,7 +229,9 @@ export function QuizView({ questions, onGoFlashcard }: QuizViewProps) {
       ) : (
         <div className="bg-white/95 border border-purple-100 rounded-2xl p-6 shadow-sm space-y-4">
           <div className="flex items-center justify-between text-xs text-gray-500">
-            <span>ข้อ {currentIndex + 1} / {deck.length}</span>
+            <span>
+              ข้อ {currentIndex + 1} / {deck.length}
+            </span>
             <span>{currentQuestion.partOfSpeech || 'vocab'}</span>
           </div>
 
@@ -189,10 +253,12 @@ export function QuizView({ questions, onGoFlashcard }: QuizViewProps) {
             {choices.map((option) => {
               const isPicked = pickedOption === option;
               const isRight = option === currentQuestion.meaning;
-              let style = 'border-gray-200 bg-white hover:border-purple-300 text-[#2D3142]';
+              let style =
+                'border-gray-200 bg-white hover:border-purple-300 text-[#2D3142]';
               if (pickedOption) {
                 if (isRight) {
-                  style = 'border-emerald-400 bg-emerald-50 text-emerald-800 font-bold';
+                  style =
+                    'border-emerald-400 bg-emerald-50 text-emerald-800 font-bold';
                 } else if (isPicked) {
                   style = 'border-rose-300 bg-rose-50 text-rose-700';
                 }
