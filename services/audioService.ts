@@ -25,6 +25,32 @@ class AudioService {
     }
   }
 
+  private pickBestUkVoice(voices: SpeechSynthesisVoice[]): SpeechSynthesisVoice | null {
+    const enGbVoices = voices.filter(
+      (v) => v.lang.toLowerCase() === 'en-gb' || v.lang.toLowerCase().startsWith('en_gb')
+    );
+    const pool = enGbVoices.length > 0
+      ? enGbVoices
+      : voices.filter((v) => v.lang.toLowerCase().startsWith('en'));
+
+    if (pool.length === 0) return null;
+
+    // เรียงลำดับเสียงที่เป็นธรรมชาติที่สุดก่อน
+    const score = (v: SpeechSynthesisVoice): number => {
+      const name = v.name.toLowerCase();
+      if (name.includes('premium')) return 100;
+      if (name.includes('natural')) return 95;
+      if (name.includes('google uk english female')) return 90;
+      if (name.includes('google uk english male')) return 88;
+      if (name.includes('enhanced')) return 85;
+      if (name.includes('serena') || name.includes('kate') || name.includes('daniel')) return 70;
+      if (name.includes('microsoft libby') || name.includes('microsoft sonia')) return 85;
+      return 10;
+    };
+
+    return [...pool].sort((a, b) => score(b) - score(a))[0];
+  }
+
   public speakWord(text: string, rate: number = 1.0): Promise<void> {
     return new Promise((resolve) => {
       if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
@@ -37,9 +63,7 @@ class AudioService {
         synth.resume();
       }
 
-      // ไม่ใส่ await ก่อนสั่งพูด เพื่อให้ iPhone/iPad Safari ยอมรับการกดปุ่มทันที
-      const wasBusy = synth.speaking || synth.pending;
-      if (wasBusy) {
+      if (synth.speaking || synth.pending) {
         synth.cancel();
       }
 
@@ -48,12 +72,9 @@ class AudioService {
       utterance.rate = rate;
       utterance.volume = 1;
 
-      const voices = synth.getVoices();
-      const matchedVoice =
-        voices.find((v) => v.lang === 'en-GB') ||
-        voices.find((v) => v.lang.startsWith('en'));
-      if (matchedVoice) {
-        utterance.voice = matchedVoice;
+      const bestVoice = this.pickBestUkVoice(synth.getVoices());
+      if (bestVoice) {
+        utterance.voice = bestVoice;
       }
 
       let settled = false;
@@ -69,9 +90,12 @@ class AudioService {
         clearTimeout(fallbackTimer);
         finish();
       };
+
       utterance.onerror = (e) => {
         clearTimeout(fallbackTimer);
-        alert(`เสียงพูด Error: ${e.error}`);
+        if (e.error !== 'interrupted' && e.error !== 'canceled') {
+          console.warn('Speech synthesis error:', e.error);
+        }
         finish();
       };
 
