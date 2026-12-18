@@ -20,11 +20,68 @@ function mapPartOfSpeech(pos?: string): string {
   return map[(pos || '').toLowerCase()] || 'n.';
 }
 
+async function translateToThai(text: string): Promise<string> {
+  const clean = text.trim();
+  if (!clean) return '';
+
+  // 1. ตัวแปลหลัก (เร็วและแปลภาษาไทยได้แม่นกว่า)
+  try {
+    const res = await fetch(
+      `https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=th&dt=t&q=${encodeURIComponent(clean)}`
+    );
+    if (res.ok) {
+      const data = await res.json();
+      const translated = Array.isArray(data?.[0])
+        ? data[0].map((part: [string]) => part?.[0] || '').join('').trim()
+        : '';
+      if (translated && translated.toLowerCase() !== clean.toLowerCase()) {
+        return translated;
+      }
+    }
+  } catch {
+    // ข้ามไปใช้ตัวสำรอง
+  }
+
+  // 2. ตัวแปลสำรอง (MyMemory)
+  try {
+    const trRes = await fetch(
+      `https://api.mymemory.translated.net/get?q=${encodeURIComponent(clean)}&langpair=en|th`
+    );
+    if (trRes.ok) {
+      const trData = await trRes.json();
+      const translated = trData?.responseData?.translatedText?.trim() || '';
+      if (translated && translated.toLowerCase() !== clean.toLowerCase()) {
+        return translated;
+      }
+    }
+  } catch {
+    // ข้ามหากแปลไม่ได้
+  }
+
+  return '';
+}
+
 function guessWordFamily(rawWord: string, pos: string): string[] {
   const w = rawWord.trim().toLowerCase();
   if (!w || w.includes(' ')) return [];
-  const results = new Set<string>();
 
+  // ตัวอย่างคำที่เจอบ่อย
+  const commonFamilies: Record<string, string[]> = {
+    love: ['lovely (adj.)', 'lover (n.)', 'loving (adj.)'],
+    happy: ['happiness (n.)', 'happily (adv.)', 'unhappy (adj.)'],
+    work: ['worker (n.)', 'working (adj.)'],
+    help: ['helpful (adj.)', 'helpless (adj.)', 'helper (n.)'],
+    care: ['careful (adj.)', 'careless (adj.)', 'caring (adj.)'],
+    use: ['useful (adj.)', 'useless (adj.)', 'user (n.)'],
+    hope: ['hopeful (adj.)', 'hopeless (adj.)'],
+    success: ['succeed (v.)', 'successful (adj.)', 'successfully (adv.)'],
+    beauty: ['beautiful (adj.)', 'beautifully (adv.)'],
+    friend: ['friendly (adj.)', 'friendship (n.)'],
+  };
+
+  if (commonFamilies[w]) return commonFamilies[w];
+
+  const results = new Set<string>();
   if (w.endsWith('ate')) {
     results.add(`${w.slice(0, -1)}ion (n.)`);
     results.add(`${w}d (adj.)`);
@@ -74,38 +131,42 @@ export const wordHelperService = {
             entry.phonetic ||
             entry.phonetics?.find((p: { text?: string }) => p.text)?.text ||
             '';
-          const firstMeaning = entry.meanings?.[0];
-          if (firstMeaning) {
-            partOfSpeech = mapPartOfSpeech(firstMeaning.partOfSpeech);
-            const firstDef = firstMeaning.definitions?.[0];
-            englishDef = firstDef?.definition || '';
-            example =
-              firstDef?.example ||
-              firstMeaning.definitions?.find((d: { example?: string }) => d.example)
-                ?.example ||
-              '';
+
+          const meanings = Array.isArray(entry.meanings) ? entry.meanings : [];
+          if (meanings.length > 0) {
+            partOfSpeech = mapPartOfSpeech(meanings[0]?.partOfSpeech);
+            englishDef = meanings[0]?.definitions?.[0]?.definition || '';
+
+            // หาตัวอย่างประโยคจากทุกหมวดความหมาย
+            for (const m of meanings) {
+              const foundEx = m?.definitions?.find(
+                (d: { example?: string }) => d?.example
+              )?.example;
+              if (foundEx) {
+                example = foundEx;
+                break;
+              }
+            }
           }
         }
       }
     } catch {
-      // หากเชื่อมต่อ Dictionary API ไม่ได้ จะข้ามไปใช้ค่าเริ่มต้น
+      // ข้ามหากเชื่อมต่อ Dictionary API ไม่ได้
     }
 
-    // 2. ช่วยแปลความหมายเป็นภาษาไทยเบื้องต้น
-    let meaning = englishDef;
-    try {
-      const trRes = await fetch(
-        `https://api.mymemory.translated.net/get?q=${encodeURIComponent(cleanWord)}&langpair=en|th`
-      );
-      if (trRes.ok) {
-        const trData = await trRes.json();
-        const translated = trData?.responseData?.translatedText;
-        if (translated && translated.toLowerCase() !== cleanWord) {
-          meaning = translated;
-        }
+    // 2. แปลเป็นภาษาไทย
+    const thaiMeaning = await translateToThai(cleanWord);
+    const meaning = thaiMeaning || englishDef;
+
+    // 3. หากไม่มีตัวอย่างประโยคจาก API ให้สร้างประโยคสั้น ๆ อัตโนมัติ
+    if (!example) {
+      if (partOfSpeech === 'v.') {
+        example = `I try to ${cleanWord} every day.`;
+      } else if (partOfSpeech === 'adj.') {
+        example = `This idea is very ${cleanWord}.`;
+      } else {
+        example = `We learned the word "${cleanWord}" today.`;
       }
-    } catch {
-      // ข้ามหากแปลไม่ได้
     }
 
     return {
