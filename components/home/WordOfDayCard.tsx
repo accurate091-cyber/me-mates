@@ -1,4 +1,3 @@
-
 // components/home/WordOfDayCard.tsx
 import React, { useMemo, useState } from 'react';
 import type { ThemeConfig } from '../../themes';
@@ -78,12 +77,13 @@ export function WordOfDayCard({
   const surface = darkMode
     ? 'bg-[#FBF7EE]/95 border-[#E3D7BE] text-[#2D2A24]'
     : `bg-white/95 ${theme.cardBorder}`;
-  const innerSurface = darkMode
-    ? 'bg-[#F4EDE0]/85 border-[#E3D7BE]'
-    : `bg-gray-50/80 ${theme.cardBorder}`;
+
+  const spotlightBox = darkMode
+    ? 'bg-[#FFFDF7] border-2 border-[#C89D54]/60 shadow-inner'
+    : `bg-amber-50/60 border-2 ${theme.cardBorder} shadow-inner`;
 
   return (
-    <section className={`border rounded-2xl p-5 shadow-sm space-y-3 ${surface}`}>
+    <section className={`border rounded-2xl p-5 shadow-sm space-y-3.5 ${surface}`}>
       <div className="flex items-center justify-between gap-2 flex-wrap">
         <div className="flex items-center gap-2">
           <span
@@ -105,39 +105,41 @@ export function WordOfDayCard({
         </button>
       </div>
 
-      <div className={`border rounded-xl p-4 space-y-1.5 ${innerSurface}`}>
-        <div className="flex items-baseline justify-between gap-2 flex-wrap">
-          <h3 className={`text-2xl font-extrabold tracking-tight ${theme.accentText}`}>
-            {currentWord.word}
-          </h3>
-          <div className="flex items-center gap-2">
-            {currentWord.partOfSpeech && (
-              <span
-                className={`text-[11px] px-2 py-0.5 rounded-full font-semibold ${theme.accentBg} ${theme.accentText}`}
-              >
-                {currentWord.partOfSpeech}
-              </span>
-            )}
-            {currentWord.ipa && (
-              <span className="text-xs font-mono text-gray-500">
-                {currentWord.ipa}
-              </span>
-            )}
-          </div>
+      {/* คำศัพท์อยู่กึ่งกลางพาแนล เด่นด้วยกรอบและสีตัด */}
+      <div className={`rounded-2xl px-5 py-6 text-center space-y-2 ${spotlightBox}`}>
+        <div className="flex items-center justify-center gap-2 flex-wrap">
+          {currentWord.partOfSpeech && (
+            <span
+              className={`text-[11px] px-2.5 py-0.5 rounded-full font-bold ${theme.accentBg} ${theme.accentText}`}
+            >
+              {currentWord.partOfSpeech}
+            </span>
+          )}
+          {currentWord.ipa && (
+            <span className="text-xs font-mono text-gray-500">
+              {currentWord.ipa}
+            </span>
+          )}
         </div>
 
-        <p className="text-sm font-semibold text-[#2D3142]">
+        <h3
+          className={`text-3xl sm:text-4xl font-black tracking-tight px-4 py-1.5 rounded-xl inline-block ${theme.accentBg} ${theme.accentText}`}
+        >
+          {currentWord.word}
+        </h3>
+
+        <p className="text-sm sm:text-base font-bold text-[#2D3142] pt-1">
           {currentWord.meaning}
         </p>
 
         {currentWord.example && (
-          <p className="text-xs text-gray-600 italic leading-relaxed pt-0.5">
+          <p className="text-xs text-gray-600 italic leading-relaxed max-w-lg mx-auto">
             “{currentWord.example}”
           </p>
         )}
       </div>
 
-      <div className="flex items-center justify-end">
+      <div className="flex items-center justify-between gap-2 flex-wrap">
         <button
           type="button"
           onClick={() => onOpenVocab(currentWord.word)}
