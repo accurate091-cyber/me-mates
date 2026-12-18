@@ -1,5 +1,3 @@
-'use client';
-
 import React, { useState } from 'react';
 
 type RoleKey = 'subject' | 'object' | 'prep' | 'detAdj';
@@ -77,6 +75,7 @@ export function NounPositionGuide({ onNext }: { onNext?: () => void }) {
     utter.lang = 'en-US';
     setPlaying(true);
     utter.onend = () => setPlaying(false);
+    utter.onerror = () => setPlaying(false);
     window.speechSynthesis.speak(utter);
   };
 
