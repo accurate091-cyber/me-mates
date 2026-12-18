@@ -35,7 +35,7 @@ interface NavbarProps {
   onThemeChange: (id: any) => void;
   username: string;
   onUsernameChange: (name: string) => void;
-  stats?: ProgressStats; // ใส่ ? ไว้กัน error ชั่วคราวระหว่างรอแก้หน้าอื่น
+  stats?: ProgressStats;
 }
 
 const MAIN_NAV_ITEMS: { id: ScreenMode; label: string }[] = [
@@ -241,7 +241,7 @@ export function Navbar({
                   )}
                 </div>
 
-                {/* 2. เมนูธีมสี */}
+                {/* 2. เมนูธีมสี (ถาดจานสีน้ำ) */}
                 <div className="border border-gray-100 rounded-xl overflow-hidden">
                   <button
                     type="button"
@@ -255,30 +255,37 @@ export function Navbar({
                   </button>
 
                   {openSection === 'theme' && (
-                    <div className="p-1.5 space-y-1 border-t border-gray-100 bg-gray-50/50">
-                      {themes.map((t) => {
-                        const isActive = t.id === themeId;
-                        return (
-                          <button
-                            key={t.id}
-                            type="button"
-                            onClick={() => onThemeChange(t.id)}
-                            className={`w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-xs font-medium transition-colors ${
-                              isActive
-                                ? 'bg-white text-[#2D3142] font-bold shadow-sm'
-                                : 'text-gray-600 hover:bg-white/70'
-                            }`}
-                          >
-                            <span
-                              className={`w-3.5 h-3.5 rounded-full border border-black/10 shrink-0 ${t.dot}`}
-                            />
-                            <span>{t.name}</span>
-                            {isActive && (
-                              <span className="ml-auto text-[10px]">✓</span>
-                            )}
-                          </button>
-                        );
-                      })}
+                    <div className="p-3 border-t border-gray-100 bg-gray-50/50">
+                      <div className="grid grid-cols-6 gap-2">
+                        {themes.map((t) => {
+                          const isActive = t.id === themeId;
+                          return (
+                            <button
+                              key={t.id}
+                              type="button"
+                              onClick={() => onThemeChange(t.id)}
+                              className={`w-8 h-8 rounded-full border-2 transition-all relative flex items-center justify-center mx-auto ${
+                                isActive
+                                  ? 'border-[#2D3142] scale-110 shadow-sm'
+                                  : 'border-white hover:scale-105 shadow-sm'
+                              }`}
+                              title={t.name}
+                            >
+                              <span
+                                className={`w-6 h-6 rounded-full ${t.dot}`}
+                              />
+                              {isActive && (
+                                <span className="text-[9px] text-[#2D3142] font-bold">
+                                  ✓
+                                </span>
+                              )}
+                            </button>
+                          );
+                        })}
+                      </div>
+                      <p className="text-[10px] text-gray-400 text-center mt-2.5">
+                        เวอร์ชัน 1.5.0
+                      </p>
                     </div>
                   )}
                 </div>
