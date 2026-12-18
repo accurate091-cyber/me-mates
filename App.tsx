@@ -6,7 +6,7 @@ import { QuizView } from './components/QuizView';
 import { AddWordForm } from './components/AddWordForm';
 import { IpaGuideView } from './components/IpaGuideView';
 import { TenseGuideView } from './components/TenseGuideView';
-import { NounPositionGuide } from './components/NounPositionGuide';
+import { PartOfSpeechGuide } from './components/PartOfSpeechGuide';
 import { HomeView } from './components/HomeView';
 import { useStudyLogic } from './hooks/useStudyLogic';
 import { audioService } from './services/audioService';
@@ -520,7 +520,13 @@ export function App() {
 
         {activeScreen === 'pos' && (
           <div className="px-6">
-            <NounPositionGuide onNext={() => setActiveScreen('tense')} />
+            <PartOfSpeechGuide
+              onNextSection={() => setActiveScreen('tense')}
+              cardBorder={darkMode ? 'border-[#E3D7BE]' : theme.cardBorder}
+              accentBg={theme.accentBg}
+              accentText={theme.accentText}
+              buttonBg={theme.buttonBg}
+            />
           </div>
         )}
 
