@@ -450,7 +450,7 @@ export function App() {
                           {isCustom && (
                             <button
                               onClick={() => deleteCustomWord(item.id)}
-                              className="px-2 py-1.5 rounded-xl border border-red-100 bg-red-50 hover:bg-red-100 text-[11px] font-medium text-red-600"
+                              className="px-2.5 py-1.5 rounded-xl border border-red-100 bg-red-50 hover:bg-red-100 text-[11px] font-medium text-red-600"
                               title="ลบคำนี้"
                             >
                               ลบ
@@ -476,7 +476,10 @@ export function App() {
 
         {activeScreen === 'quiz' &&
           (masteredQuizDeck.length > 0 ? (
-            <QuizView questions={masteredQuizDeck} />
+            <QuizView
+              questions={masteredQuizDeck}
+              onGoFlashcard={() => setActiveScreen('flashcard')}
+            />
           ) : (
             <div className="px-6 max-w-2xl mx-auto py-12 text-center space-y-3">
               <p className={`text-base font-bold ${theme.isDark ? 'text-white' : 'text-[#2D3142]'}`}>
