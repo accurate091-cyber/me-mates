@@ -67,9 +67,9 @@ export const vocabService = {
     return TOEIC_WORDS;
   },
 
-  getQuizDeck(words: Word[]): QuizQuestion[] {
+  getQuizDeck(words: Word[], distractorPool: Word[] = words): QuizQuestion[] {
     return shuffle(words).map((target) => {
-      const candidates = words.filter(
+      const candidates = distractorPool.filter(
         (w) => w.id !== target.id && w.meaning !== target.meaning
       );
 
