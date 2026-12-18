@@ -12,7 +12,9 @@ export type ScreenMode =
   | 'connectors'
   | 'collocations';
 
-type MenuSection = 'profile' | 'theme' | null;
+export type FontSizeOption = 'sm' | 'md' | 'lg';
+
+type MenuSection = 'profile' | 'theme' | 'font' | null;
 
 interface ThemeOption {
   id: string;
@@ -54,6 +56,17 @@ const GUIDE_ITEMS: { id: ScreenMode; label: string }[] = [
   { id: 'collocations', label: 'คำศัพท์คู่ใช้ร่วม' },
 ];
 
+const FONT_SIZE_OPTIONS: {
+  id: FontSizeOption;
+  label: string;
+  sample: string;
+  px: string;
+}[] = [
+  { id: 'sm', label: 'เล็ก', sample: 'A-', px: '14px' },
+  { id: 'md', label: 'ปกติ', sample: 'A', px: '16px' },
+  { id: 'lg', label: 'ใหญ่', sample: 'A+', px: '18px' },
+];
+
 const DARK_THEME_KEYWORDS = [
   'dark',
   'black',
@@ -65,6 +78,8 @@ const DARK_THEME_KEYWORDS = [
   'charcoal',
   'noir',
 ];
+
+const FONT_STORAGE_KEY = 'vocab-studio-font-size';
 
 export function Navbar({
   activeScreen,
@@ -79,6 +94,11 @@ export function Navbar({
   const [isGuideOpen, setIsGuideOpen] = useState(false);
   const [openSection, setOpenSection] = useState<MenuSection>('profile');
   const [draftName, setDraftName] = useState(username);
+  const [fontSize, setFontSize] = useState<FontSizeOption>(() => {
+    if (typeof window === 'undefined') return 'md';
+    const saved = localStorage.getItem(FONT_STORAGE_KEY) as FontSizeOption | null;
+    return saved === 'sm' || saved === 'md' || saved === 'lg' ? saved : 'md';
+  });
   const guideRef = useRef<HTMLDivElement>(null);
 
   const isGuideActive = GUIDE_ITEMS.some((item) => item.id === activeScreen);
@@ -120,6 +140,15 @@ export function Navbar({
   useEffect(() => {
     setDraftName(username);
   }, [username]);
+
+  // ปรับขนาดตัวอักษรทั้งหน้าและบันทึกค่าไว้
+  useEffect(() => {
+    const selected = FONT_SIZE_OPTIONS.find((opt) => opt.id === fontSize);
+    if (selected) {
+      document.documentElement.style.fontSize = selected.px;
+      localStorage.setItem(FONT_STORAGE_KEY, fontSize);
+    }
+  }, [fontSize]);
 
   // ปิดดรอปดาวน์คู่มือเมื่อแตะพื้นที่อื่น
   useEffect(() => {
@@ -232,7 +261,7 @@ export function Navbar({
               }}
               className={`w-9 h-9 rounded-xl border flex flex-col items-center justify-center gap-1 transition-colors ${surfaceButton}`}
               aria-label="เปิดเมนู"
-              title="เมนูผู้ใช้ / ธีม"
+              title="เมนูผู้ใช้ / ธีม / ขนาดตัวอักษร"
             >
               <span className={`w-4 h-0.5 rounded-full ${isDarkTheme ? 'bg-[#2D2A24]' : 'bg-[#2D3142]'}`} />
               <span className={`w-4 h-0.5 rounded-full ${isDarkTheme ? 'bg-[#2D2A24]' : 'bg-[#2D3142]'}`} />
@@ -349,13 +378,53 @@ export function Navbar({
                           </span>
                         </div>
                       )}
-
-                      <p className={`text-[10px] text-center mt-2 ${textMuted}`}>
-                        เวอร์ชัน 1.5.0
-                      </p>
                     </div>
                   )}
                 </div>
+
+                {/* 3. เมนูขนาดตัวอักษร */}
+                <div className={`border rounded-xl overflow-hidden ${dividerColor}`}>
+                  <button
+                    type="button"
+                    onClick={() => toggleSection('font')}
+                    className={`w-full px-3 py-2 flex items-center justify-between text-xs font-semibold ${textPrimary} ${hoverItem}`}
+                  >
+                    <span>🔠 ขนาดตัวอักษร</span>
+                    <span className={`text-[10px] ${textMuted}`}>
+                      {openSection === 'font' ? '▲' : '▼'}
+                    </span>
+                  </button>
+
+                  {openSection === 'font' && (
+                    <div className={`p-2.5 border-t ${surfaceSubtle}`}>
+                      <div className="grid grid-cols-3 gap-1.5">
+                        {FONT_SIZE_OPTIONS.map((opt) => {
+                          const isActive = fontSize === opt.id;
+                          return (
+                            <button
+                              key={opt.id}
+                              type="button"
+                              onClick={() => setFontSize(opt.id)}
+                              className={`py-1.5 rounded-lg border text-xs transition-all flex flex-col items-center gap-0.5 ${
+                                isActive
+                                  ? `${isDarkTheme ? 'bg-[#3D362B] border-[#3D362B]' : 'bg-[#2D3142] border-[#2D3142]'} text-white font-bold shadow-sm`
+                                  : `${surfaceInput} hover:opacity-85`
+                              }`}
+                            >
+                              <span className="font-bold leading-none">{opt.sample}</span>
+                              <span className="text-[10px] leading-none opacity-85">{opt.label}</span>
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  )}
+                </div>
+
+                {/* เวอร์ชัน */}
+                <p className={`text-[10px] text-center pt-1 ${textMuted}`}>
+                  เวอร์ชัน 1.5.0
+                </p>
               </div>
             )}
           </div>
