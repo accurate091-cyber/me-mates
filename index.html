@@ -26,5 +26,46 @@
   <body class="text-[#2D3142]">
     <div id="root"></div>
     <script type="module" src="/main.tsx"></script>
+ <!-- ปุ่มปรับขนาดตัวหนังสือทั้งแอป -->
+    <div id="global-font-ctrl" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;align-items:center;gap:2px;background:rgba(255,255,255,0.92);backdrop-filter:blur(6px);border:1px solid #e5e7eb;border-radius:999px;padding:3px 6px;box-shadow:0 2px 10px rgba(0,0,0,0.08);font-family:'Nunito','Noto Sans Thai',sans-serif;">
+      <button id="font-dec" type="button" aria-label="ลดขนาดตัวหนังสือ" style="width:26px;height:26px;border:none;background:transparent;border-radius:999px;font-size:12px;font-weight:700;color:#2D3142;cursor:pointer;">A-</button>
+      <span id="font-pct" style="font-size:11px;font-weight:600;color:#6b7280;min-width:34px;text-align:center;user-select:none;">100%</span>
+      <button id="font-inc" type="button" aria-label="เพิ่มขนาดตัวหนังสือ" style="width:26px;height:26px;border:none;background:transparent;border-radius:999px;font-size:13px;font-weight:800;color:#2D3142;cursor:pointer;">A+</button>
+    </div>
+    <script>
+      (function () {
+        var levels = [90, 100, 112, 125, 138];
+        var key = 'app_global_font_idx';
+        var idx = 1;
+        try {
+          var saved = localStorage.getItem(key);
+          if (saved !== null) {
+            var n = parseInt(saved, 10);
+            if (!isNaN(n) && n >= 0 && n < levels.length) idx = n;
+          }
+        } catch (e) {}
+
+        var dec = document.getElementById('font-dec');
+        var inc = document.getElementById('font-inc');
+        var pct = document.getElementById('font-pct');
+
+        function apply() {
+          document.documentElement.style.fontSize = levels[idx] + '%';
+          if (pct) pct.textContent = levels[idx] + '%';
+          if (dec) dec.style.opacity = idx === 0 ? '0.3' : '1';
+          if (inc) inc.style.opacity = idx === levels.length - 1 ? '0.3' : '1';
+          try { localStorage.setItem(key, String(idx)); } catch (e) {}
+        }
+
+        if (dec) dec.addEventListener('click', function () {
+          if (idx > 0) { idx--; apply(); }
+        });
+        if (inc) inc.addEventListener('click', function () {
+          if (idx < levels.length - 1) { idx++; apply(); }
+        });
+
+        apply();
+      })();
+    </script>
   </body>
 </html>
