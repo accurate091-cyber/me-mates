@@ -103,6 +103,20 @@ export function App() {
   const theme = getThemeById(themeId);
   const darkMode = isDarkTheme(themeId);
 
+  // ผิวครีมนวลสำหรับธีมโทนเข้ม ส่วนธีมสว่างคงโทนเดิม
+  const cardSurface = darkMode
+    ? 'bg-[#FBF7EE]/95 border-[#E3D7BE] text-[#2D2A24]'
+    : `bg-white/95 ${theme.cardBorder}`;
+  const softBoxSurface = darkMode
+    ? 'bg-[#F4EDE0]/85 border-[#E3D7BE]'
+    : `bg-gray-50/70 ${theme.cardBorder}`;
+  const inputSurface = darkMode
+    ? 'bg-[#FFFDF7] border-[#DFD2B7] text-[#2D2A24]'
+    : 'bg-white border-gray-200 text-[#2D3142]';
+  const slowAudioBtn = darkMode
+    ? 'border-[#DFD2B7] bg-[#F4EDE0] hover:bg-[#ECE2CE] text-[#2D2A24]'
+    : 'border-gray-200 bg-gray-50 hover:bg-gray-100 text-gray-600';
+
   useEffect(() => {
     localStorage.setItem('me-mates-theme', themeId);
   }, [themeId]);
@@ -195,7 +209,7 @@ export function App() {
         {activeScreen === 'vocab' && (
           <div className="px-6 max-w-2xl mx-auto space-y-4">
             {/* ช่องค้นหาสไตล์ดิกชันนารี + AI */}
-            <div className={`bg-white/95 border ${theme.cardBorder} rounded-2xl p-3 shadow-sm space-y-2.5`}>
+            <div className={`border rounded-2xl p-3 shadow-sm space-y-2.5 ${cardSurface}`}>
               <div className="flex flex-wrap sm:flex-nowrap items-center gap-2">
                 <div className="relative flex-1 min-w-[200px]">
                   <span className="absolute left-3 top-1/2 -translate-y-1/2 text-sm text-gray-400">
@@ -217,7 +231,7 @@ export function App() {
                       }
                     }}
                     placeholder="ค้นหาคำศัพท์, ความหมาย หรือคำอ่าน IPA..."
-                    className="w-full pl-9 pr-8 py-2 text-sm border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-200"
+                    className={`w-full pl-9 pr-8 py-2 text-sm border rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-200 ${inputSurface}`}
                   />
                   {searchQuery && (
                     <button
@@ -247,7 +261,7 @@ export function App() {
 
               {/* การ์ดแสดงผลลัพธ์จากการค้นหาด้วย AI */}
               {aiResult && (
-                <div className={`border ${theme.cardBorder} rounded-xl p-3.5 bg-gray-50/70 space-y-2`}>
+                <div className={`border rounded-xl p-3.5 space-y-2 ${softBoxSurface}`}>
                   <div className="flex items-start justify-between gap-2">
                     <div>
                       <div className="flex flex-wrap items-center gap-2">
@@ -257,7 +271,7 @@ export function App() {
                         <span className={`text-[11px] px-2 py-0.5 rounded-full font-semibold ${theme.accentBg} ${theme.accentText}`}>
                           {aiResult.partOfSpeech}
                         </span>
-                        <span className="text-[10px] px-2 py-0.5 rounded-full bg-white border border-gray-200 text-gray-500">
+                        <span className={`text-[10px] px-2 py-0.5 rounded-full border text-gray-600 ${inputSurface}`}>
                           ผลลัพธ์จาก AI
                         </span>
                       </div>
@@ -277,7 +291,7 @@ export function App() {
                       <button
                         type="button"
                         onClick={() => audioService.speakWord(aiResult.word, 0.6)}
-                        className="px-2.5 py-1.5 rounded-xl border border-gray-200 bg-white hover:bg-gray-100 text-xs font-medium text-gray-600"
+                        className={`px-2.5 py-1.5 rounded-xl border text-xs font-medium ${slowAudioBtn}`}
                       >
                         0.6x
                       </button>
@@ -332,7 +346,7 @@ export function App() {
 
             <AddWordForm
               onAddWord={addCustomWord}
-              cardBorder={theme.cardBorder}
+              cardBorder={darkMode ? 'border-[#E3D7BE]' : theme.cardBorder}
               accentBg={theme.accentBg}
               accentText={theme.accentText}
             />
@@ -348,7 +362,7 @@ export function App() {
             </div>
 
             {filteredWords.length === 0 ? (
-              <div className={`bg-white/90 border ${theme.cardBorder} rounded-2xl p-6 text-center space-y-2.5`}>
+              <div className={`border rounded-2xl p-6 text-center space-y-2.5 ${cardSurface}`}>
                 <p className="text-sm text-gray-600">
                   ไม่พบคำว่า <strong className="text-[#2D3142]">“{searchQuery}”</strong> ในคลังคำศัพท์
                 </p>
@@ -368,7 +382,7 @@ export function App() {
                   return (
                     <div
                       key={item.id}
-                      className={`bg-white/95 border ${theme.cardBorder} rounded-2xl p-4 shadow-sm flex flex-col justify-between gap-3`}
+                      className={`border rounded-2xl p-4 shadow-sm flex flex-col justify-between gap-3 ${cardSurface}`}
                     >
                       <div className="space-y-1.5 min-w-0">
                         <div className="flex items-start justify-between gap-2">
@@ -405,7 +419,7 @@ export function App() {
                         )}
                       </div>
 
-                      <div className="pt-2 border-t border-gray-100 flex items-center justify-between gap-2">
+                      <div className={`pt-2 border-t flex items-center justify-between gap-2 ${darkMode ? 'border-[#E8DEC8]' : 'border-gray-100'}`}>
                         <p className="text-[11px] font-mono text-gray-500 truncate">
                           {item.ipa || '—'}
                         </p>
@@ -419,7 +433,7 @@ export function App() {
                           </button>
                           <button
                             onClick={() => audioService.speakWord(item.word, 0.6)}
-                            className="px-2.5 py-1.5 rounded-xl border border-gray-200 bg-gray-50 hover:bg-gray-100 text-xs font-medium text-gray-600"
+                            className={`px-2.5 py-1.5 rounded-xl border text-xs font-medium ${slowAudioBtn}`}
                             title="ฟังแบบช้า"
                           >
                             0.6x
@@ -474,7 +488,7 @@ export function App() {
 
         {activeScreen === 'ipa' && (
           <IpaGuideView
-            cardBorder={theme.cardBorder}
+            cardBorder={darkMode ? 'border-[#E3D7BE]' : theme.cardBorder}
             accentBg={theme.accentBg}
             accentText={theme.accentText}
             buttonBg={theme.buttonBg}
@@ -483,7 +497,7 @@ export function App() {
 
         {activeScreen === 'tense' && (
           <TenseGuideView
-            cardBorder={theme.cardBorder}
+            cardBorder={darkMode ? 'border-[#E3D7BE]' : theme.cardBorder}
             accentBg={theme.accentBg}
             accentText={theme.accentText}
             buttonBg={theme.buttonBg}
@@ -493,7 +507,7 @@ export function App() {
         {upcomingGuide && (
           <div className="px-6 max-w-2xl mx-auto py-10">
             <div
-              className={`bg-white/95 border ${theme.cardBorder} rounded-2xl p-8 text-center space-y-3 shadow-sm`}
+              className={`border rounded-2xl p-8 text-center space-y-3 shadow-sm ${cardSurface}`}
             >
               <span
                 className={`inline-block text-[11px] px-3 py-1 rounded-full font-semibold ${theme.accentBg} ${theme.accentText}`}
