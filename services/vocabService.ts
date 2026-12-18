@@ -1,6 +1,6 @@
 // services/vocabService.ts
 ```typescript
-import { allToeicWords as rawWords } from '../data';
+import { allToeicWords as rawWords } from ../data;
 
 export interface Word {
   id: string;
