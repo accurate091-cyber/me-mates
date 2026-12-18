@@ -9,6 +9,7 @@ import { TenseGuideView } from './components/TenseGuideView';
 import { useStudyLogic } from './hooks/useStudyLogic';
 import { audioService } from './services/audioService';
 import { vocabService } from './services/vocabService';
+import { HomeView } from './components/HomeView';
 import {
   wordHelperService,
   type AutoFillResult,
@@ -204,60 +205,16 @@ export function App() {
       />
 
       <main className="py-5">
-        {activeScreen === 'home' && (
-          <div className="px-6 max-w-2xl mx-auto space-y-4">
-            <div className={`border rounded-2xl p-6 shadow-sm space-y-4 ${cardSurface}`}>
-              <div className="space-y-1">
-                <span className={`inline-block text-[11px] px-3 py-1 rounded-full font-semibold ${theme.accentBg} ${theme.accentText}`}>
-                  หน้าโฮม
-                </span>
-                <h2 className={`text-2xl font-extrabold ${theme.accentText}`}>
-                  สวัสดี, {username || 'ผู้เรียน'}
-                </h2>
-                <p className="text-sm text-gray-600">
-                  เลือกโหมดฝึกคำศัพท์หรือเปิดคู่มือทบทวนต่อได้จากด้านล่าง
-                </p>
-              </div>
-
-              <div className="grid grid-cols-3 gap-2.5 text-center">
-                <div className={`border rounded-xl p-3 ${softBoxSurface}`}>
-                  <p className={`text-lg font-extrabold ${theme.accentText}`}>{stats.total}</p>
-                  <p className="text-[11px] text-gray-500">คำทั้งหมด</p>
-                </div>
-                <div className={`border rounded-xl p-3 ${softBoxSurface}`}>
-                  <p className="text-lg font-extrabold text-[#1E7A45]">{stats.mastered}</p>
-                  <p className="text-[11px] text-gray-500">จำได้แล้ว</p>
-                </div>
-                <div className={`border rounded-xl p-3 ${softBoxSurface}`}>
-                  <p className="text-lg font-extrabold text-[#92600A]">{stats.learning}</p>
-                  <p className="text-[11px] text-gray-500">กำลังฝึก</p>
-                </div>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1">
-                <button
-                  type="button"
-                  onClick={() => setActiveScreen('vocab')}
-                  className={`p-3.5 rounded-xl border text-left transition-colors ${theme.buttonBg} ${theme.accentText}`}
-                >
-                  <p className="text-sm font-extrabold">คลังคำศัพท์</p>
-                  <p className="text-[11px] text-gray-600 mt-0.5">ค้นหาและเพิ่มคำใหม่</p>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setActiveScreen('flashcard')}
-                  className={`p-3.5 rounded-xl border text-left transition-colors ${theme.buttonBg} ${theme.accentText}`}
-                >
-                  <p className="text-sm font-extrabold">แฟลชการ์ด</p>
-                  <p className="text-[11px] text-gray-600 mt-0.5">ทบทวนคำที่ยังไม่แม่น</p>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setActiveScreen('quiz')}
-                  className={`p-3.5 rounded-xl border text-left transition-colors ${theme.buttonBg} ${theme.accentText}`}
-                >
-                  <p className="text-sm font-extrabold">เกม</p>
-                  <p className="text-[11px] text-gray-600 mt-0.5">ทดสอบคำที่จำได้แล้ว</p>
+      {activeScreen === 'home' && (
+  <HomeView
+    username={username}
+    words={words}
+    stats={stats}
+    darkMode={darkMode}
+    theme={theme}
+    onNavigate={(screen) => setActiveScreen(screen)}
+  />
+)}
                 </button>
               </div>
             </div>
