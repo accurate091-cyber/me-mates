@@ -71,9 +71,9 @@ export const NOUN_TYPE_CARDS: NounTypeCard[] = [
     tipTitle: 'Countable & Collective Noun · กฎการเติม -s และข้อควรระวัง',
     tipPoints: [
       'เติม -s ปกติ: คำทั่วไป เช่น reports, budgets, projects, employees',
-      'เติม -es: คำที่ลงท้ายด้วย -s, -ss, -x, -ch, -sh, -z, -o บางคำ เช่น boxes, buses, batches, tomatoes',
-      'เปลี่ยน -y เป็น -ies: พยัญชนะ + y เช่น policies, companies (แต่สระ + y เติม -s ปกติ เช่น keys, days)',
-      'เปลี่ยน -f/-fe เป็น -ves: บางคำ เช่น leaves, knives, shelves (มีข้อยกเว้นที่เติม -s ได้ เช่น roofs, chiefs)',
+      'เติม -es: คำที่ลงท้ายด้วย -s, -ss, -x, -ch, -sh, -z, -o บางคำ เช่นbox →  boxes,bus →  buses,batch →  batches,tomato →  tomatoes',
+      'เปลี่ยน -y เป็น -ies: พยัญชนะ + y เช่น policy →  policies,company →  companies (แต่หน้า y เป็นสระ เติม -s ปกติ เช่น keys, days)',
+      'เปลี่ยน -f/-fe เป็น -ves: บางคำ เช่น leaf →  leaves, knife →  knives, shelf →  shelves (มีข้อยกเว้นที่เติม -s ได้ เช่น roofs, chiefs)',
       'เปลี่ยนรูปไม่คงที่ (Irregular): man → men, woman → women, child → children, person → people, tooth → teeth, foot → feet',
       'Collective Noun: ถ้าพูดถึงหลายกลุ่มเติม -s ได้ เช่น two teams, three departments; ถ้ามองเป็น 1 หน่วยใน TOEIC มักใช้กริยาเอกพจน์ เช่น "The committee has approved the plan."',
       'คำว่า staff ใช้เป็นนามรวมหมู่ได้ทั้งเอกพจน์และพหูพจน์ตามบริบท (ระวังการใช้ร่วมกับ a/an)',
