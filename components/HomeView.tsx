@@ -66,10 +66,10 @@ export function HomeView({
           </button>
         </div>
 
-        <img
+    <img
           src={`${import.meta.env.BASE_URL}images/cat-mascot.png`}
           alt="Cat mascot"
-          className="pointer-events-none absolute -bottom-2 right-1 h-28 w-auto object-contain sm:h-36"
+          className="pointer-events-none absolute inset-y-0 right-2 h-full w-auto object-contain object-bottom"
         />
       </section>
 
