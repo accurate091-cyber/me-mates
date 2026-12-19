@@ -11,15 +11,21 @@ interface NounItem {
   color: RoleKey;
 }
 
+interface PhrasePart {
+  det?: string;
+  adj?: string;
+  head: string;
+}
+
 interface ExampleLevel {
   level: number;
   title: string;
   spoken: string;
   translation: string;
-  subject: { det?: string; adj?: string; head: string };
+  subject: PhrasePart;
   verb: string;
-  object: { det?: string; adj?: string; head: string };
-  prep?: { word: string; det?: string; head: string };
+  object: PhrasePart;
+  prep?: { word: string; det?: string; adj?: string; head: string };
   items: NounItem[];
 }
 
@@ -104,6 +110,7 @@ const EXAMPLES: ExampleLevel[] = [
       { id: 'obj', label: 'a new feature', role: 'Object (O)', roleTh: 'กรรมตรงทั้งก้อน', rule: "ทั้งก้อน 'a new feature' ทำหน้าที่เป็นกรรมตรงของ 'deployed' โดยมี 'feature' เป็นคำนามหลัก", color: 'object' },
       { id: 'objDet', label: 'a', role: 'Determiner (Det)', roleTh: 'คำนำหน้านาม', rule: "วางหน้าสุดของก้อนกรรม เพื่อบอกจำนวน 1 ฟีเจอร์", color: 'det' },
       { id: 'objAdj', label: 'new', role: 'Adjective (Adj)', roleTh: 'คำคุณศัพท์ขยายนาม', rule: "ขยาย 'feature' ภายในก้อนกรรมเดียวกัน", color: 'adj' },
+      { id: 'prepDet', label: 'the', role: 'Determiner (Det)', roleTh: 'คำนำหน้านาม', rule: "ชี้เฉพาะหน้า 'server' หลังคำบุพบท 'on'", color: 'det' },
       { id: 'prep', label: 'the server', role: 'Object of Preposition', roleTh: 'กรรมของบุพบท', rule: "ตามหลังคำบุพบท 'on' เพื่อต่อส่วนขยายสถานที่ให้ประโยคสมบูรณ์", color: 'prep' },
     ],
   },
@@ -124,10 +131,67 @@ const EXAMPLES: ExampleLevel[] = [
       { id: 'obj', label: 'an important report', role: 'Object (O)', roleTh: 'กรรมตรงทั้งก้อน', rule: "ทั้งก้อนเป็นกรรมตรงของ 'submitted' โดยมี 'report' เป็นคำนามหลัก", color: 'object' },
       { id: 'objDet', label: 'an', role: 'Determiner (Det)', roleTh: 'คำนำหน้านาม', rule: "ใช้ 'an' แทน 'a' เพราะคำถัดไป ('important') ขึ้นต้นด้วยเสียงสระ", color: 'det' },
       { id: 'objAdj', label: 'important', role: 'Adjective (Adj)', roleTh: 'คำคุณศัพท์ขยายนาม', rule: "ขยาย 'report' ภายในก้อนกรรมเดียวกัน", color: 'adj' },
+      { id: 'prepDet', label: 'the', role: 'Determiner (Det)', roleTh: 'คำนำหน้านาม', rule: "ชี้เฉพาะหน้า 'deadline' หลังคำบุพบท 'before'", color: 'det' },
       { id: 'prep', label: 'the deadline', role: 'Object of Preposition', roleTh: 'กรรมของบุพบท', rule: "ตามหลังคำบุพบท 'before' เพื่อบอกเวลาที่ต้องส่งให้เสร็จ", color: 'prep' },
     ],
   },
 ];
+
+function ColoredPhrase({
+  part,
+  boxClass,
+  headClass,
+  ids,
+  selectedId,
+  onOpen,
+}: {
+  part: PhrasePart;
+  boxClass: string;
+  headClass: string;
+  ids: { group: string; det: string; adj: string };
+  selectedId: string;
+  onOpen: (id: string) => void;
+}) {
+  return (
+    <span
+      role="button"
+      tabIndex={0}
+      onClick={() => onOpen(ids.group)}
+      onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && onOpen(ids.group)}
+      className={`inline-flex items-baseline gap-1.5 border border-b-2 px-2.5 py-1 rounded-md cursor-pointer ${boxClass}`}
+    >
+      {part.det && (
+        <button
+          type="button"
+          onClick={(e) => {
+            e.stopPropagation();
+            onOpen(ids.det);
+          }}
+          className={`font-semibold text-indigo-700 hover:underline decoration-indigo-400 underline-offset-4 ${
+            selectedId === ids.det ? 'underline decoration-2' : ''
+          }`}
+        >
+          {part.det}
+        </button>
+      )}
+      {part.adj && (
+        <button
+          type="button"
+          onClick={(e) => {
+            e.stopPropagation();
+            onOpen(ids.adj);
+          }}
+          className={`font-semibold text-fuchsia-700 hover:underline decoration-fuchsia-400 underline-offset-4 ${
+            selectedId === ids.adj ? 'underline decoration-2' : ''
+          }`}
+        >
+          {part.adj}
+        </button>
+      )}
+      <span className={`font-semibold ${headClass}`}>{part.head}</span>
+    </span>
+  );
+}
 
 export function NounPositionGuide({ onNext }: { onNext?: () => void }) {
   const [levelIndex, setLevelIndex] = useState<number>(0);
@@ -175,7 +239,6 @@ export function NounPositionGuide({ onNext }: { onNext?: () => void }) {
   return (
     <div className="w-full max-w-2xl mx-auto space-y-4 pb-24">
       <section className="bg-white rounded-2xl border border-stone-200 p-4 sm:p-5 space-y-4 shadow-sm">
-        {/* ส่วนบน: โครงสร้าง S+V+O เด่น ๆ + 5 ชิปสี (แยก Det กับ Adj) */}
         <div className="space-y-2.5">
           <div className="flex flex-wrap items-center gap-2.5">
             <span className="text-sm sm:text-base font-bold tracking-wide text-stone-600">
@@ -204,7 +267,6 @@ export function NounPositionGuide({ onNext }: { onNext?: () => void }) {
           </div>
         </div>
 
-        {/* ส่วนล่างในเซกชันเดียวกัน: ปุ่มเลือก Level 1-5 + ประโยคตัวอย่าง + คำแปล + คำอธิบาย */}
         <div className="border-t border-stone-200 pt-3.5 space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-stone-500">
             <div className="flex flex-wrap items-center gap-1.5">
@@ -235,96 +297,43 @@ export function NounPositionGuide({ onNext }: { onNext?: () => void }) {
           </div>
 
           <p className="text-base sm:text-lg font-medium text-stone-800 flex flex-wrap items-center gap-1.5">
-            {/* Subject ก้อนประธาน */}
-            <span
-              role="button"
-              tabIndex={0}
-              onClick={() => openInfo('subj')}
-              onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && openInfo('subj')}
-              className="inline-flex items-center gap-1 bg-blue-50 border border-blue-200 border-b-2 border-b-blue-500 px-2 py-0.5 rounded-md cursor-pointer"
-            >
-              {current.subject.det && (
-                <button
-                  type="button"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    openInfo('subjDet');
-                  }}
-                  className="text-[11px] font-semibold text-indigo-700 bg-indigo-100 border border-indigo-200 px-1.5 rounded hover:bg-indigo-200"
-                >
-                  {current.subject.det}
-                </button>
-              )}
-              {current.subject.adj && (
-                <button
-                  type="button"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    openInfo('subjAdj');
-                  }}
-                  className="text-[11px] font-semibold text-fuchsia-700 bg-fuchsia-100 border border-fuchsia-200 px-1.5 rounded hover:bg-fuchsia-200"
-                >
-                  {current.subject.adj}
-                </button>
-              )}
-              <span className="text-blue-800">{current.subject.head}</span>
-            </span>
+            <ColoredPhrase
+              part={current.subject}
+              boxClass="bg-blue-50/80 border-blue-200 border-b-blue-500"
+              headClass="text-blue-900"
+              ids={{ group: 'subj', det: 'subjDet', adj: 'subjAdj' }}
+              selectedId={selectedId}
+              onOpen={openInfo}
+            />
 
-            {/* Verb กริยา */}
             <button
               type="button"
               onClick={() => openInfo('verb')}
-              className="px-2 py-0.5 rounded-md bg-stone-100 border-b-2 border-stone-400 text-stone-700 hover:bg-stone-200"
+              className="px-2 py-1 rounded-md bg-stone-100 border-b-2 border-stone-400 text-stone-700 hover:bg-stone-200"
             >
               {current.verb}
             </button>
 
-            {/* Object ก้อนกรรม */}
-            <span
-              role="button"
-              tabIndex={0}
-              onClick={() => openInfo('obj')}
-              onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && openInfo('obj')}
-              className="inline-flex items-center gap-1 bg-emerald-50 border border-emerald-200 border-b-2 border-b-emerald-500 px-2 py-0.5 rounded-md cursor-pointer"
-            >
-              {current.object.det && (
-                <button
-                  type="button"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    openInfo('objDet');
-                  }}
-                  className="text-[11px] font-semibold text-indigo-700 bg-indigo-100 border border-indigo-200 px-1.5 rounded hover:bg-indigo-200"
-                >
-                  {current.object.det}
-                </button>
-              )}
-              {current.object.adj && (
-                <button
-                  type="button"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    openInfo('objAdj');
-                  }}
-                  className="text-[11px] font-semibold text-fuchsia-700 bg-fuchsia-100 border border-fuchsia-200 px-1.5 rounded hover:bg-fuchsia-200"
-                >
-                  {current.object.adj}
-                </button>
-              )}
-              <span className="text-emerald-800">{current.object.head}</span>
-            </span>
+            <ColoredPhrase
+              part={current.object}
+              boxClass="bg-emerald-50/80 border-emerald-200 border-b-emerald-500"
+              headClass="text-emerald-900"
+              ids={{ group: 'obj', det: 'objDet', adj: 'objAdj' }}
+              selectedId={selectedId}
+              onOpen={openInfo}
+            />
 
-            {/* Preposition (ถ้ามี) */}
             {current.prep && (
               <>
                 <span className="text-stone-600">{current.prep.word}</span>
-                <button
-                  type="button"
-                  onClick={() => openInfo('prep')}
-                  className="px-2 py-0.5 rounded-md bg-amber-50 border-b-2 border-amber-500 text-amber-800 hover:bg-amber-100"
-                >
-                  {current.prep.det ? `${current.prep.det} ${current.prep.head}` : current.prep.head}
-                </button>
+                <ColoredPhrase
+                  part={{ det: current.prep.det, adj: current.prep.adj, head: current.prep.head }}
+                  boxClass="bg-amber-50/80 border-amber-200 border-b-amber-500"
+                  headClass="text-amber-900"
+                  ids={{ group: 'prep', det: 'prepDet', adj: 'prepAdj' }}
+                  selectedId={selectedId}
+                  onOpen={openInfo}
+                />
               </>
             )}
 
