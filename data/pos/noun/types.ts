@@ -14,9 +14,9 @@ export const NOUN_TYPE_CARDS: NounTypeCard[] = [
   {
     id: 'common',
     en: 'Common Noun',
-    th: 'นามทั่วไป (รวม Agent Noun)',
+    th: 'นามทั่วไป',
     summary:
-      'เรียกคน สัตว์ สิ่งของ หรือสถานที่แบบไม่เจาะจง รวมคำนามผู้กระทำ (Agent Noun) ที่มักลงท้ายด้วย -er, -or, -ist, -ant',
+      'เรียกคน สัตว์ สิ่งของ หรือสถานที่แบบไม่เจาะจง ',
     examples: [
       ['manager', 'ผู้จัดการ'],
       ['employee', 'พนักงาน'],
