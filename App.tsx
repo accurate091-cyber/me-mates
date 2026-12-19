@@ -11,7 +11,6 @@ import { HomeView } from './components/HomeView';
 import { useStudyLogic } from './hooks/useStudyLogic';
 import { audioService } from './services/audioService';
 import { vocabService } from './services/vocabService';
-import { getThemeById, getThemeSurface, isDarkTheme } from './themes';
 import {
   wordHelperService,
   type AutoFillResult,
@@ -503,12 +502,12 @@ export function App() {
 
         {activeScreen === 'ipa' && (
           <IpaGuideView
-  cardBorder={currentTheme.cardBorder}
-  accentBg={currentTheme.accentBg}
-  accentText={currentTheme.accentText}
-  buttonBg={currentTheme.buttonBg}
-  isDark={isDarkTheme(themeId)}
-/>
+            cardBorder={theme.cardBorder}
+            accentBg={theme.accentBg}
+            accentText={theme.accentText}
+            buttonBg={theme.buttonBg}
+            isDark={darkMode}
+          />
         )}
 
         {activeScreen === 'tense' && (
