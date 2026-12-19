@@ -195,7 +195,25 @@ export function PartOfSpeechGuide({
 
       {/* บล็อกเนื้อหาของหมวดที่เลือก */}
       {selectedTopic === 'noun' ? (
-        <NounPositionGuide onNext={() => handleSelectTopic('pronoun')} />
+       <div className="space-y-4">
+          <NounPositionGuide onNext={() => handleSelectTopic('pronoun')} />
+          <div className="flex items-center justify-between pt-2 border-t border-stone-200">
+            <button
+              type="button"
+              onClick={() => handleSelectTopic('article')}
+              className="px-4 py-2 rounded-xl bg-stone-100 text-stone-700 text-xs font-bold"
+            >
+              ← Article / Det.
+            </button>
+            <button
+              type="button"
+              onClick={() => handleSelectTopic('pronoun')}
+              className="px-5 py-2 rounded-xl bg-[#2D3142] text-white text-xs font-bold"
+            >
+              ถัดไป: Pronoun →
+            </button>
+          </div>
+        </div>
       ) : selectedTopic === 'pronoun' ? (
         <div className="space-y-4">
           <PronounPositionGuide />
