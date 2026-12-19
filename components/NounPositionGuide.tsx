@@ -486,5 +486,7 @@ export function NounPositionGuide() {
             </div>
           </div>
         </div>
-      )
-      }
+)}
+    </div>
+  );
+}
