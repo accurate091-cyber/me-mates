@@ -92,7 +92,6 @@ class AudioService {
         return savedVoice;
       }
 
-      // Migration จากคีย์เก่า me_mates_voice_gender
       const legacyGender = window.localStorage.getItem(LEGACY_GENDER_STORAGE_KEY)?.trim().toLowerCase();
       if (legacyGender === 'male') return 'abel';
       if (legacyGender === 'female') return 'mabel';
@@ -121,7 +120,6 @@ class AudioService {
       if (currentOption.gender === gender) {
         return currentOption;
       }
-      // คง locale เดิมไว้ถ้าเป็นไปได้ (UK -> UK, US -> US)
       if (currentOption.locale === 'en-US') {
         return gender === 'male' ? VOICE_OPTIONS.gael : VOICE_OPTIONS.giselle;
       }
@@ -301,6 +299,7 @@ class AudioService {
 
     const controller = new AbortController();
     this.activeAbortController = controller;
+    let audioUrl: string | null = null;
 
     try {
       const response = await fetch('/api/speak', {
@@ -334,9 +333,10 @@ class AudioService {
 
       if (token !== this.playbackToken) return;
 
-      const audioUrl = URL.createObjectURL(audioBlob);
+      audioUrl = URL.createObjectURL(audioBlob);
       const audio = new Audio(audioUrl);
-      audio.playbackRate = rate;
+      // ให้ Azure TTS คุมความเร็วผ่าน rate ที่ส่งไป ไม่ลดซ้ำที่ตัวเล่นเสียง
+      audio.playbackRate = 1.0;
 
       this.currentUrl = audioUrl;
       this.currentAudio = audio;
@@ -353,14 +353,16 @@ class AudioService {
         await this.speakWithBrowserFallback(trimmed, token, { rate, pitch, lang, gender });
       }
     } finally {
-      if (this.currentUrl) {
-        URL.revokeObjectURL(this.currentUrl);
+      if (audioUrl && this.currentUrl === audioUrl) {
+        URL.revokeObjectURL(audioUrl);
         this.currentUrl = null;
       }
       if (this.activeAbortController === controller) {
         this.activeAbortController = null;
       }
-      this.currentAudio = null;
+      if (this.currentAudio && this.currentAudio.src === audioUrl) {
+        this.currentAudio = null;
+      }
     }
   }
 
