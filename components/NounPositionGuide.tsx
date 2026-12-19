@@ -69,7 +69,7 @@ const CHIP_STYLE: Record<RoleKey, string> = {
 
 export function NounPositionGuide({ onNext }: { onNext?: () => void }) {
   const [selectedId, setSelectedId] = useState<string>('subj');
-  const [showPopup, setShowPopup] = useState<boolean>(true);
+  const [showPopup, setShowPopup] = useState<boolean>(false);
   const [playing, setPlaying] = useState<boolean>(false);
 
   const active = NOUN_ITEMS.find((item) => item.id === selectedId) ?? NOUN_ITEMS[0];
@@ -87,130 +87,131 @@ export function NounPositionGuide({ onNext }: { onNext?: () => void }) {
 
   return (
     <div className="w-full max-w-2xl mx-auto space-y-4 pb-24">
-      {/* เซกชันเดียว: โครงสร้าง S+V+O เด่น ๆ + 4 ชิปสีขนาดกะทัดรัด */}
-      <section className="bg-white rounded-2xl border border-stone-200 p-4 sm:p-5 space-y-3 shadow-sm">
-        <div className="flex flex-wrap items-center gap-2">
-          <span className="text-xs font-bold uppercase tracking-wide text-stone-500">
-            โครงสร้าง
-          </span>
-          <div className="flex flex-wrap items-center gap-1.5 text-sm sm:text-base font-extrabold">
-            <span className="px-2.5 py-1 rounded-lg bg-blue-100 text-blue-900">S : Subject</span>
-            <span className="text-stone-400">+</span>
-            <span className="px-2.5 py-1 rounded-lg bg-stone-200 text-stone-900">V : Verb</span>
-            <span className="text-stone-400">+</span>
-            <span className="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-900">O : Object</span>
+      <section className="bg-white rounded-2xl border border-stone-200 p-4 sm:p-5 space-y-4 shadow-sm">
+        {/* ส่วนบน: โครงสร้าง S+V+O + 4 ชิปสี */}
+        <div className="space-y-2.5">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="text-xs font-bold uppercase tracking-wide text-stone-500">
+              โครงสร้าง
+            </span>
+            <div className="flex flex-wrap items-center gap-1.5 text-sm font-extrabold">
+              <span className="px-2 py-0.5 rounded-lg bg-blue-100 text-blue-900">S : Subject</span>
+              <span className="text-stone-400">+</span>
+              <span className="px-2 py-0.5 rounded-lg bg-stone-200 text-stone-900">V : Verb</span>
+              <span className="text-stone-400">+</span>
+              <span className="px-2 py-0.5 rounded-lg bg-emerald-100 text-emerald-900">O : Object</span>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-1.5">
+            {ROLES.map((r) => (
+              <span
+                key={r.key}
+                className={`inline-flex items-center gap-1.5 border px-2 py-0.5 rounded-lg text-[11px] ${r.badge}`}
+              >
+                <span className={`w-2 h-2 rounded-full ${r.dot}`} />
+                <span className="font-bold">{r.en}</span>
+                <span className="opacity-80">{r.th}</span>
+              </span>
+            ))}
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-1.5">
-          {ROLES.map((r) => (
-            <span
-              key={r.key}
-              className={`inline-flex items-center gap-1.5 border px-2.5 py-1 rounded-lg text-xs ${r.badge}`}
-            >
-              <span className={`w-2 h-2 rounded-full ${r.dot}`} />
-              <span className="font-bold">{r.en}</span>
-              <span className="opacity-80">{r.th}</span>
-            </span>
-          ))}
-        </div>
-      </section>
-
-      {/* การ์ดประโยคตัวอย่างที่คลิกดูคำอธิบายได้ */}
-      <div className="bg-white rounded-2xl border border-stone-200 p-6 space-y-5">
-        <div className="flex items-center justify-between text-xs text-stone-500">
-          <span>กดคำในประโยคเพื่อดูตำแหน่ง</span>
-          <button
-            type="button"
-            onClick={() => setShowPopup((prev) => !prev)}
-            className="font-semibold text-amber-800 underline"
-          >
-            {showPopup ? 'ซ่อนคำอธิบาย' : 'แสดงคำอธิบาย'}
-          </button>
-        </div>
-
-        <p className="text-xl sm:text-2xl font-medium text-stone-800 flex flex-wrap items-center gap-2">
-          <button
-            type="button"
-            onClick={() => {
-              setSelectedId('subj');
-              setShowPopup(true);
-            }}
-            className={`px-2.5 py-1 rounded-lg ${CHIP_STYLE.subject}`}
-          >
-            The developer
-          </button>
-
-          <span className="px-1.5 py-0.5 rounded-md bg-stone-100 text-stone-700">deployed</span>
-
-          {/* ก้อน Object ทั้งก้อน ห่อ a new ที่เป็นส่วนขยาย */}
-          <span
-            role="button"
-            tabIndex={0}
-            onClick={() => {
-              setSelectedId('obj');
-              setShowPopup(true);
-            }}
-            onKeyDown={(e) => {
-              if (e.key === 'Enter' || e.key === ' ') {
-                setSelectedId('obj');
-                setShowPopup(true);
-              }
-            }}
-            className="inline-flex items-center gap-1.5 bg-emerald-50 border border-emerald-200 border-b-2 border-b-emerald-500 px-2.5 py-1 rounded-lg cursor-pointer"
-          >
+        {/* ส่วนล่างในเซกชันเดียวกัน: ประโยคตัวอย่างขนาดเล็กลง + คำอธิบาย */}
+        <div className="border-t border-stone-200 pt-3.5 space-y-3">
+          <div className="flex items-center justify-between text-xs text-stone-500">
+            <span>กดคำในประโยคเพื่อดูตำแหน่ง</span>
             <button
               type="button"
-              onClick={(e) => {
-                e.stopPropagation();
-                setSelectedId('detAdj');
+              onClick={() => setShowPopup((prev) => !prev)}
+              className="font-semibold text-amber-800 underline"
+            >
+              {showPopup ? 'ซ่อนคำอธิบาย' : 'แสดงคำอธิบาย'}
+            </button>
+          </div>
+
+          <p className="text-base sm:text-lg font-medium text-stone-800 flex flex-wrap items-center gap-1.5">
+            <button
+              type="button"
+              onClick={() => {
+                setSelectedId('subj');
                 setShowPopup(true);
               }}
-              className="text-xs font-semibold text-purple-700 bg-purple-100 border border-purple-200 px-1.5 py-0.5 rounded hover:bg-purple-200"
+              className={`px-2 py-0.5 rounded-md ${CHIP_STYLE.subject}`}
             >
-              a new
+              The developer
             </button>
-            <span className="text-emerald-800">feature</span>
-          </span>
 
-          <span>on</span>
+            <span className="px-1.5 py-0.5 rounded-md bg-stone-100 text-stone-700">deployed</span>
 
-          <button
-            type="button"
-            onClick={() => {
-              setSelectedId('prep');
-              setShowPopup(true);
-            }}
-            className={`px-2.5 py-1 rounded-lg ${CHIP_STYLE.prep}`}
-          >
-            the server
-          </button>
+            <span
+              role="button"
+              tabIndex={0}
+              onClick={() => {
+                setSelectedId('obj');
+                setShowPopup(true);
+              }}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  setSelectedId('obj');
+                  setShowPopup(true);
+                }
+              }}
+              className="inline-flex items-center gap-1 bg-emerald-50 border border-emerald-200 border-b-2 border-b-emerald-500 px-2 py-0.5 rounded-md cursor-pointer"
+            >
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setSelectedId('detAdj');
+                  setShowPopup(true);
+                }}
+                className="text-[11px] font-semibold text-purple-700 bg-purple-100 border border-purple-200 px-1.5 py-0.2 rounded hover:bg-purple-200"
+              >
+                a new
+              </button>
+              <span className="text-emerald-800">feature</span>
+            </span>
 
-          <span>.</span>
-        </p>
+            <span>on</span>
 
-        {showPopup && (
-          <div className="rounded-xl border border-stone-200 bg-stone-50 p-4 flex items-start justify-between gap-3">
-            <div className="space-y-1">
-              <div className="flex items-center gap-2">
-                <span className={`px-2 py-0.5 rounded-full text-xs font-bold ${POPUP_BADGE[active.color]}`}>
-                  {active.role}
-                </span>
-                <span className="text-sm font-bold text-stone-900">{active.label}</span>
-              </div>
-              <p className="text-sm text-stone-600">{active.rule}</p>
-            </div>
             <button
               type="button"
-              onClick={() => setShowPopup(false)}
-              className="text-stone-400 hover:text-stone-700 text-sm font-bold px-1.5"
-              aria-label="Close"
+              onClick={() => {
+                setSelectedId('prep');
+                setShowPopup(true);
+              }}
+              className={`px-2 py-0.5 rounded-md ${CHIP_STYLE.prep}`}
             >
-              ✕
+              the server
             </button>
-          </div>
-        )}
-      </div>
+
+            <span>.</span>
+          </p>
+
+          {showPopup && (
+            <div className="rounded-xl border border-stone-200 bg-stone-50 p-3 flex items-start justify-between gap-3">
+              <div className="space-y-1">
+                <div className="flex items-center gap-2">
+                  <span className={`px-2 py-0.5 rounded-full text-xs font-bold ${POPUP_BADGE[active.color]}`}>
+                    {active.role}
+                  </span>
+                  <span className="text-sm font-bold text-stone-900">{active.label}</span>
+                </div>
+                <p className="text-xs sm:text-sm text-stone-600">{active.rule}</p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setShowPopup(false)}
+                className="text-stone-400 hover:text-stone-700 text-sm font-bold px-1.5"
+                aria-label="Close"
+              >
+                ✕
+              </button>
+            </div>
+          )}
+        </div>
+      </section>
 
       <div className="fixed bottom-0 inset-x-0 bg-white/95 backdrop-blur border-t border-stone-200 px-4 py-3">
         <div className="max-w-2xl mx-auto flex items-center justify-between gap-3">
