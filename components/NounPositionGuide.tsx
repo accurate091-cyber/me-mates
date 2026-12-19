@@ -399,61 +399,92 @@ export function NounPositionGuide() {
       {/* Modal: ตัวอย่างคำของ Prefix / Suffix */}
       {selectedAffix && (
         <div
-          className="fixed inset-0 z-50 bg-black/45 backdrop-blur-[1px] flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-stone-950/45 backdrop-blur-[2px] p-4"
           onClick={() => setSelectedAffix(null)}
         >
           <div
-            className="w-full max-w-md bg-white rounded-2xl border border-stone-200 shadow-xl p-5 space-y-3"
+            className="w-full max-w-lg max-h-[85vh] overflow-y-auto rounded-3xl bg-white border border-stone-200 shadow-2xl p-5 sm:p-6 space-y-4"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-start justify-between gap-3">
-              <div className="space-y-1">
-                <span
-                  className={`inline-block px-2 py-0.5 rounded-full text-[11px] font-bold ${
-                    selectedAffix.kind === 'prefix'
-                      ? 'bg-cyan-100 text-cyan-800'
-                      : 'bg-rose-100 text-rose-800'
-                  }`}
-                >
-                  {selectedAffix.kind === 'prefix' ? 'Prefix' : 'Suffix'}
-                </span>
-                <h3 className="text-base font-extrabold text-stone-900">{selectedAffix.token}</h3>
-                <p className="text-xs text-stone-600">{selectedAffix.meaning}</p>
+            {/* Header */}
+            <div className="flex items-start justify-between gap-3 border-b border-stone-100 pb-3.5">
+              <div className="space-y-2">
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <span
+                    className={`inline-block px-2.5 py-0.5 rounded-full text-xs font-bold ${
+                      selectedAffix.kind === 'prefix'
+                        ? 'bg-cyan-100 text-cyan-800'
+                        : 'bg-rose-100 text-rose-800'
+                    }`}
+                  >
+                    {selectedAffix.kind === 'prefix'
+                      ? 'Pre - เติมหน้าคำ'
+                      : 'Suffix - เติมหลังคำ'}
+                  </span>
+                  <span className="text-xs font-medium text-stone-500">
+                    {selectedAffix.group}
+                  </span>
+                  {selectedAffix.toeicHighFreq && (
+                    <span className="px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800">
+                      ออก TOEIC บ่อย
+                    </span>
+                  )}
+                </div>
+
+                <h3 className="text-xl font-extrabold text-stone-900">
+                  {selectedAffix.token}
+                </h3>
+                <p className="text-sm text-stone-600 leading-relaxed">
+                  {selectedAffix.meaning}
+                </p>
               </div>
+
               <button
                 type="button"
                 onClick={() => setSelectedAffix(null)}
-                className="text-stone-400 hover:text-stone-700 font-bold px-1.5 text-lg leading-none"
                 aria-label="ปิดหน้าต่าง"
+                className="w-9 h-9 rounded-full bg-stone-100 hover:bg-stone-200 text-stone-600 font-bold flex items-center justify-center transition-colors shrink-0"
               >
                 ✕
               </button>
             </div>
 
-            <div className="space-y-1.5">
-              {selectedAffix.examples.map(([word, note]) => (
-                <div
-                  key={word}
-                  className="flex items-center justify-between gap-2 rounded-lg bg-stone-50 border border-stone-200 px-3 py-2 text-xs"
-                >
-                  <span className="font-bold text-stone-900">{word}</span>
-                  <span className="text-stone-500">{note}</span>
-                </div>
-              ))}
+            {/* Examples */}
+            <div className="space-y-2">
+              <div className="text-xs font-bold text-stone-500">
+                ตัวอย่างคำศัพท์
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                {selectedAffix.examples.map(([word, meaning]) => (
+                  <div
+                    key={`${selectedAffix.id}-${word}`}
+                    className="rounded-2xl bg-stone-50 border border-stone-200 px-3.5 py-2.5 space-y-0.5"
+                  >
+                    <div className="text-sm font-bold text-stone-900">
+                      {word}
+                    </div>
+                    <div className="text-xs text-stone-600 leading-snug">
+                      {meaning}
+                    </div>
+                  </div>
+                ))}
+              </div>
             </div>
 
-            <div className="pt-1 flex justify-end">
+            {/* Footer */}
+            <div className="flex items-center justify-between pt-2 border-t border-stone-100">
+              <span className="text-xs text-stone-400">
+                แตะพื้นที่ว่างด้านนอกเพื่อปิด
+              </span>
               <button
                 type="button"
                 onClick={() => setSelectedAffix(null)}
-                className="px-4 py-1.5 rounded-xl bg-stone-900 text-white text-xs font-bold hover:opacity-90"
+                className="px-5 py-2 rounded-xl text-sm font-bold bg-[#2e1065] hover:bg-[#3b1582] text-white transition-colors"
               >
-                ปิด
+                เข้าใจแล้ว
               </button>
             </div>
           </div>
         </div>
-      )}
-    </div>
-  );
-}
+      )
+      }
