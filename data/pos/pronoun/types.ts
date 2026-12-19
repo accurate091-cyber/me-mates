@@ -173,8 +173,7 @@ export const PRONOUN_TYPE_CARDS: PronounTypeCard[] = [
     examples: [
       ['this / that', 'นี่ (ใกล้) / นั่น (ไกล) · เอกพจน์'],
       ['these / those', 'เหล่านี้ / เหล่านั้น · พหูพจน์'],
-      ['that of', 'ของ... (แทนเอกพจน์/นับไม่ได้)'],
-      ['those of', 'ของ... (แทนพหูพจน์)'],
+      ['that of / those of', 'ของ... (แทนเอกพจน์ / พหูพจน์)'],
     ],
     badgeClass: 'bg-amber-50 text-amber-800 border-amber-200',
     tipLabel: 'that of / those of',
