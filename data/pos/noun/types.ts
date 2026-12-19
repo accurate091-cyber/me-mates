@@ -97,7 +97,7 @@ export const NOUN_TYPE_CARDS: NounTypeCard[] = [
       ['satisfaction', 'ความพึงพอใจ'],
     ],
     badgeClass: 'bg-amber-50 text-amber-800 border-amber-200',
-    tipLabel: 'ข้อควรระวัง (Abstract)',
+    tipLabel: 'ข้อควรระวัง ',
     tipTitle: 'Abstract Noun · นับได้ vs นับไม่ได้',
     tipPoints: [
       'ถ้ามองเป็น "ภาพรวม / สภาวะ / ความรู้สึก" จะนับไม่ได้ เช่น growth, progress, happiness, advice, information',
