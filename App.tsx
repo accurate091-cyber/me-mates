@@ -10,7 +10,7 @@ import { PartOfSpeechGuide } from './components/PartOfSpeechGuide';
 import { HomeView } from './components/HomeView';
 import { DailyCheckInModal } from './src/components/DailyCheckInModal';
 import { useDailyCheckIn } from './src/hooks/useDailyCheckIn';
-import { useStudyLogic } from './hooks/useStudyLogic'; 
+import { useStudyLogic } from './hooks/useStudyLogic';
 import { audioService } from './services/audioService';
 import { vocabService } from './services/vocabService';
 import {
@@ -23,6 +23,22 @@ import {
   isDarkTheme,
   type ThemeId,
 } from './themes';
+
+function safeGetStorage(key: string): string | null {
+  try {
+    return window.localStorage.getItem(key);
+  } catch {
+    return null;
+  }
+}
+
+function safeSetStorage(key: string, value: string): void {
+  try {
+    window.localStorage.setItem(key, value);
+  } catch {
+    // ignore storage errors
+  }
+}
 
 const UPCOMING_GUIDES: Partial<
   Record<ScreenMode, { title: string; desc: string }>
@@ -66,7 +82,7 @@ function renderHighlightedExample(example: string, targetWord: string) {
 export function App() {
   const [activeScreen, setActiveScreen] = useState<ScreenMode>('home');
   const [themeId, setThemeId] = useState<ThemeId>(() => {
-    const saved = localStorage.getItem('me-mates-theme') as ThemeId | null;
+    const saved = safeGetStorage('me-mates-theme') as ThemeId | null;
     return THEMES.some((t) => t.id === saved)
       ? (saved as ThemeId)
       : 'celestial-prism';
@@ -79,11 +95,11 @@ export function App() {
   const [aiResult, setAiResult] = useState<(AutoFillResult & { word: string }) | null>(null);
   const [aiSavedNotice, setAiSavedNotice] = useState('');
   const [username, setUsername] = useState<string>(() => {
-    return localStorage.getItem('me-mates-username') || 'ผู้เรียน';
+    return safeGetStorage('me-mates-username') || 'ผู้เรียน';
   });
 
   useEffect(() => {
-    localStorage.setItem('me-mates-username', username);
+    safeSetStorage('me-mates-username', username);
   }, [username]);
 
   const {
@@ -123,7 +139,7 @@ export function App() {
     : 'border-gray-200 bg-gray-50 hover:bg-gray-100 text-gray-600';
 
   useEffect(() => {
-    localStorage.setItem('me-mates-theme', themeId);
+    safeSetStorage('me-mates-theme', themeId);
   }, [themeId]);
 
   const stats = useMemo(() => {
@@ -381,7 +397,7 @@ export function App() {
             />
 
             <div className="flex items-center justify-between pt-1">
-              <h2 className={`text-xl font-bold ${theme.isDark ? 'text-white' : theme.accentText}`}>
+              <h2 className={`text-xl font-bold ${darkMode ? 'text-white' : theme.accentText}`}>
                 คลังคำศัพท์ ({filteredWords.length}
                 {searchQuery.trim() ? ` / ${words.length}` : ''} คำ)
               </h2>
@@ -502,10 +518,10 @@ export function App() {
             />
           ) : (
             <div className="px-6 max-w-2xl mx-auto py-12 text-center space-y-3">
-              <p className={`text-base font-bold ${theme.isDark ? 'text-white' : 'text-[#2D3142]'}`}>
+              <p className={`text-base font-bold ${darkMode ? 'text-white' : 'text-[#2D3142]'}`}>
                 ยังไม่มีคำศัพท์ที่จำได้แล้ว
               </p>
-              <p className={`text-sm ${theme.isDark ? 'text-slate-300' : 'text-gray-500'}`}>
+              <p className={`text-sm ${darkMode ? 'text-slate-300' : 'text-gray-500'}`}>
                 ลองไปฝึกในหน้าแฟลชการ์ดแล้วกด “จำได้แล้ว” ก่อนนะครับ แล้วคำเหล่านั้นจะมาออกในเกมนี้
               </p>
               <button
