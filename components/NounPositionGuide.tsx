@@ -188,7 +188,10 @@ export function NounPositionGuide({ onNext }: { onNext?: () => void }) {
 
             <span>.</span>
           </p>
-
+        <p className="text-xs text-stone-500">
+          คำแปล: นักพัฒนาได้ปล่อยฟีเจอร์ใหม่บนเซิร์ฟเวอร์
+        </p>
+          
           {showPopup && (
             <div className="rounded-xl border border-stone-200 bg-stone-50 p-3 flex items-start justify-between gap-3">
               <div className="space-y-1">
