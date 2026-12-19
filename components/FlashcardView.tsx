@@ -1,5 +1,6 @@
 // components/FlashcardView.tsx
 import React, { useEffect, useMemo, useState } from 'react';
+import { VoiceToggle } from './VoiceToggle';
 import { type Word } from '../services/vocabService';
 import { audioService } from '../services/audioService';
 
