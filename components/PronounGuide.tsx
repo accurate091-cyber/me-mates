@@ -79,23 +79,23 @@ export function PronounPositionGuide() {
           </div>
         </div>
 
-        {/* Legend สี */}
-        <div className="flex flex-wrap gap-2">
+       {/* Legend สี  */}
+        <div className="flex flex-wrap gap-1.5">
           {PRONOUN_LEGEND.map((item) => (
             <span
               key={item.id}
-              className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium border ${item.pillClass}`}
+              className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium border ${item.pillClass}`}
             >
-              <span className={`w-2 h-2 rounded-full ${item.dotClass}`} />
+              <span className={`w-1.5 h-1.5 rounded-full ${item.dotClass}`} />
               <strong className="font-bold">{item.en}</strong>
               <span className="opacity-80">{item.th}</span>
             </span>
           ))}
         </div>
 
-        {/* แถวปุ่ม Lv.1 - Lv.5 + ปุ่มซ่อน/แสดงคำอธิบาย */}
+        {/* แถวปุ่ม Lv.1 - Lv.5 (ลดขนาดลงให้เรียงแถวเดียวสบายตา) */}
         <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-stone-100">
-          <div className="flex flex-wrap items-center gap-1.5">
+          <div className="flex flex-wrap items-center gap-1">
             {PRONOUN_EXAMPLES.map((ex, idx) => {
               const isSelected = idx === lv;
               return (
@@ -107,7 +107,7 @@ export function PronounPositionGuide() {
                     setActivePopup(ex.items[0] ?? null);
                     setShowExplain(true);
                   }}
-                  className={`px-3 py-1 rounded-full text-xs font-bold border transition-colors ${
+                  className={`px-2.5 py-0.5 rounded-full text-[11px] font-bold border transition-colors ${
                     isSelected
                       ? 'bg-stone-900 text-white border-stone-900'
                       : 'bg-stone-50 text-stone-700 border-stone-200 hover:bg-stone-100'
@@ -117,9 +117,22 @@ export function PronounPositionGuide() {
                 </button>
               );
             })}
-            <span className="text-xs text-stone-500 ml-1">{cur.focus}</span>
+            <span className="text-[11px] text-stone-500 ml-1">{cur.focus}</span>
           </div>
 
+          <button
+            type="button"
+            onClick={() => {
+              if (!showExplain && !activePopup && cur.items[0]) {
+                setActivePopup(cur.items[0]);
+              }
+              setShowExplain((prev) => !prev);
+            }}
+            className="text-[11px] font-bold text-amber-800 underline underline-offset-2 hover:text-amber-900"
+          >
+            {showExplain ? 'ซ่อนคำอธิบาย' : 'แสดงคำอธิบาย'}
+          </button>
+        </div>
           <button
             type="button"
             onClick={() => {
