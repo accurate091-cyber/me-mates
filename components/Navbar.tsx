@@ -411,7 +411,7 @@ export function Navbar({
                 </div>
 
                 <p className={`text-[10px] text-center pt-1 ${textMuted}`}>
-                  เวอร์ชัน {APP_VERSION}
+                  เวอร์ชัน {DISPLAY_VERSION}
                 </p>
               </div>
             )}
