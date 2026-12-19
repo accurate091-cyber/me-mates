@@ -67,7 +67,7 @@ export function HomeView({
         </div>
 
         <img
-          src="/images/cat-mascot.png"
+          src={`${import.meta.env.BASE_URL}images/cat-mascot.png`}
           alt="Cat mascot"
           className="pointer-events-none absolute -bottom-2 right-1 h-28 w-auto object-contain sm:h-36"
         />
