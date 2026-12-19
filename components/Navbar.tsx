@@ -1,5 +1,6 @@
 // components/Navbar.tsx
 import React, { useState, useEffect, useRef } from 'react';
+import { APP_VERSION } from '../version';
 import {
   getThemeById,
   isDarkTheme as checkIsDarkTheme,
@@ -410,7 +411,7 @@ export function Navbar({
                 </div>
 
                 <p className={`text-[10px] text-center pt-1 ${textMuted}`}>
-                  เวอร์ชัน 1.5.0
+                  เวอร์ชัน {APP_VERSION}
                 </p>
               </div>
             )}
