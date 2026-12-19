@@ -9,7 +9,7 @@ interface NounItem {
   roleTh: string;
   rule: string;
   color: RoleKey;
-  prefix?: string;
+  requiresLayer?: 'detAdj' | 'prep';
 }
 
 const ROLES: { key: RoleKey; en: string; th: string; badge: string; dot: string }[] = [
@@ -23,27 +23,36 @@ const NOUN_ITEMS: NounItem[] = [
   {
     id: 'subj',
     label: 'The developer',
-    role: 'Subject',
+    role: 'Subject (S)',
     roleTh: 'ประธาน',
-    rule: "อยู่หน้ากริยา 'deployed' ทำหน้าที่เป็นผู้กระทำ",
+    rule: "อยู่หน้ากริยา 'deployed' ทำหน้าที่เป็นผู้กระทำในโครง S + V + O",
     color: 'subject',
   },
   {
     id: 'obj',
     label: 'feature',
-    prefix: 'a new',
-    role: 'Object (Det + Adj + N)',
-    roleTh: 'กรรมที่มีคำขยายนำหน้า',
-    rule: "อยู่หลัง 'a new' และทำหน้าที่เป็นกรรมตรงของ 'deployed'",
+    role: 'Object (O)',
+    roleTh: 'กรรมตรง',
+    rule: "เป็นกรรมตรงของ 'deployed' (เมื่อเปิดชั้น Det / Adj จะรวม 'a new' เป็นก้อนกรรมเดียวกัน)",
     color: 'object',
+  },
+  {
+    id: 'detAdj',
+    label: 'a new',
+    role: 'Det / Adj Layer',
+    roleTh: 'ส่วนแทรกหน้ากรรม',
+    rule: "แทรกอยู่หน้า 'feature' เพื่อขยายรายละเอียด ไม่ได้เปลี่ยนหน้าที่หลักว่าทั้งก้อนเป็น Object",
+    color: 'detAdj',
+    requiresLayer: 'detAdj',
   },
   {
     id: 'prep',
     label: 'the server',
     role: 'Object of Preposition',
     roleTh: 'กรรมของบุพบท',
-    rule: "ตามหลังคำบุพบท 'on' เพื่อทำให้วลีสมบูรณ์",
+    rule: "ตามหลังคำบุพบท 'on' เพื่อต่อส่วนขยายสถานที่ให้ประโยคสมบูรณ์",
     color: 'prep',
+    requiresLayer: 'prep',
   },
 ];
 
@@ -66,12 +75,25 @@ export function NounPositionGuide({ onNext }: { onNext?: () => void }) {
   const [showPopup, setShowPopup] = useState<boolean>(true);
   const [playing, setPlaying] = useState<boolean>(false);
 
+  // โครง S+V+O ยืนพื้น; ส่วนแทรกเปิด/ปิดได้ตามเรื่องที่เรียน
+  const [showDetAdj, setShowDetAdj] = useState<boolean>(true);
+  const [showPrep, setShowPrep] = useState<boolean>(true);
+
   const active = NOUN_ITEMS.find((item) => item.id === selectedId) ?? NOUN_ITEMS[0];
+
+  const spokenSentence = [
+    'The developer',
+    'deployed',
+    showDetAdj ? 'a new feature' : 'feature',
+    showPrep ? 'on the server' : '',
+  ]
+    .filter(Boolean)
+    .join(' ') + '.';
 
   const handlePlay = () => {
     if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
     window.speechSynthesis.cancel();
-    const utter = new SpeechSynthesisUtterance('The developer deployed a new feature on the server.');
+    const utter = new SpeechSynthesisUtterance(spokenSentence);
     utter.lang = 'en-US';
     setPlaying(true);
     utter.onend = () => setPlaying(false);
@@ -79,8 +101,16 @@ export function NounPositionGuide({ onNext }: { onNext?: () => void }) {
     window.speechSynthesis.speak(utter);
   };
 
+  const resetToBaseSvo = () => {
+    setShowDetAdj(false);
+    setShowPrep(false);
+    setSelectedId('subj');
+    setShowPopup(true);
+  };
+
   return (
-    <div className="w-full max-w-2xl mx-auto space-y-5 pb-24">
+    <div className="w-full max-w-2xl mx-auto space-y-4 pb-24">
+      {/* แถบตำแหน่งคำ 4 สี */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
         {ROLES.map((r) => (
           <div key={r.key} className={`flex items-center gap-2 border px-3 py-2 rounded-xl ${r.badge}`}>
@@ -93,9 +123,54 @@ export function NounPositionGuide({ onNext }: { onNext?: () => void }) {
         ))}
       </div>
 
+      {/* เซกชันฐาน S + V + O ยืนพื้น + สวิตช์ชั้นส่วนแทรก */}
+      <div className="bg-stone-50 rounded-2xl border border-stone-200 px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+        <div className="flex flex-wrap items-center gap-1.5 text-xs">
+          <span className="font-bold text-stone-700 mr-1">ฐาน S+V+O:</span>
+          <span className="px-2 py-0.5 rounded-md bg-blue-100 text-blue-800 font-semibold">S: The developer</span>
+          <span className="text-stone-400">+</span>
+          <span className="px-2 py-0.5 rounded-md bg-stone-200 text-stone-800 font-semibold">V: deployed</span>
+          <span className="text-stone-400">+</span>
+          <span className="px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800 font-semibold">O: feature</span>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
+          <button
+            type="button"
+            onClick={resetToBaseSvo}
+            className="px-2.5 py-1 rounded-lg border border-stone-300 bg-white text-stone-700 font-semibold hover:bg-stone-100"
+          >
+            ฐานดิบ S+V+O
+          </button>
+          <button
+            type="button"
+            onClick={() => setShowDetAdj((prev) => !prev)}
+            className={`px-2.5 py-1 rounded-lg border font-semibold ${
+              showDetAdj
+                ? 'bg-purple-100 border-purple-300 text-purple-800'
+                : 'bg-white border-stone-200 text-stone-500'
+            }`}
+          >
+            {showDetAdj ? '✓ Det/Adj (a new)' : '+ Det/Adj'}
+          </button>
+          <button
+            type="button"
+            onClick={() => setShowPrep((prev) => !prev)}
+            className={`px-2.5 py-1 rounded-lg border font-semibold ${
+              showPrep
+                ? 'bg-amber-100 border-amber-300 text-amber-800'
+                : 'bg-white border-stone-200 text-stone-500'
+            }`}
+          >
+            {showPrep ? '✓ Prep (on ...)' : '+ Prep'}
+          </button>
+        </div>
+      </div>
+
+      {/* การ์ดประโยคที่แทรกชั้นตามหมวด */}
       <div className="bg-white rounded-2xl border border-stone-200 p-6 space-y-5">
         <div className="flex items-center justify-between text-xs text-stone-500">
-          <span>กดคำนามในประโยคเพื่อดูตำแหน่ง</span>
+          <span>กดคำในประโยคเพื่อดูตำแหน่ง</span>
           <button
             type="button"
             onClick={() => setShowPopup((prev) => !prev)}
@@ -116,33 +191,61 @@ export function NounPositionGuide({ onNext }: { onNext?: () => void }) {
           >
             The developer
           </button>
-          <span>deployed</span>
-          <span className="inline-flex items-center gap-1.5 bg-purple-50 px-2 py-1 rounded-lg border border-purple-200">
-            <span className="text-xs font-semibold text-purple-700 bg-purple-100 px-1.5 py-0.5 rounded">
-              a new
+
+          <span className="px-1.5 py-0.5 rounded-md bg-stone-100 text-stone-700">deployed</span>
+
+          {showDetAdj ? (
+            <span className="inline-flex items-center gap-1.5 bg-purple-50 px-2 py-1 rounded-lg border border-purple-200">
+              <button
+                type="button"
+                onClick={() => {
+                  setSelectedId('detAdj');
+                  setShowPopup(true);
+                }}
+                className="text-xs font-semibold text-purple-700 bg-purple-100 px-1.5 py-0.5 rounded"
+              >
+                a new
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setSelectedId('obj');
+                  setShowPopup(true);
+                }}
+                className={`px-2 py-0.5 rounded-md ${CHIP_STYLE.object}`}
+              >
+                feature
+              </button>
             </span>
+          ) : (
             <button
               type="button"
               onClick={() => {
                 setSelectedId('obj');
                 setShowPopup(true);
               }}
-              className={`px-2 py-0.5 rounded-md ${CHIP_STYLE.object}`}
+              className={`px-2.5 py-1 rounded-lg ${CHIP_STYLE.object}`}
             >
               feature
             </button>
-          </span>
-          <span>on</span>
-          <button
-            type="button"
-            onClick={() => {
-              setSelectedId('prep');
-              setShowPopup(true);
-            }}
-            className={`px-2.5 py-1 rounded-lg ${CHIP_STYLE.prep}`}
-          >
-            the server
-          </button>
+          )}
+
+          {showPrep && (
+            <>
+              <span>on</span>
+              <button
+                type="button"
+                onClick={() => {
+                  setSelectedId('prep');
+                  setShowPopup(true);
+                }}
+                className={`px-2.5 py-1 rounded-lg ${CHIP_STYLE.prep}`}
+              >
+                the server
+              </button>
+            </>
+          )}
+
           <span>.</span>
         </p>
 
