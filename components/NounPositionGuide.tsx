@@ -31,12 +31,11 @@ function ColoredPhrase({
   );
 }
 
-export function NounPositionGuide({ onNext }: { onNext?: () => void }) {
+export function NounPositionGuide() {
   const [lv, setLv] = useState(0);
   const [tab, setTab] = useState<'position' | 'affixes'>('position');
   const [selectedId, setSelectedId] = useState('subj');
   const [showPopup, setShowPopup] = useState(true);
-  const [playing, setPlaying] = useState(false);
 
   const cur = EXAMPLES[lv];
   const active = cur.items.find((i) => i.id === selectedId) ?? cur.items[0];
@@ -44,18 +43,8 @@ export function NounPositionGuide({ onNext }: { onNext?: () => void }) {
   const openInfo = (id: string) => { setSelectedId(id); setTab('position'); setShowPopup(true); };
   const changeLv = (idx: number) => { setLv(idx); setSelectedId('subj'); setShowPopup(true); };
 
-  const playAudio = () => {
-    if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
-    window.speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(cur.spoken);
-    u.lang = 'en-US';
-    setPlaying(true);
-    u.onend = u.onerror = () => setPlaying(false);
-    window.speechSynthesis.speak(u);
-  };
-
   return (
-    <div className="w-full max-w-2xl mx-auto space-y-4 pb-24">
+    <div className="w-full max-w-2xl mx-auto space-y-4 pb-6">
       <section className="bg-white rounded-2xl border border-stone-200 p-4 sm:p-5 space-y-4 shadow-sm">
         <div className="flex flex-wrap items-center gap-2.5 text-base sm:text-xl font-extrabold">
           <span className="text-sm sm:text-base font-bold text-stone-600">โครงสร้าง</span>
@@ -168,17 +157,6 @@ export function NounPositionGuide({ onNext }: { onNext?: () => void }) {
           ))}
         </div>
       </section>
-
-      <div className="fixed bottom-0 inset-x-0 bg-white/95 backdrop-blur border-t border-stone-200 px-4 py-3">
-        <div className="max-w-2xl mx-auto flex items-center justify-between gap-3">
-          <button type="button" onClick={playAudio} className="px-5 py-2.5 rounded-xl bg-stone-100 text-stone-800 text-sm font-semibold">
-            {playing ? 'กำลังอ่าน...' : '▶ Play Audio'}
-          </button>
-          <button type="button" onClick={() => (lv < EXAMPLES.length - 1 ? changeLv(lv + 1) : onNext?.())} className="px-6 py-2.5 rounded-xl bg-amber-800 text-white text-sm font-semibold">
-            {lv < EXAMPLES.length - 1 ? `Next Level (${lv + 2}/5) →` : 'Next →'}
-          </button>
-        </div>
-      </div>
     </div>
   );
 }
