@@ -271,9 +271,10 @@ export function NounPositionGuide() {
             </div>
           ))}
         </div>
+              <NounRulesSection />
       </section>
 
-      <NounRulesSection />
+
 
       {/* Section 3: Prefix & Suffix ของคำนาม (แท็บสลับ + จัดแถวตามกลุ่ม) */}
      {/* Section 3: Prefix & Suffix ของคำนาม (แท็บสลับ + จัดแถวตามกลุ่ม) */}
