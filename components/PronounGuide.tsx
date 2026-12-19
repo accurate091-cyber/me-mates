@@ -473,7 +473,55 @@ export function PronounPositionGuide() {
                 ✕
               </button>
             </div>
-
+{/* ตารางจุดตัดผสมคำ 4×3 สำหรับ Indefinite Pronouns */}
+            {activeTip.id === 'indefinite' && (
+              <div className="overflow-x-auto rounded-2xl border border-stone-200">
+                <table className="w-full text-center text-xs sm:text-sm border-collapse min-w-[380px]">
+                  <thead>
+                    <tr className="bg-emerald-50/90 text-emerald-900 border-b border-stone-200">
+                      <th className="py-2 px-2.5 font-bold text-left text-stone-600">
+                        คำหน้า \ คำท้าย
+                      </th>
+                      <th className="py-2 px-2.5 font-extrabold">
+                        -one <span className="font-normal text-[11px] opacity-80">(คน)</span>
+                      </th>
+                      <th className="py-2 px-2.5 font-extrabold">
+                        -body <span className="font-normal text-[11px] opacity-80">(คน)</span>
+                      </th>
+                      <th className="py-2 px-2.5 font-extrabold">
+                        -thing <span className="font-normal text-[11px] opacity-80">(สิ่งของ)</span>
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-stone-200/70">
+                    {[
+                      { prefix: 'every- (ทุก)', one: 'everyone', body: 'everybody', thing: 'everything' },
+                      { prefix: 'some- (บาง)', one: 'someone', body: 'somebody', thing: 'something' },
+                      { prefix: 'any- (ใด ๆ)', one: 'anyone', body: 'anybody', thing: 'anything' },
+                      { prefix: 'no- (ไม่มี)', one: 'no one', body: 'nobody', thing: 'nothing' },
+                    ].map((row, idx) => (
+                      <tr
+                        key={row.prefix}
+                        className={idx % 2 === 0 ? 'bg-white' : 'bg-stone-50/80'}
+                      >
+                        <td className="py-2 px-2.5 font-bold text-left text-emerald-900 bg-emerald-50/40 border-r border-stone-200/70">
+                          {row.prefix}
+                        </td>
+                        <td className="py-2 px-2.5 font-semibold text-stone-900">
+                          {row.one}
+                        </td>
+                        <td className="py-2 px-2.5 font-semibold text-stone-900">
+                          {row.body}
+                        </td>
+                        <td className="py-2 px-2.5 font-semibold text-stone-900">
+                          {row.thing}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               {activeTip.tipCards?.map((tc, idx) => {
                 const tones = [
