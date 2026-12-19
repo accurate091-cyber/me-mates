@@ -348,8 +348,8 @@ export function FlashcardView({
         )}
       </div>
 
-      {/* ปุ่มฟังเสียง */}
-      <div className="flex items-center justify-center gap-3">
+      {/* ปุ่มฟังเสียง + สลับเสียง */}
+      <div className="flex flex-wrap items-center justify-center gap-3">
         <button
           onClick={() => audioService.speakWord(currentWord.word, 1.0)}
           className="px-4 py-2 rounded-xl bg-white border border-gray-200 shadow-sm text-sm font-medium text-[#2D3142] hover:bg-gray-50"
@@ -362,6 +362,7 @@ export function FlashcardView({
         >
           🐢 ฟังช้า (0.6x)
         </button>
+        <VoiceToggle />
       </div>
 
       {/* กล่อง Word Family */}
