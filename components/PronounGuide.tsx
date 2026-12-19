@@ -79,7 +79,7 @@ export function PronounPositionGuide() {
           </div>
         </div>
 
-       {/* Legend สี  */}
+        {/* Legend สี */}
         <div className="flex flex-wrap gap-1.5">
           {PRONOUN_LEGEND.map((item) => (
             <span
@@ -120,19 +120,6 @@ export function PronounPositionGuide() {
             <span className="text-[11px] text-stone-500 ml-1">{cur.focus}</span>
           </div>
 
-          <button
-            type="button"
-            onClick={() => {
-              if (!showExplain && !activePopup && cur.items[0]) {
-                setActivePopup(cur.items[0]);
-              }
-              setShowExplain((prev) => !prev);
-            }}
-            className="text-[11px] font-bold text-amber-800 underline underline-offset-2 hover:text-amber-900"
-          >
-            {showExplain ? 'ซ่อนคำอธิบาย' : 'แสดงคำอธิบาย'}
-          </button>
-        </div>
           <button
             type="button"
             onClick={() => {
