@@ -90,17 +90,17 @@ export function NounPositionGuide({ onNext }: { onNext?: () => void }) {
       <section className="bg-white rounded-2xl border border-stone-200 p-4 sm:p-5 space-y-4 shadow-sm">
         {/* ส่วนบน: โครงสร้าง S+V+O + 4 ชิปสี */}
         <div className="space-y-2.5">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="text-xs font-bold uppercase tracking-wide text-stone-500">
+          <div className="flex flex-wrap items-center gap-2.5">
+            <span className="text-sm sm:text-base font-bold tracking-wide text-stone-600">
               โครงสร้าง
             </span>
-            <div className="flex flex-wrap items-center gap-1.5 text-sm font-extrabold">
-              <span className="px-2 py-0.5 rounded-lg bg-blue-100 text-blue-900">S : Subject</span>
-              <span className="text-stone-400">+</span>
-              <span className="px-2 py-0.5 rounded-lg bg-stone-200 text-stone-900">V : Verb</span>
-              <span className="text-stone-400">+</span>
-              <span className="px-2 py-0.5 rounded-lg bg-emerald-100 text-emerald-900">O : Object</span>
-            </div>
+           <div className="flex flex-wrap items-center gap-2 text-base sm:text-xl font-extrabold">
+            <span className="px-3.5 py-1.5 rounded-xl bg-blue-100 text-blue-900">S : Subject</span>
+            <span className="text-stone-400">+</span>
+            <span className="px-3.5 py-1.5 rounded-xl bg-stone-200 text-stone-900">V : Verb</span>
+            <span className="text-stone-400">+</span>
+            <span className="px-3.5 py-1.5 rounded-xl bg-emerald-100 text-emerald-900">O : Object</span>
+          </div>
           </div>
 
           <div className="flex flex-wrap items-center gap-1.5">
