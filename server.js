@@ -13,6 +13,36 @@ app.use(express.json({ limit: '64kb' }));
 const distDir = path.join(__dirname, 'dist');
 app.use(express.static(distDir));
 
+// แมปชื่อแฟนตาซี -> Azure Neural Voice ID (รุ่นปกติ ไม่ใช้ HD)
+const VOICE_MAP = {
+  mabel: {
+    label: 'Mabel',
+    locale: 'en-GB',
+    gender: 'female',
+    voiceName: 'en-GB-AdaNeural',
+  },
+  abel: {
+    label: 'Abel',
+    locale: 'en-GB',
+    gender: 'male',
+    voiceName: 'en-GB-OllieNeural',
+  },
+  giselle: {
+    label: 'Giselle',
+    locale: 'en-US',
+    gender: 'female',
+    voiceName: 'en-US-AvaMultilingualNeural',
+  },
+  gael: {
+    label: 'Gael',
+    locale: 'en-US',
+    gender: 'male',
+    voiceName: 'en-US-AndrewMultilingualNeural',
+  },
+};
+
+const DEFAULT_VOICE_KEY = 'mabel';
+
 function escapeXml(str) {
   return String(str)
     .replace(/&/g, '&amp;')
@@ -30,6 +60,46 @@ function formatProsodyRate(rate) {
   return pct >= 0 ? `+${pct}%` : `${pct}%`;
 }
 
+function resolveVoice(voiceInput) {
+  if (typeof voiceInput === 'string' && voiceInput.trim()) {
+    const normalized = voiceInput.trim().toLowerCase();
+    if (VOICE_MAP[normalized]) {
+      return { key: normalized, ...VOICE_MAP[normalized] };
+    }
+    // รองรับกรณีส่ง Azure voiceName ตรง ๆ เฉพาะที่อยู่ใน allowlist
+    const matchedEntry = Object.entries(VOICE_MAP).find(
+      ([, cfg]) => cfg.voiceName.toLowerCase() === normalized
+    );
+    if (matchedEntry) {
+      const [key, cfg] = matchedEntry;
+      return { key, ...cfg };
+    }
+  }
+
+  const fallbackEnv = process.env.AZURE_SPEECH_VOICE?.trim();
+  if (fallbackEnv) {
+    const matchedEnv = Object.entries(VOICE_MAP).find(
+      ([, cfg]) => cfg.voiceName.toLowerCase() === fallbackEnv.toLowerCase()
+    );
+    if (matchedEnv) {
+      const [key, cfg] = matchedEnv;
+      return { key, ...cfg };
+    }
+  }
+
+  return { key: DEFAULT_VOICE_KEY, ...VOICE_MAP[DEFAULT_VOICE_KEY] };
+}
+
+app.get('/api/voices', (_req, res) => {
+  const voices = Object.entries(VOICE_MAP).map(([id, cfg]) => ({
+    id,
+    label: cfg.label,
+    locale: cfg.locale,
+    gender: cfg.gender,
+  }));
+  return res.json({ defaultVoice: DEFAULT_VOICE_KEY, voices });
+});
+
 app.post('/api/speak', async (req, res) => {
   try {
     const { text, rate = 1.0, voice } = req.body ?? {};
@@ -43,15 +113,11 @@ app.post('/api/speak', async (req, res) => {
       return res.status(500).json({ error: 'Missing AZURE_SPEECH_KEY or AZURE_SPEECH_REGION' });
     }
 
-    const selectedVoice =
-      typeof voice === 'string' && voice.trim()
-        ? voice.trim()
-        : process.env.AZURE_SPEECH_VOICE || 'en-GB-SoniaNeural';
-
+    const selectedVoice = resolveVoice(voice);
     const prosodyRate = formatProsodyRate(rate);
     const safeText = escapeXml(text.trim().slice(0, 1000));
 
-    const ssml = `<speak version="1.0" xml:lang="en-GB"><voice name="${escapeXml(selectedVoice)}"><prosody rate="${prosodyRate}">${safeText}</prosody></voice></speak>`;
+    const ssml = `<speak version="1.0" xml:lang="${selectedVoice.locale}"><voice name="${escapeXml(selectedVoice.voiceName)}"><prosody rate="${prosodyRate}">${safeText}</prosody></voice></speak>`;
 
     const endpoint = `https://${region}.tts.speech.microsoft.com/cognitiveservices/v1`;
     const azureRes = await fetch(endpoint, {
@@ -69,6 +135,7 @@ app.post('/api/speak', async (req, res) => {
       const errText = await azureRes.text();
       return res.status(azureRes.status).json({
         error: 'Azure Speech request failed',
+        voice: selectedVoice.voiceName,
         detail: errText.slice(0, 500),
       });
     }
