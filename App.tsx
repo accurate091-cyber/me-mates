@@ -8,6 +8,8 @@ import { IpaGuideView } from './components/IpaGuideView';
 import { TenseGuideView } from './components/TenseGuideView';
 import { PartOfSpeechGuide } from './components/PartOfSpeechGuide';
 import { HomeView } from './components/HomeView';
+import { DailyCheckInModal } from './components/DailyCheckInModal';
+import { useDailyCheckIn } from './hooks/useDailyCheckIn';
 import { useStudyLogic } from './hooks/useStudyLogic';
 import { audioService } from './services/audioService';
 import { vocabService } from './services/vocabService';
@@ -91,6 +93,8 @@ export function App() {
     addCustomWord,
     deleteCustomWord,
   } = useStudyLogic(username);
+
+  const checkIn = useDailyCheckIn(username);
 
   const masteredWords = useMemo(
     () => words.filter((w) => w.status === 'mastered'),
@@ -206,7 +210,21 @@ export function App() {
         stats={stats}
       />
 
-      <main className="py-5">
+      <div className="max-w-5xl mx-auto px-6 pt-3 flex items-center justify-end gap-2">
+        <span
+          className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold border shadow-sm ${cardSurface}`}
+          title="Streak ต่อเนื่อง"
+        >
+          🔥 {checkIn.currentStreak} วัน
+        </span>
+        <span
+          className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold shadow-sm ${theme.accentBg} ${theme.accentText}`}
+        >
+          ✨ {checkIn.pixieDust} Pixie Dust
+        </span>
+      </div>
+
+      <main className="py-4">
         {activeScreen === 'home' && (
           <HomeView
             username={username}
@@ -558,6 +576,16 @@ export function App() {
           </div>
         )}
       </main>
+
+      <DailyCheckInModal
+        isOpen={checkIn.isOpen}
+        isClaiming={checkIn.isClaiming}
+        currentStreak={checkIn.currentStreak}
+        claimResult={checkIn.claimResult}
+        error={checkIn.error}
+        onClaim={checkIn.claimCheckIn}
+        onClose={checkIn.closeModal}
+      />
     </div>
   );
 }
