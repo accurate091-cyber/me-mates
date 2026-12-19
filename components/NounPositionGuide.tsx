@@ -9,7 +9,6 @@ interface NounItem {
   roleTh: string;
   rule: string;
   color: RoleKey;
-  requiresLayer?: 'detAdj' | 'prep';
 }
 
 const ROLES: { key: RoleKey; en: string; th: string; badge: string; dot: string }[] = [
@@ -43,7 +42,6 @@ const NOUN_ITEMS: NounItem[] = [
     roleTh: 'ส่วนแทรกหน้ากรรม',
     rule: "แทรกอยู่หน้า 'feature' เพื่อขยายรายละเอียด ไม่ได้เปลี่ยนหน้าที่หลักว่าทั้งก้อนเป็น Object",
     color: 'detAdj',
-    requiresLayer: 'detAdj',
   },
   {
     id: 'prep',
@@ -52,7 +50,6 @@ const NOUN_ITEMS: NounItem[] = [
     roleTh: 'กรรมของบุพบท',
     rule: "ตามหลังคำบุพบท 'on' เพื่อต่อส่วนขยายสถานที่ให้ประโยคสมบูรณ์",
     color: 'prep',
-    requiresLayer: 'prep',
   },
 ];
 
@@ -75,20 +72,20 @@ export function NounPositionGuide({ onNext }: { onNext?: () => void }) {
   const [showPopup, setShowPopup] = useState<boolean>(true);
   const [playing, setPlaying] = useState<boolean>(false);
 
-  // โครง S+V+O ยืนพื้น; ส่วนแทรกเปิด/ปิดได้ตามเรื่องที่เรียน
   const [showDetAdj, setShowDetAdj] = useState<boolean>(true);
   const [showPrep, setShowPrep] = useState<boolean>(true);
 
   const active = NOUN_ITEMS.find((item) => item.id === selectedId) ?? NOUN_ITEMS[0];
 
-  const spokenSentence = [
-    'The developer',
-    'deployed',
-    showDetAdj ? 'a new feature' : 'feature',
-    showPrep ? 'on the server' : '',
-  ]
-    .filter(Boolean)
-    .join(' ') + '.';
+  const spokenSentence =
+    [
+      'The developer',
+      'deployed',
+      showDetAdj ? 'a new feature' : 'feature',
+      showPrep ? 'on the server' : '',
+    ]
+      .filter(Boolean)
+      .join(' ') + '.';
 
   const handlePlay = () => {
     if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
@@ -110,64 +107,70 @@ export function NounPositionGuide({ onNext }: { onNext?: () => void }) {
 
   return (
     <div className="w-full max-w-2xl mx-auto space-y-4 pb-24">
-      {/* แถบตำแหน่งคำ 4 สี */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-        {ROLES.map((r) => (
-          <div key={r.key} className={`flex items-center gap-2 border px-3 py-2 rounded-xl ${r.badge}`}>
-            <span className={`w-2.5 h-2.5 rounded-full ${r.dot}`} />
-            <div className="leading-tight">
-              <p className="text-xs font-bold">{r.en}</p>
-              <p className="text-[11px] opacity-80">{r.th}</p>
+      {/* เซกชันเดียว: โครงสร้าง S+V+O เด่น ๆ + ปุ่มเปิด/ปิดชั้นแทรก + 4 ช่องบอกสีตำแหน่ง/ชนิดคำ */}
+      <section className="bg-white rounded-2xl border border-stone-200 p-4 sm:p-5 space-y-4 shadow-sm">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="text-xs font-bold uppercase tracking-wide text-stone-500">
+              โครงสร้าง
+            </span>
+            <div className="flex items-center gap-1.5 text-sm sm:text-base font-extrabold">
+              <span className="px-2.5 py-1 rounded-lg bg-blue-100 text-blue-900">S : Subject</span>
+              <span className="text-stone-400">+</span>
+              <span className="px-2.5 py-1 rounded-lg bg-stone-200 text-stone-900">V : Verb</span>
+              <span className="text-stone-400">+</span>
+              <span className="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-900">O : Object</span>
             </div>
           </div>
-        ))}
-      </div>
 
-      {/* เซกชันฐาน S + V + O ยืนพื้น + สวิตช์ชั้นส่วนแทรก */}
-      <div className="bg-stone-50 rounded-2xl border border-stone-200 px-4 py-3 flex flex-wrap items-center justify-between gap-2">
-        <div className="flex flex-wrap items-center gap-1.5 text-xs">
-          <span className="font-bold text-stone-700 mr-1">ฐาน S+V+O:</span>
-          <span className="px-2 py-0.5 rounded-md bg-blue-100 text-blue-800 font-semibold">S: The developer</span>
-          <span className="text-stone-400">+</span>
-          <span className="px-2 py-0.5 rounded-md bg-stone-200 text-stone-800 font-semibold">V: deployed</span>
-          <span className="text-stone-400">+</span>
-          <span className="px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800 font-semibold">O: feature</span>
+          <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
+            <button
+              type="button"
+              onClick={resetToBaseSvo}
+              className="px-2.5 py-1 rounded-lg border border-stone-300 bg-stone-50 text-stone-700 font-semibold hover:bg-stone-100"
+            >
+              ฐานดิบ S+V+O
+            </button>
+            <button
+              type="button"
+              onClick={() => setShowDetAdj((prev) => !prev)}
+              className={`px-2.5 py-1 rounded-lg border font-semibold ${
+                showDetAdj
+                  ? 'bg-purple-100 border-purple-300 text-purple-800'
+                  : 'bg-white border-stone-200 text-stone-500'
+              }`}
+            >
+              {showDetAdj ? '✓ Det/Adj' : '+ Det/Adj'}
+            </button>
+            <button
+              type="button"
+              onClick={() => setShowPrep((prev) => !prev)}
+              className={`px-2.5 py-1 rounded-lg border font-semibold ${
+                showPrep
+                  ? 'bg-amber-100 border-amber-300 text-amber-800'
+                  : 'bg-white border-stone-200 text-stone-500'
+              }`}
+            >
+              {showPrep ? '✓ Prep' : '+ Prep'}
+            </button>
+          </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
-          <button
-            type="button"
-            onClick={resetToBaseSvo}
-            className="px-2.5 py-1 rounded-lg border border-stone-300 bg-white text-stone-700 font-semibold hover:bg-stone-100"
-          >
-            ฐานดิบ S+V+O
-          </button>
-          <button
-            type="button"
-            onClick={() => setShowDetAdj((prev) => !prev)}
-            className={`px-2.5 py-1 rounded-lg border font-semibold ${
-              showDetAdj
-                ? 'bg-purple-100 border-purple-300 text-purple-800'
-                : 'bg-white border-stone-200 text-stone-500'
-            }`}
-          >
-            {showDetAdj ? '✓ Det/Adj (a new)' : '+ Det/Adj'}
-          </button>
-          <button
-            type="button"
-            onClick={() => setShowPrep((prev) => !prev)}
-            className={`px-2.5 py-1 rounded-lg border font-semibold ${
-              showPrep
-                ? 'bg-amber-100 border-amber-300 text-amber-800'
-                : 'bg-white border-stone-200 text-stone-500'
-            }`}
-          >
-            {showPrep ? '✓ Prep (on ...)' : '+ Prep'}
-          </button>
+        {/* 4 ช่องบอกสีตำแหน่ง/ชนิดคำอยู่ใต้โครงสร้าง S+V+O */}
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+          {ROLES.map((r) => (
+            <div key={r.key} className={`flex items-center gap-2 border px-3 py-2 rounded-xl ${r.badge}`}>
+              <span className={`w-2.5 h-2.5 rounded-full ${r.dot}`} />
+              <div className="leading-tight">
+                <p className="text-xs font-bold">{r.en}</p>
+                <p className="text-[11px] opacity-80">{r.th}</p>
+              </div>
+            </div>
+          ))}
         </div>
-      </div>
+      </section>
 
-      {/* การ์ดประโยคที่แทรกชั้นตามหมวด */}
+      {/* การ์ดประโยคตัวอย่างที่คลิกดูคำอธิบายได้ */}
       <div className="bg-white rounded-2xl border border-stone-200 p-6 space-y-5">
         <div className="flex items-center justify-between text-xs text-stone-500">
           <span>กดคำในประโยคเพื่อดูตำแหน่ง</span>
