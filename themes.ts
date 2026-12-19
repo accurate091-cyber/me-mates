@@ -46,6 +46,21 @@ export interface ThemeConfig {
   isDark?: boolean;
 }
 
+export interface ThemeSurface {
+  isDark: boolean;
+  bg: string;
+  cardBg: string;
+  cardBorder: string;
+  text: string;
+  mutedText: string;
+  accentBg: string;
+  accentText: string;
+  buttonBg: string;
+  headingClass: string;
+  subtextClass: string;
+  pillClass: string;
+}
+
 export const DARK_THEME_KEYWORDS = [
   'dark',
   'black',
@@ -75,7 +90,7 @@ export const THEMES: ThemeConfig[] = [
     cardBorder: 'border-[#EAE2D6]',
     accentBg: 'bg-[#F4ECE1]',
     accentText: 'text-[#6B4F3A]',
-    buttonBg: 'bg-[#FAF3EA] hover:bg-[#F1E5D6] border-[#E5D7C5]',
+    buttonBg: 'bg-[#FAF3EA] hover:bg-[#F1E5D6] border-[#E5D7C5] text-[#3A2B20]',
   },
   {
     id: 'ambrosia',
@@ -88,7 +103,7 @@ export const THEMES: ThemeConfig[] = [
     cardBorder: 'border-[#EADBC8]',
     accentBg: 'bg-[#F4E9DC]',
     accentText: 'text-[#7C5A3C]',
-    buttonBg: 'bg-[#FAF3EB] hover:bg-[#EFE2D2] border-[#E3CFAF]',
+    buttonBg: 'bg-[#FAF3EB] hover:bg-[#EFE2D2] border-[#E3CFAF] text-[#3E2C1E]',
   },
   {
     id: 'grimoire',
@@ -101,7 +116,7 @@ export const THEMES: ThemeConfig[] = [
     cardBorder: 'border-[#DFD2CA]',
     accentBg: 'bg-[#EAE0DA]',
     accentText: 'text-[#4E342E]',
-    buttonBg: 'bg-[#F4EEEA] hover:bg-[#E6DCD5] border-[#D3C3B9]',
+    buttonBg: 'bg-[#F4EEEA] hover:bg-[#E6DCD5] border-[#D3C3B9] text-[#332420]',
   },
   {
     id: 'aurelia',
@@ -114,7 +129,7 @@ export const THEMES: ThemeConfig[] = [
     cardBorder: 'border-[#F7E8B5]',
     accentBg: 'bg-[#FEF3C7]',
     accentText: 'text-[#92600A]',
-    buttonBg: 'bg-[#FFFAEB] hover:bg-[#FEF0C0] border-[#F5DF98]',
+    buttonBg: 'bg-[#FFFAEB] hover:bg-[#FEF0C0] border-[#F5DF98] text-[#4A3408]',
   },
   {
     id: 'nectar-amber',
@@ -127,7 +142,7 @@ export const THEMES: ThemeConfig[] = [
     cardBorder: 'border-[#FDE0A6]',
     accentBg: 'bg-[#FEF0CA]',
     accentText: 'text-[#92400E]',
-    buttonBg: 'bg-[#FFF8E6] hover:bg-[#FDEBC2] border-[#FCD385]',
+    buttonBg: 'bg-[#FFF8E6] hover:bg-[#FDEBC2] border-[#FCD385] text-[#4A2606]',
   },
   {
     id: 'eos-dawn',
@@ -140,7 +155,7 @@ export const THEMES: ThemeConfig[] = [
     cardBorder: 'border-[#FED7C3]',
     accentBg: 'bg-[#FFECE1]',
     accentText: 'text-[#B4532A]',
-    buttonBg: 'bg-[#FFF5EF] hover:bg-[#FFE6D8] border-[#FCD1BA]',
+    buttonBg: 'bg-[#FFF5EF] hover:bg-[#FFE6D8] border-[#FCD1BA] text-[#4E2818]',
   },
   {
     id: 'phoenix-ember',
@@ -153,7 +168,7 @@ export const THEMES: ThemeConfig[] = [
     cardBorder: 'border-[#FCD5C5]',
     accentBg: 'bg-[#FFE7DC]',
     accentText: 'text-[#B43E20]',
-    buttonBg: 'bg-[#FFF2EC] hover:bg-[#FFE1D4] border-[#FBC4AE]',
+    buttonBg: 'bg-[#FFF2EC] hover:bg-[#FFE1D4] border-[#FBC4AE] text-[#522114]',
   },
   {
     id: 'fae-blossom',
@@ -166,7 +181,7 @@ export const THEMES: ThemeConfig[] = [
     cardBorder: 'border-[#FFD6E4]',
     accentBg: 'bg-[#FFE4EE]',
     accentText: 'text-[#B83B68]',
-    buttonBg: 'bg-[#FFF5F8] hover:bg-[#FFE3EC] border-[#FFCBD9]',
+    buttonBg: 'bg-[#FFF5F8] hover:bg-[#FFE3EC] border-[#FFCBD9] text-[#561F35]',
   },
   {
     id: 'aphrodite',
@@ -179,7 +194,7 @@ export const THEMES: ThemeConfig[] = [
     cardBorder: 'border-[#EED2D5]',
     accentBg: 'bg-[#F6E4E6]',
     accentText: 'text-[#8B3A46]',
-    buttonBg: 'bg-[#FBF1F2] hover:bg-[#F3DEE0] border-[#E7C6CA]',
+    buttonBg: 'bg-[#FBF1F2] hover:bg-[#F3DEE0] border-[#E7C6CA] text-[#4A2229]',
   },
   {
     id: 'ruby-chalice',
@@ -192,7 +207,7 @@ export const THEMES: ThemeConfig[] = [
     cardBorder: 'border-[#E6CCD2]',
     accentBg: 'bg-[#F0DFE3]',
     accentText: 'text-[#7A283B]',
-    buttonBg: 'bg-[#F7ECEE] hover:bg-[#ECD6DB] border-[#DFBAC2]',
+    buttonBg: 'bg-[#F7ECEE] hover:bg-[#ECD6DB] border-[#DFBAC2] text-[#441923]',
   },
 
   // ================= 2. COOL TONE =================
@@ -207,7 +222,7 @@ export const THEMES: ThemeConfig[] = [
     cardBorder: 'border-[#BFDBFE]',
     accentBg: 'bg-[#E0F2FE]',
     accentText: 'text-[#1D5FA8]',
-    buttonBg: 'bg-[#F2F9FF] hover:bg-[#E0F2FE] border-[#BAE0FD]',
+    buttonBg: 'bg-[#F2F9FF] hover:bg-[#E0F2FE] border-[#BAE0FD] text-[#15365C]',
   },
   {
     id: 'borealis-frost',
@@ -220,7 +235,7 @@ export const THEMES: ThemeConfig[] = [
     cardBorder: 'border-[#C5EFF7]',
     accentBg: 'bg-[#DDF7FC]',
     accentText: 'text-[#0E7490]',
-    buttonBg: 'bg-[#EFFBFE] hover:bg-[#D4F4FA] border-[#B2E8F3]',
+    buttonBg: 'bg-[#EFFBFE] hover:bg-[#D4F4FA] border-[#B2E8F3] text-[#114252]',
   },
   {
     id: 'atlantis',
@@ -233,7 +248,7 @@ export const THEMES: ThemeConfig[] = [
     cardBorder: 'border-[#B8EFE6]',
     accentBg: 'bg-[#CCFBF1]',
     accentText: 'text-[#0F766E]',
-    buttonBg: 'bg-[#ECFEFC] hover:bg-[#CCFBF1] border-[#99F6E4]',
+    buttonBg: 'bg-[#ECFEFC] hover:bg-[#CCFBF1] border-[#99F6E4] text-[#12423D]',
   },
   {
     id: 'elven-dew',
@@ -246,7 +261,7 @@ export const THEMES: ThemeConfig[] = [
     cardBorder: 'border-[#BBF7D0]',
     accentBg: 'bg-[#DCFCE7]',
     accentText: 'text-[#1E7A45]',
-    buttonBg: 'bg-[#F2FFF8] hover:bg-[#DCFCE7] border-[#B7F2CC]',
+    buttonBg: 'bg-[#F2FFF8] hover:bg-[#DCFCE7] border-[#B7F2CC] text-[#16442A]',
   },
   {
     id: 'dryad-leaf',
@@ -259,7 +274,7 @@ export const THEMES: ThemeConfig[] = [
     cardBorder: 'border-[#CBE8DA]',
     accentBg: 'bg-[#E0F2E9]',
     accentText: 'text-[#2D6A4F]',
-    buttonBg: 'bg-[#EEF7F3] hover:bg-[#D8EFE4] border-[#BCE2D0]',
+    buttonBg: 'bg-[#EEF7F3] hover:bg-[#D8EFE4] border-[#BCE2D0] text-[#1C3D2F]',
   },
   {
     id: 'avalon',
@@ -272,7 +287,7 @@ export const THEMES: ThemeConfig[] = [
     cardBorder: 'border-[#DCE3D0]',
     accentBg: 'bg-[#E7EDE0]',
     accentText: 'text-[#4A5D36]',
-    buttonBg: 'bg-[#F3F6EE] hover:bg-[#E4EBD9] border-[#CFD9BF]',
+    buttonBg: 'bg-[#F3F6EE] hover:bg-[#E4EBD9] border-[#CFD9BF] text-[#2C3622]',
   },
   {
     id: 'oracle-mist',
@@ -285,7 +300,7 @@ export const THEMES: ThemeConfig[] = [
     cardBorder: 'border-[#DDD6FE]',
     accentBg: 'bg-[#EBE5FF]',
     accentText: 'text-[#5B3FC4]',
-    buttonBg: 'bg-[#F7F5FF] hover:bg-[#ECE6FF] border-[#D8CFFE]',
+    buttonBg: 'bg-[#F7F5FF] hover:bg-[#ECE6FF] border-[#D8CFFE] text-[#312266]',
   },
   {
     id: 'sylph-petal',
@@ -298,7 +313,7 @@ export const THEMES: ThemeConfig[] = [
     cardBorder: 'border-[#EADAF0]',
     accentBg: 'bg-[#F3E6F7]',
     accentText: 'text-[#733D82]',
-    buttonBg: 'bg-[#F8F0FA] hover:bg-[#EEDCF5] border-[#E2C9EB]',
+    buttonBg: 'bg-[#F8F0FA] hover:bg-[#EEDCF5] border-[#E2C9EB] text-[#3F2347]',
   },
   {
     id: 'starlight-hymn',
@@ -311,7 +326,7 @@ export const THEMES: ThemeConfig[] = [
     cardBorder: 'border-[#D5DAFB]',
     accentBg: 'bg-[#E5E9FF]',
     accentText: 'text-[#3730A3]',
-    buttonBg: 'bg-[#F5F6FF] hover:bg-[#E4E8FF] border-[#C9D0FA]',
+    buttonBg: 'bg-[#F5F6FF] hover:bg-[#E4E8FF] border-[#C9D0FA] text-[#23205C]',
   },
   {
     id: 'nyx-veil',
@@ -324,7 +339,7 @@ export const THEMES: ThemeConfig[] = [
     cardBorder: 'border-[#E0D4E6]',
     accentBg: 'bg-[#ECE3F0]',
     accentText: 'text-[#52345E]',
-    buttonBg: 'bg-[#F4EEF7] hover:bg-[#E6DAEB] border-[#D6C3DE]',
+    buttonBg: 'bg-[#F4EEF7] hover:bg-[#E6DAEB] border-[#D6C3DE] text-[#32203B]',
   },
 
   // ================= 3. LIGHT & COLORFUL =================
@@ -339,7 +354,7 @@ export const THEMES: ThemeConfig[] = [
     cardBorder: 'border-[#E2E8F0]',
     accentBg: 'bg-[#F1F5F9]',
     accentText: 'text-[#334155]',
-    buttonBg: 'bg-[#F8FAFC] hover:bg-[#E2E8F0] border-[#CBD5E1]',
+    buttonBg: 'bg-[#F8FAFC] hover:bg-[#E2E8F0] border-[#CBD5E1] text-[#1E293B]',
   },
   {
     id: 'celestial-prism',
@@ -352,120 +367,120 @@ export const THEMES: ThemeConfig[] = [
     cardBorder: 'border-[#E9D5FF]',
     accentBg: 'bg-gradient-to-r from-[#FCE7F3] to-[#E0F2FE]',
     accentText: 'text-[#6D28D9]',
-    buttonBg: 'bg-white hover:bg-[#FAF5FF] border-[#E9D5FF]',
+    buttonBg: 'bg-white hover:bg-[#FAF5FF] border-[#E9D5FF] text-[#331B5C]',
   },
 
   // ================= 4. DARK TONE =================
   {
     id: 'astral-throne',
     name: 'Astral Throne',
-    dot: 'bg-[#1E293B]',
+    dot: 'bg-[#334155]',
     bg: 'bg-[#0F172A]',
     cardBg: 'bg-[#1E293B]',
-    text: 'text-slate-100',
+    text: 'text-slate-50',
     mutedText: 'text-slate-300',
-    cardBorder: 'border-slate-700',
-    accentBg: 'bg-slate-200',
-    accentText: 'text-slate-900',
-    buttonBg: 'bg-slate-800 hover:bg-slate-700 border-slate-600 text-slate-100',
+    cardBorder: 'border-slate-600',
+    accentBg: 'bg-slate-700',
+    accentText: 'text-sky-200',
+    buttonBg: 'bg-slate-800 hover:bg-slate-700 border-slate-500 text-slate-50',
     isDark: true,
   },
   {
     id: 'eclipse-void',
     name: 'Eclipse Void',
-    dot: 'bg-[#27272A]',
+    dot: 'bg-[#3F3F46]',
     bg: 'bg-[#18181B]',
     cardBg: 'bg-[#27272A]',
-    text: 'text-zinc-100',
+    text: 'text-zinc-50',
     mutedText: 'text-zinc-300',
-    cardBorder: 'border-zinc-700',
-    accentBg: 'bg-zinc-200',
-    accentText: 'text-zinc-900',
-    buttonBg: 'bg-zinc-800 hover:bg-zinc-700 border-zinc-600 text-zinc-100',
+    cardBorder: 'border-zinc-600',
+    accentBg: 'bg-zinc-700',
+    accentText: 'text-zinc-100',
+    buttonBg: 'bg-zinc-800 hover:bg-zinc-700 border-zinc-500 text-zinc-50',
     isDark: true,
   },
   {
     id: 'obsidian-cream',
     name: 'Abyssal Sanctum',
-    dot: 'bg-[#1E3A5F]',
+    dot: 'bg-[#2B4C7E]',
     bg: 'bg-[#162B49]',
-    cardBg: 'bg-[#1E3659]',
-    text: 'text-[#F8F3E6]',
-    mutedText: 'text-[#DCD2BC]',
-    cardBorder: 'border-[#E3D7BE]/60',
-    accentBg: 'bg-[#F4EDE0]',
-    accentText: 'text-[#1E3A5F]',
-    buttonBg: 'bg-[#24416B] hover:bg-[#2C4E7F] border-[#E3D7BE]/50 text-[#F8F3E6]',
+    cardBg: 'bg-[#223E66]',
+    text: 'text-[#FBF7EE]',
+    mutedText: 'text-[#E3D8C0]',
+    cardBorder: 'border-[#E3D7BE]/70',
+    accentBg: 'bg-[#2E5285]',
+    accentText: 'text-[#F7E7C4]',
+    buttonBg: 'bg-[#2A4B7A] hover:bg-[#345B94] border-[#E3D7BE]/60 text-[#FBF7EE]',
     isDark: true,
   },
   {
     id: 'petrol-cream',
     name: 'Leviathan Tide',
-    dot: 'bg-[#1F5A6E]',
+    dot: 'bg-[#2B738C]',
     bg: 'bg-[#133845]',
-    cardBg: 'bg-[#1B4959]',
-    text: 'text-[#F8F3E6]',
-    mutedText: 'text-[#D6E3E6]',
-    cardBorder: 'border-[#E3D7BE]/60',
-    accentBg: 'bg-[#F4EDE0]',
-    accentText: 'text-[#1F5A6E]',
-    buttonBg: 'bg-[#215669] hover:bg-[#28667C] border-[#E3D7BE]/50 text-[#F8F3E6]',
+    cardBg: 'bg-[#1D4F61]',
+    text: 'text-[#FBF7EE]',
+    mutedText: 'text-[#DCE9EC]',
+    cardBorder: 'border-[#E3D7BE]/70',
+    accentBg: 'bg-[#26647A]',
+    accentText: 'text-[#F7E7C4]',
+    buttonBg: 'bg-[#245E73] hover:bg-[#2C728C] border-[#E3D7BE]/60 text-[#FBF7EE]',
     isDark: true,
   },
   {
     id: 'forest-sage',
     name: 'Verdant Crypt',
-    dot: 'bg-[#1F4E3D]',
+    dot: 'bg-[#2E6B55]',
     bg: 'bg-[#143328]',
-    cardBg: 'bg-[#1C4436]',
-    text: 'text-[#F8F3E6]',
-    mutedText: 'text-[#D4E2DC]',
-    cardBorder: 'border-[#E3D7BE]/60',
-    accentBg: 'bg-[#F4EDE0]',
-    accentText: 'text-[#1F4E3D]',
-    buttonBg: 'bg-[#235241] hover:bg-[#2B634F] border-[#E3D7BE]/50 text-[#F8F3E6]',
+    cardBg: 'bg-[#1F4B3C]',
+    text: 'text-[#FBF7EE]',
+    mutedText: 'text-[#DCE9E3]',
+    cardBorder: 'border-[#E3D7BE]/70',
+    accentBg: 'bg-[#2A614E]',
+    accentText: 'text-[#F7E7C4]',
+    buttonBg: 'bg-[#275C4A] hover:bg-[#30705B] border-[#E3D7BE]/60 text-[#FBF7EE]',
     isDark: true,
   },
   {
     id: 'midnight-amber',
     name: 'Relic Hearth',
-    dot: 'bg-[#5C3A21]',
+    dot: 'bg-[#7A4E2F]',
     bg: 'bg-[#3B2414]',
-    cardBg: 'bg-[#4E311D]',
-    text: 'text-[#FBF5E8]',
-    mutedText: 'text-[#E3D5BE]',
-    cardBorder: 'border-[#E3D7BE]/60',
-    accentBg: 'bg-[#F4EDE0]',
-    accentText: 'text-[#5C3A21]',
-    buttonBg: 'bg-[#5D3C25] hover:bg-[#6E482D] border-[#E3D7BE]/50 text-[#FBF5E8]',
+    cardBg: 'bg-[#54351F]',
+    text: 'text-[#FDF8EC]',
+    mutedText: 'text-[#EADBC3]',
+    cardBorder: 'border-[#E3D7BE]/70',
+    accentBg: 'bg-[#6B4429]',
+    accentText: 'text-[#FCE9C2]',
+    buttonBg: 'bg-[#664127] hover:bg-[#7A4F30] border-[#E3D7BE]/60 text-[#FDF8EC]',
     isDark: true,
   },
   {
     id: 'burgundy-cream',
     name: 'Crimson Chalice',
-    dot: 'bg-[#6D283A]',
+    dot: 'bg-[#8F384E]',
     bg: 'bg-[#461724]',
-    cardBg: 'bg-[#5C2131]',
-    text: 'text-[#FBF5E8]',
-    mutedText: 'text-[#E6D0D6]',
-    cardBorder: 'border-[#E3D7BE]/60',
-    accentBg: 'bg-[#F4EDE0]',
-    accentText: 'text-[#6D283A]',
-    buttonBg: 'bg-[#6D2A3C] hover:bg-[#7F3347] border-[#E3D7BE]/50 text-[#FBF5E8]',
+    cardBg: 'bg-[#632435]',
+    text: 'text-[#FDF8EC]',
+    mutedText: 'text-[#ECD7DC]',
+    cardBorder: 'border-[#E3D7BE]/70',
+    accentBg: 'bg-[#7A2F43]',
+    accentText: 'text-[#FCE9C2]',
+    buttonBg: 'bg-[#752C40] hover:bg-[#8A354C] border-[#E3D7BE]/60 text-[#FDF8EC]',
     isDark: true,
   },
   {
     id: 'plum-dusk',
     name: 'Nocturne Velvet',
-    dot: 'bg-[#4A2C63]',
+    dot: 'bg-[#68408A]',
     bg: 'bg-[#2F1B42]',
-    cardBg: 'bg-[#3F2657]',
-    text: 'text-[#FBF5E8]',
-    mutedText: 'text-[#DFD2EC]',
-    cardBorder: 'border-[#E3D7BE]/60',
-    accentBg: 'bg-[#F4EDE0]',
-    accentText: 'text-[#4A2C63]',
-    buttonBg: 'bg-[#4D3069] hover:bg-[#5D3B7D] border-[#E3D7BE]/50 text-[#FBF5E8]',
+    cardBg: 'bg-[#462B61]',
+    text: 'text-[#FDF8EC]',
+    mutedText: 'text-[#E5D8F2]',
+    cardBorder: 'border-[#E3D7BE]/70',
+    accentBg: 'bg-[#59387A]',
+    accentText: 'text-[#FCE9C2]',
+    buttonBg: 'bg-[#543573] hover:bg-[#65418A] border-[#E3D7BE]/60 text-[#FDF8EC]',
     isDark: true,
   },
 ];
@@ -480,9 +495,10 @@ export function isDarkTheme(themeId: string): boolean {
   return DARK_THEME_KEYWORDS.some((kw) => themeId.toLowerCase().includes(kw));
 }
 
-export function getThemeSurface(themeId: string) {
+export function getThemeSurface(themeId: string): ThemeSurface {
   const theme = getThemeById(themeId);
   const dark = isDarkTheme(themeId);
+
   return {
     isDark: dark,
     bg: theme.bg,
@@ -493,5 +509,10 @@ export function getThemeSurface(themeId: string) {
     accentBg: theme.accentBg,
     accentText: theme.accentText,
     buttonBg: theme.buttonBg,
+    headingClass: dark ? 'text-zinc-50' : theme.text,
+    subtextClass: dark ? 'text-zinc-300' : theme.mutedText,
+    pillClass: dark
+      ? 'bg-zinc-800/90 text-zinc-100 border-zinc-600'
+      : 'bg-white/90 text-stone-700 border-stone-200',
   };
 }
