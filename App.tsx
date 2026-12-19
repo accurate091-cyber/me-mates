@@ -9,8 +9,8 @@ import { TenseGuideView } from './components/TenseGuideView';
 import { PartOfSpeechGuide } from './components/PartOfSpeechGuide';
 import { HomeView } from './components/HomeView';
 import { DailyCheckInModal } from './src/components/DailyCheckInModal';
-import { useDailyCheckIn } from './hooks/useDailyCheckIn';
-import { useStudyLogic } from './hooks/useStudyLogic';
+import { useDailyCheckIn } from './src/hooks/useDailyCheckIn';
+import { useStudyLogic } from './src/hooks/useStudyLogic'; 
 import { audioService } from './services/audioService';
 import { vocabService } from './services/vocabService';
 import {
