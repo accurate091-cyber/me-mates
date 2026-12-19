@@ -1,6 +1,5 @@
 // components/FlashcardView.tsx
 import React, { useEffect, useMemo, useState } from 'react';
-import { VoiceToggle } from './VoiceToggle';
 import { type Word } from '../services/vocabService';
 import { audioService } from '../services/audioService';
 
@@ -348,7 +347,7 @@ export function FlashcardView({
         )}
       </div>
 
-      {/* ปุ่มฟังเสียง + สลับเสียง */}
+      {/* ปุ่มฟังเสียง */}
       <div className="flex flex-wrap items-center justify-center gap-3">
         <button
           onClick={() => audioService.speakWord(currentWord.word, 1.0)}
@@ -362,7 +361,6 @@ export function FlashcardView({
         >
           🐢 ฟังช้า (0.6x)
         </button>
-        <VoiceToggle />
       </div>
 
       {/* กล่อง Word Family */}
