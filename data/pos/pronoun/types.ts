@@ -223,7 +223,6 @@ tipCards: [
           ['Shipping fees here are lower than those of neighboring hubs.', 'ค่าส่งที่นี่ถูกกว่าศูนย์กระจายสินค้าใกล้เคียง'],
         ],
       },
-    ],
   {
     id: 'relative',
     en: 'Relative Pronouns',
