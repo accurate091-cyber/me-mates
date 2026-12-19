@@ -10,30 +10,75 @@ export interface NounTypeCard {
   tipPoints?: string[];
 }
 
+export interface NounTypeCard {
+  id: string;
+  en: string;
+  th: string;
+  summary: string;
+  examples: [string, string][]; // [คำศัพท์, คำแปลไทย]
+  badgeClass: string;
+  tipLabel?: string;
+  tipTitle?: string;
+  tipPoints?: string[];
+}
+
 export const NOUN_TYPE_CARDS: NounTypeCard[] = [
   {
     id: 'common',
     en: 'Common Noun',
-    th: 'นามทั่วไป (รวม Agent Noun)',
+    th: 'นามทั่วไป ',
     summary:
-      'เรียกคน สัตว์ สิ่งของ หรือสถานที่แบบไม่เจาะจง รวมคำนามผู้กระทำ (Agent Noun) ที่มักลงท้ายด้วย -er, -or, -ist, -ant',
-    examples: ['manager', 'employee', 'developer', 'applicant', 'director', 'company', 'office', 'contract', 'document', 'city'],
+      'เรียกคน สัตว์ สิ่งของ หรือสถานที่แบบไม่เจาะจง ',
+    examples: [
+      ['manager', 'ผู้จัดการ'],
+      ['employee', 'พนักงาน'],
+      ['developer', 'นักพัฒนา'],
+      ['applicant', 'ผู้สมัคร'],
+      ['director', 'ผู้อำนวยการ'],
+      ['company', 'บริษัท'],
+      ['office', 'สำนักงาน'],
+      ['contract', 'สัญญา'],
+      ['document', 'เอกสาร'],
+      ['city', 'เมือง'],
+    ],
     badgeClass: 'bg-blue-50 text-blue-800 border-blue-200',
   },
-  {
+  // หมวดอื่น ๆ ก็เปลี่ยนเป็นคู่ [คำ, คำแปล] ในลักษณะเดียวกัน
+];
+{
     id: 'proper',
     en: 'Proper Noun',
     th: 'นามเฉพาะ',
     summary: 'ชื่อเฉพาะของคน องค์กร แบรนด์ เมือง ประเทศ วัน หรือเดือน — ขึ้นต้นด้วยตัวพิมพ์ใหญ่เสมอ',
-    examples: ['Bangkok', 'Google', 'Monday', 'December', 'Sarah', 'Japan', 'English', 'Laos'],
+    examples: [
+      ['Bangkok', 'กรุงเทพฯ'],
+      ['Google', 'กูเกิล'],
+      ['Monday', 'วันจันทร์'],
+      ['December', 'เดือนธันวาคม'],
+      ['Sarah', 'ซาราห์'],
+      ['Japan', 'ญี่ปุ่น'],
+      ['English', 'ภาษาอังกฤษ'],
+      ['Laos', 'ลาว'],
+    ],
     badgeClass: 'bg-indigo-50 text-indigo-800 border-indigo-200',
   },
   {
     id: 'countable',
     en: 'Countable Noun',
-    th: 'นามนับได้ (รวม Collective Noun)',
+    th: 'นามนับได้',
     summary: 'นับแยกเป็นชิ้น/คนได้ มีทั้งเอกพจน์ (a/an) และพหูพจน์ (-s/-es) รวมถึงนามรวมหมู่ที่มองทั้งกลุ่มเป็น 1 หน่วย',
-    examples: ['budget', 'report', 'project', 'meeting', 'invoice', 'employee', 'team', 'committee', 'department', 'board'],
+    examples: [
+      ['budget', 'งบประมาณ'],
+      ['report', 'รายงาน'],
+      ['project', 'โครงการ'],
+      ['meeting', 'การประชุม'],
+      ['invoice', 'ใบแจ้งหนี้'],
+      ['employee', 'พนักงาน'],
+      ['team', 'ทีม'],
+      ['committee', 'คณะกรรมการ'],
+      ['department', 'แผนก'],
+      ['board', 'คณะกรรมการบริหาร'],
+    ],
     badgeClass: 'bg-emerald-50 text-emerald-800 border-emerald-200',
     tipLabel: 'ข้อควรระวัง (Collective)',
     tipTitle: 'Collective Noun · นับได้ แต่มองเป็น 1 หน่วย',
@@ -43,12 +88,23 @@ export const NOUN_TYPE_CARDS: NounTypeCard[] = [
       'คำว่า staff มักใช้เป็นนามรวมหมู่ได้ทั้งเอกพจน์และพหูพจน์ตามบริบท (ควรระวังการใช้ร่วมกับ a/an)',
     ],
   },
-  {
+{
     id: 'uncountable',
     en: 'Uncountable Noun',
-    th: 'นามนับไม่ได้ (รวม Abstract Noun)',
+    th: 'นามนับไม่ได้',
     summary: 'นับแยกชิ้นไม่ได้ ห้ามใส่ a/an และห้ามเติม -s ใช้กริยาเอกพจน์เสมอ (รวมนามธรรมที่เป็นภาพรวม/สภาวะ)',
-    examples: ['information', 'advice', 'equipment', 'furniture', 'feedback', 'luggage', 'news', 'progress', 'growth', 'satisfaction'],
+    examples: [
+      ['information', 'ข้อมูล'],
+      ['advice', 'คำแนะนำ'],
+      ['equipment', 'อุปกรณ์'],
+      ['furniture', 'เฟอร์นิเจอร์'],
+      ['feedback', 'ข้อเสนอแนะ'],
+      ['luggage', 'สัมภาระ'],
+      ['news', 'ข่าวสาร'],
+      ['progress', 'ความคืบหน้า'],
+      ['growth', 'การเติบโต'],
+      ['satisfaction', 'ความพึงพอใจ'],
+    ],
     badgeClass: 'bg-amber-50 text-amber-800 border-amber-200',
     tipLabel: 'ข้อควรระวัง (Abstract)',
     tipTitle: 'Abstract Noun · นับได้ vs นับไม่ได้',
@@ -58,12 +114,23 @@ export const NOUN_TYPE_CARDS: NounTypeCard[] = [
       'คำยอดฮิตที่ห้ามเติม -s ใน TOEIC: information, advice, equipment, furniture, feedback, luggage',
     ],
   },
-  {
+ {
     id: 'compound',
     en: 'Compound Noun',
     th: 'นามประสม',
     summary: 'คำนาม 2 คำขึ้นไปมาต่อกันเป็นความหมายใหม่ โดยความหมายและรูปพหูพจน์จะยึดตาม "คำหลักด้านหลังสุด"',
-    examples: ['deadline', 'database', 'workshop', 'feedback', 'check-in', 'follow-up', 'office hours', 'customer service', 'sales report', 'meeting room'],
+    examples: [
+      ['deadline', 'กำหนดส่ง'],
+      ['database', 'ฐานข้อมูล'],
+      ['workshop', 'เวิร์กชอป / การอบรมเชิงปฏิบัติการ'],
+      ['feedback', 'ข้อเสนอแนะ'],
+      ['check-in', 'การเช็กอิน / ลงทะเบียนเข้า'],
+      ['follow-up', 'การติดตามผล'],
+      ['office hours', 'เวลาทำการ'],
+      ['customer service', 'บริการลูกค้า'],
+      ['sales report', 'รายงานยอดขาย'],
+      ['meeting room', 'ห้องประชุม'],
+    ],
     badgeClass: 'bg-rose-50 text-rose-800 border-rose-200',
     tipLabel: 'อ่านเพิ่มเติม',
     tipTitle: 'รูปแบบและกฎการเติม -s ของ Compound Noun',
