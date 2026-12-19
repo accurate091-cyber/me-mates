@@ -220,9 +220,14 @@ tipCards: [
         examples: [
           ['Sales beat those of last year.', 'ยอดขายชนะปีที่แล้ว'],
           ['Our test results are better than those of older formulas.', 'ผลทดสอบของเราดีกว่าสูตรรุ่นก่อน'],
-          ['Shipping fees here are lower than those of neighboring hubs.', 'ค่าส่งที่นี่ถูกกว่าศูนย์กระจายสินค้าใกล้เคียง'],
+         ['Shipping fees here are lower than those of neighboring hubs.', 'ค่าส่งที่นี่ถูกกว่าศูนย์กระจายสินค้าใกล้เคียง'],
         ],
-      },
+      }, 
+    ],   
+  },     
+  {
+    id: 'relative',
+    en: 'Relative Pronouns',
   {
     id: 'relative',
     en: 'Relative Pronouns',
