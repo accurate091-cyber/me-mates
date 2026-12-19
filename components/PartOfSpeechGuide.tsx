@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { NounPositionGuide } from './NounPositionGuide';
+import { PronounPositionGuide } from './PronounPositionGuide';
 
 export type PosTopicId =
   | 'noun'
@@ -40,12 +41,7 @@ const POS_TOPICS: PosTopic[] = [
     label: 'Pronoun',
     th: 'สรรพนาม',
     summary: 'ใช้แทนคำนาม แยกตามตำแหน่งประธาน (Subject), กรรม (Object), แสดงความเป็นเจ้าของ และคำสะท้อน',
-    examples: [
-      { phrase: 'She', role: 'Subject Pronoun', note: 'อยู่หน้ากริยา ทำหน้าที่ประธานของประโยค', tone: 'bg-blue-50 border-blue-200 text-blue-800' },
-      { phrase: 'them', role: 'Object Pronoun', note: 'อยู่หลังกริยาหรือบุพบท ทำหน้าที่กรรม', tone: 'bg-emerald-50 border-emerald-200 text-emerald-800' },
-      { phrase: 'their / theirs', role: 'Possessive', note: 'their วางหน้านาม ส่วน theirs ใช้แทนคำนามได้เลย', tone: 'bg-purple-50 border-purple-200 text-purple-800' },
-      { phrase: 'myself', role: 'Reflexive Pronoun', note: 'ใช้เมื่อประธานและกรรมเป็นคนเดียวกัน หรือเน้นว่าทำด้วยตัวเอง', tone: 'bg-amber-50 border-amber-200 text-amber-800' },
-    ],
+    examples: [],
   },
   {
     id: 'verb',
@@ -200,6 +196,26 @@ export function PartOfSpeechGuide({
       {/* บล็อกเนื้อหาของหมวดที่เลือก */}
       {selectedTopic === 'noun' ? (
         <NounPositionGuide onNext={() => handleSelectTopic('pronoun')} />
+      ) : selectedTopic === 'pronoun' ? (
+        <div className="space-y-4">
+          <PronounPositionGuide />
+          <div className="flex items-center justify-between pt-2 border-t border-stone-200">
+            <button
+              type="button"
+              onClick={() => handleSelectTopic('noun')}
+              className="px-4 py-2 rounded-xl bg-stone-100 text-stone-700 text-xs font-bold"
+            >
+              ← Noun
+            </button>
+            <button
+              type="button"
+              onClick={() => handleSelectTopic('verb')}
+              className="px-5 py-2 rounded-xl bg-[#2D3142] text-white text-xs font-bold"
+            >
+              ถัดไป: Verb →
+            </button>
+          </div>
+        </div>
       ) : (
         <div
           className={`rounded-2xl border bg-[#FBF7EE]/95 p-5 space-y-4 shadow-sm ${cardBorder}`}
