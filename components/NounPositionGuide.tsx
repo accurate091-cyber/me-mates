@@ -65,6 +65,7 @@ export function NounPositionGuide() {
   const [showPopup, setShowPopup] = useState(true);
   const [activeTip, setActiveTip] = useState<NounTypeCard | null>(null);
   const [selectedAffix, setSelectedAffix] = useState<NounAffixItem | null>(null);
+  const [affixTab, setAffixTab] = useState<'suffix' | 'prefix'>('suffix');
 
   const cur = EXAMPLES[lv];
   const active = cur.items.find((i) => i.id === selectedId) ?? cur.items[0];
