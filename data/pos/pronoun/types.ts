@@ -377,8 +377,8 @@ tipCards: [
           ['Each of the boxes is sealed.', 'แต่ละกล่องถูกปิดผนึกแล้ว'],
           ['Each of the employees receives a bonus.', 'พนักงานแต่ละคนได้รับโบนัส'],
           ['Each of the reports needs a signature.', 'รายงานแต่ละฉบับต้องมีลายเซ็น'],
-        ],
+],
       },
-    ],
+],
   },
 ];
