@@ -84,6 +84,15 @@ export function NounPositionGuide() {
     <div className="w-full max-w-2xl mx-auto space-y-4 pb-6">
       {/* Section 1: ตำแหน่งคำในประโยค */}
       <section className="bg-white rounded-2xl border border-stone-200 p-4 sm:p-5 space-y-4 shadow-sm">
+        <div className="space-y-1">
+          <h2 className="text-lg sm:text-xl font-extrabold text-stone-900">
+            ตำแหน่งของ Noun
+          </h2>
+          <p className="text-xs sm:text-sm text-stone-500">
+            คลิกที่คำไฮไลต์สีในประโยคเพื่อดูสูตรและเหตุผล · เทียบตำแหน่งจากโครงสร้างหลัก
+          </p>
+        </div>
+
         <div className="flex flex-wrap items-center gap-2.5 text-base sm:text-xl font-extrabold">
           <span className="text-sm sm:text-base font-bold text-stone-600">โครงสร้าง</span>
           <span className="px-3.5 py-1.5 rounded-xl bg-blue-100 text-blue-900">S : Subject</span>
