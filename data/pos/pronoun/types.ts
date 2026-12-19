@@ -125,7 +125,7 @@ export const PRONOUN_TYPE_CARDS: PronounTypeCard[] = [
       },
     ],
   },
-  {
+ {
     id: 'indefinite',
     en: 'Indefinite Pronouns',
     th: 'ไม่ชี้เฉพาะ',
@@ -151,17 +151,15 @@ export const PRONOUN_TYPE_CARDS: PronounTypeCard[] = [
     tipTitle: 'คำหน้า × คำท้าย (4 × 3 = 12 คำ)',
     tipCards: [
       {
-        label: 'คำหน้า 4 คำ',
-        detail: 'every (ทุก) · some (บาง) · any (ใด ๆ) · no (ไม่มี)',
-      },
-      {
-        label: 'คำท้าย 3 คำ',
-        detail: '-one / -body (คน) · -thing (สิ่งของ)',
-      },
-      {
         label: 'กฎกริยา',
-        detail: 'ทั้ง 12 คำถือเป็นเอกพจน์ ใช้กริยาเอกพจน์เสมอ (no one เขียนแยกสองคำ)',
-        examples: [['Everyone is ready.', 'ทุกคนพร้อมแล้ว']],
+        detail:
+          'ทั้ง 12 คำถือเป็นเอกพจน์ ใช้กริยาเอกพจน์เสมอ (no one เขียนแยกสองคำ)',
+        examples: [
+          ['Everyone is ready.', 'ทุกคนพร้อมแล้ว'],
+          ['Someone has left a key on the desk.', 'มีบางคนลืมกุญแจไว้บนโต๊ะ'],
+          ['Is anyone available for a quick call?', 'มีใครว่างคุยสายสั้น ๆ ไหม'],
+          ['Nothing changes without approval.', 'ไม่มีอะไรเปลี่ยนแปลงหากไม่ได้รับอนุมัติ'],
+        ],
       },
     ],
   },
