@@ -144,6 +144,44 @@ export const NOUN_AFFIX_ITEMS: NounAffixItem[] = [
       ['package', 'pack + -age · พัสดุ/แพ็กเกจ'],
     ],
   },
+  {
+    id: 'suf-sis',
+    token: '-sis',
+    kind: 'suffix',
+    group: 'สภาวะ / การกระทำ / แนวคิด',
+    meaning: 'กระบวนการหรือภาวะ (พหูพจน์เปลี่ยนเป็น -ses)',
+    toeicHighFreq: true,
+    examples: [
+      ['analysis', 'analy- + -sis · การวิเคราะห์'],
+      ['analyses', 'พหูพจน์ของ analysis · ผลการวิเคราะห์หลายชุด'],
+      ['diagnosis', 'diagno- + -sis · การวินิจฉัย'],
+      ['crisis', 'cri- + -sis · วิกฤต'],
+    ],
+  },
+  {
+    id: 'suf-sm',
+    token: '-sm / -ism',
+    kind: 'suffix',
+    group: 'สภาวะ / การกระทำ / แนวคิด',
+    meaning: 'ระบบ ลัทธิ แนวคิด หรือภาวะเฉพาะ (มักนับไม่ได้)',
+    examples: [
+      ['tourism', 'tour + -ism · การท่องเที่ยว'],
+      ['criticism', 'critic + -ism · การวิจารณ์/ข้อเสนอแนะ'],
+      ['organism', 'organ + -ism · สิ่งมีชีวิต'],
+    ],
+  },
+  {
+    id: 'suf-dom',
+    token: '-dom',
+    kind: 'suffix',
+    group: 'สภาวะ / การกระทำ / แนวคิด',
+    meaning: 'สถานะ ขอบเขต หรืออาณาเขต',
+    examples: [
+      ['freedom', 'free + -dom · อิสรภาพ'],
+      ['kingdom', 'king + -dom · อาณาจักร'],
+      ['boredom', 'bore + -dom · ความเบื่อ'],
+    ],
+  },
 
   // กลุ่มคน / อาชีพ / ผู้กระทำ
   {
@@ -166,10 +204,24 @@ export const NOUN_AFFIX_ITEMS: NounAffixItem[] = [
     kind: 'suffix',
     group: 'คน / อาชีพ / ผู้กระทำ',
     meaning: 'ผู้เชี่ยวชาญ หรือผู้ที่ทำอาชีพด้าน...',
+    toeicHighFreq: true,
     examples: [
       ['specialist', 'special + -ist · ผู้เชี่ยวชาญ'],
+      ['analyst', 'analy- + -ist · นักวิเคราะห์'],
       ['scientist', 'science + -ist · นักวิทยาศาสตร์'],
       ['receptionist', 'reception + -ist · พนักงานต้อนรับ'],
+    ],
+  },
+  {
+    id: 'suf-ian',
+    token: '-ian',
+    kind: 'suffix',
+    group: 'คน / อาชีพ / ผู้กระทำ',
+    meaning: 'ผู้เชี่ยวชาญ สัญชาติ หรือผู้ทำหน้าที่เฉพาะทาง',
+    examples: [
+      ['technician', 'technic + -ian · ช่างเทคนิค'],
+      ['physician', 'physic + -ian · แพทย์'],
+      ['guardian', 'guard + -ian · ผู้ดูแล/ผู้พิทักษ์'],
     ],
   },
   {
