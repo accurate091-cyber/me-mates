@@ -3,19 +3,7 @@ export interface NounTypeCard {
   en: string;
   th: string;
   summary: string;
-  examples: string[];
-  badgeClass: string;
-  tipLabel?: string;
-  tipTitle?: string;
-  tipPoints?: string[];
-}
-
-export interface NounTypeCard {
-  id: string;
-  en: string;
-  th: string;
-  summary: string;
-  examples: [string, string][]; // [คำศัพท์, คำแปลไทย]
+  examples: [string, string][];
   badgeClass: string;
   tipLabel?: string;
   tipTitle?: string;
@@ -26,9 +14,9 @@ export const NOUN_TYPE_CARDS: NounTypeCard[] = [
   {
     id: 'common',
     en: 'Common Noun',
-    th: 'นามทั่วไป ',
+    th: 'นามทั่วไป (รวม Agent Noun)',
     summary:
-      'เรียกคน สัตว์ สิ่งของ หรือสถานที่แบบไม่เจาะจง ',
+      'เรียกคน สัตว์ สิ่งของ หรือสถานที่แบบไม่เจาะจง รวมคำนามผู้กระทำ (Agent Noun) ที่มักลงท้ายด้วย -er, -or, -ist, -ant',
     examples: [
       ['manager', 'ผู้จัดการ'],
       ['employee', 'พนักงาน'],
@@ -43,9 +31,7 @@ export const NOUN_TYPE_CARDS: NounTypeCard[] = [
     ],
     badgeClass: 'bg-blue-50 text-blue-800 border-blue-200',
   },
-  // หมวดอื่น ๆ ก็เปลี่ยนเป็นคู่ [คำ, คำแปล] ในลักษณะเดียวกัน
-];
-{
+  {
     id: 'proper',
     en: 'Proper Noun',
     th: 'นามเฉพาะ',
@@ -88,7 +74,7 @@ export const NOUN_TYPE_CARDS: NounTypeCard[] = [
       'คำว่า staff มักใช้เป็นนามรวมหมู่ได้ทั้งเอกพจน์และพหูพจน์ตามบริบท (ควรระวังการใช้ร่วมกับ a/an)',
     ],
   },
-{
+  {
     id: 'uncountable',
     en: 'Uncountable Noun',
     th: 'นามนับไม่ได้',
@@ -114,7 +100,7 @@ export const NOUN_TYPE_CARDS: NounTypeCard[] = [
       'คำยอดฮิตที่ห้ามเติม -s ใน TOEIC: information, advice, equipment, furniture, feedback, luggage',
     ],
   },
- {
+  {
     id: 'compound',
     en: 'Compound Noun',
     th: 'นามประสม',
