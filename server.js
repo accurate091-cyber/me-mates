@@ -13,19 +13,19 @@ app.use(express.json({ limit: '64kb' }));
 const distDir = path.join(__dirname, 'dist');
 app.use(express.static(distDir));
 
-// แมปชื่อแฟนตาซี -> Azure Neural Voice ID (รุ่นปกติ ไม่ใช้ HD)
+// แมปชื่อแฟนตาซี -> Azure Neural Voice ID (รุ่น Multilingual ปกติ ไม่ใช้ HD)
 const VOICE_MAP = {
   mabel: {
     label: 'Mabel',
     locale: 'en-GB',
     gender: 'female',
-    voiceName: 'en-GB-AdaNeural',
+    voiceName: 'en-GB-AdaMultilingualNeural',
   },
   abel: {
     label: 'Abel',
     locale: 'en-GB',
     gender: 'male',
-    voiceName: 'en-GB-OllieNeural',
+    voiceName: 'en-GB-OllieMultilingualNeural',
   },
   giselle: {
     label: 'Giselle',
