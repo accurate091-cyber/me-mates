@@ -1,26 +1,71 @@
 // services/audioService.ts
 export type AudioMode = 'auto' | 'azure' | 'browser';
 export type VoiceGender = 'female' | 'male';
+export type VoiceId = 'mabel' | 'abel' | 'giselle' | 'gael';
+
+export interface VoiceOption {
+  id: VoiceId;
+  label: string;
+  locale: 'en-GB' | 'en-US';
+  gender: VoiceGender;
+  azureVoice: string;
+}
 
 export interface SpeakOptions {
   rate?: number;
   pitch?: number;
   lang?: string;
-  voice?: string;
+  voice?: VoiceId | string;
   gender?: VoiceGender;
 }
 
-const VOICE_STORAGE_KEY = 'me_mates_voice_gender';
+const VOICE_ID_STORAGE_KEY = 'me_mates_voice_id';
+const LEGACY_GENDER_STORAGE_KEY = 'me_mates_voice_gender';
 
-const AZURE_VOICES: Record<VoiceGender, string> = {
-  female: 'en-GB-AdaMultilingualNeural',
-  male: 'en-GB-OllieMultilingualNeural',
+export const VOICE_OPTIONS: Record<VoiceId, VoiceOption> = {
+  mabel: {
+    id: 'mabel',
+    label: 'Mabel',
+    locale: 'en-GB',
+    gender: 'female',
+    azureVoice: 'en-GB-AdaNeural',
+  },
+  abel: {
+    id: 'abel',
+    label: 'Abel',
+    locale: 'en-GB',
+    gender: 'male',
+    azureVoice: 'en-GB-OllieNeural',
+  },
+  giselle: {
+    id: 'giselle',
+    label: 'Giselle',
+    locale: 'en-US',
+    gender: 'female',
+    azureVoice: 'en-US-AvaMultilingualNeural',
+  },
+  gael: {
+    id: 'gael',
+    label: 'Gael',
+    locale: 'en-US',
+    gender: 'male',
+    azureVoice: 'en-US-AndrewMultilingualNeural',
+  },
 };
+
+export const VOICE_LIST: VoiceOption[] = Object.values(VOICE_OPTIONS);
+
+const DEFAULT_VOICE_ID: VoiceId = 'mabel';
+
+function isVoiceId(value: string): value is VoiceId {
+  return value === 'mabel' || value === 'abel' || value === 'giselle' || value === 'gael';
+}
 
 class AudioService {
   private static instance: AudioService;
   private currentSpeed: number = 1.0;
   private mode: AudioMode = 'auto';
+  private voiceId: VoiceId = DEFAULT_VOICE_ID;
   private voiceGender: VoiceGender = 'female';
   private currentAudio: HTMLAudioElement | null = null;
   private currentUrl: string | null = null;
@@ -28,7 +73,8 @@ class AudioService {
   private playbackToken: number = 0;
 
   private constructor() {
-    this.voiceGender = this.loadSavedGender();
+    this.voiceId = this.loadSavedVoiceId();
+    this.voiceGender = VOICE_OPTIONS[this.voiceId].gender;
   }
 
   public static getInstance(): AudioService {
@@ -38,14 +84,51 @@ class AudioService {
     return AudioService.instance;
   }
 
-  private loadSavedGender(): VoiceGender {
-    if (typeof window === 'undefined') return 'female';
+  private loadSavedVoiceId(): VoiceId {
+    if (typeof window === 'undefined') return DEFAULT_VOICE_ID;
     try {
-      const saved = window.localStorage.getItem(VOICE_STORAGE_KEY);
-      return saved === 'male' ? 'male' : 'female';
+      const savedVoice = window.localStorage.getItem(VOICE_ID_STORAGE_KEY)?.trim().toLowerCase();
+      if (savedVoice && isVoiceId(savedVoice)) {
+        return savedVoice;
+      }
+
+      // Migration จากคีย์เก่า me_mates_voice_gender
+      const legacyGender = window.localStorage.getItem(LEGACY_GENDER_STORAGE_KEY)?.trim().toLowerCase();
+      if (legacyGender === 'male') return 'abel';
+      if (legacyGender === 'female') return 'mabel';
     } catch {
-      return 'female';
+      // ignore storage errors
     }
+    return DEFAULT_VOICE_ID;
+  }
+
+  private resolveVoiceOption(voice?: VoiceId | string, gender?: VoiceGender): VoiceOption {
+    if (typeof voice === 'string' && voice.trim()) {
+      const normalized = voice.trim().toLowerCase();
+      if (isVoiceId(normalized)) {
+        return VOICE_OPTIONS[normalized];
+      }
+      const matchedByAzure = VOICE_LIST.find(
+        (opt) => opt.azureVoice.toLowerCase() === normalized
+      );
+      if (matchedByAzure) {
+        return matchedByAzure;
+      }
+    }
+
+    if (gender) {
+      const currentOption = VOICE_OPTIONS[this.voiceId];
+      if (currentOption.gender === gender) {
+        return currentOption;
+      }
+      // คง locale เดิมไว้ถ้าเป็นไปได้ (UK -> UK, US -> US)
+      if (currentOption.locale === 'en-US') {
+        return gender === 'male' ? VOICE_OPTIONS.gael : VOICE_OPTIONS.giselle;
+      }
+      return gender === 'male' ? VOICE_OPTIONS.abel : VOICE_OPTIONS.mabel;
+    }
+
+    return VOICE_OPTIONS[this.voiceId];
   }
 
   public setSpeed(rate: number): void {
@@ -60,15 +143,32 @@ class AudioService {
     return this.mode;
   }
 
-  public setVoiceGender(gender: VoiceGender): void {
-    this.voiceGender = gender === 'male' ? 'male' : 'female';
+  public setVoice(voiceId: VoiceId): void {
+    const nextVoice: VoiceId = isVoiceId(voiceId) ? voiceId : DEFAULT_VOICE_ID;
+    this.voiceId = nextVoice;
+    this.voiceGender = VOICE_OPTIONS[nextVoice].gender;
+
     if (typeof window !== 'undefined') {
       try {
-        window.localStorage.setItem(VOICE_STORAGE_KEY, this.voiceGender);
+        window.localStorage.setItem(VOICE_ID_STORAGE_KEY, this.voiceId);
+        window.localStorage.setItem(LEGACY_GENDER_STORAGE_KEY, this.voiceGender);
       } catch {
         // ignore storage errors
       }
     }
+  }
+
+  public getVoice(): VoiceId {
+    return this.voiceId;
+  }
+
+  public getVoiceOption(voiceId: VoiceId = this.voiceId): VoiceOption {
+    return VOICE_OPTIONS[voiceId];
+  }
+
+  public setVoiceGender(gender: VoiceGender): void {
+    const nextOption = this.resolveVoiceOption(undefined, gender);
+    this.setVoice(nextOption.id);
   }
 
   public getVoiceGender(): VoiceGender {
@@ -76,7 +176,7 @@ class AudioService {
   }
 
   public getAzureVoice(gender: VoiceGender = this.voiceGender): string {
-    return AZURE_VOICES[gender];
+    return this.resolveVoiceOption(undefined, gender).azureVoice;
   }
 
   public unlock(): void {
@@ -151,16 +251,17 @@ class AudioService {
       const voices = window.speechSynthesis.getVoices();
       const genderHints =
         options.gender === 'male'
-          ? ['male', 'daniel', 'oliver', 'arthur', 'ryan', 'george']
-          : ['female', 'kate', 'serena', 'martha', 'sonia', 'libby'];
+          ? ['male', 'daniel', 'oliver', 'arthur', 'ryan', 'george', 'andrew']
+          : ['female', 'kate', 'serena', 'martha', 'sonia', 'libby', 'ava'];
 
-      const ukVoices = voices.filter((v) => v.lang.toLowerCase().startsWith('en-gb'));
-      const matchedGender = ukVoices.find((v) =>
+      const localePrefix = options.lang.toLowerCase().startsWith('en-us') ? 'en-us' : 'en-gb';
+      const localeVoices = voices.filter((v) => v.lang.toLowerCase().startsWith(localePrefix));
+      const matchedGender = localeVoices.find((v) =>
         genderHints.some((hint) => v.name.toLowerCase().includes(hint))
       );
       const preferred =
         matchedGender ||
-        ukVoices[0] ||
+        localeVoices[0] ||
         voices.find((v) => v.lang.toLowerCase().startsWith('en'));
 
       if (preferred) {
@@ -186,9 +287,9 @@ class AudioService {
       typeof rateOrOptions === 'number' ? { rate: rateOrOptions } : rateOrOptions;
     const rate = options.rate ?? this.currentSpeed;
     const pitch = options.pitch ?? 1.0;
-    const lang = options.lang ?? 'en-GB';
-    const gender = options.gender ?? this.voiceGender;
-    const selectedVoice = options.voice ?? AZURE_VOICES[gender];
+    const voiceOption = this.resolveVoiceOption(options.voice, options.gender);
+    const lang = options.lang ?? voiceOption.locale;
+    const gender = options.gender ?? voiceOption.gender;
 
     this.stop();
     const token = this.playbackToken;
@@ -208,7 +309,7 @@ class AudioService {
         body: JSON.stringify({
           text: trimmed,
           rate,
-          voice: selectedVoice,
+          voice: voiceOption.id,
         }),
         signal: controller.signal,
       });
