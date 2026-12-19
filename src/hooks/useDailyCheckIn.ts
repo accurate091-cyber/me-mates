@@ -1,5 +1,5 @@
 import { useEffect, useState, useCallback } from 'react';
-import { supabase } from '../lib/supabase'; // ปรับ path ให้ตรงกับโปรเจกต์ของคุณ
+import { supabase } from '../../services/supabaseClient';
 
 export interface CheckInResult {
   already_claimed: boolean;
