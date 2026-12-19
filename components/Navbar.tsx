@@ -1,6 +1,6 @@
 // components/Navbar.tsx
 import React, { useState, useEffect, useRef } from 'react';
-import { APP_VERSION } from '../version';
+import { DISPLAY_VERSION } from '../version';
 import {
   getThemeById,
   isDarkTheme as checkIsDarkTheme,
