@@ -7,6 +7,7 @@ interface IpaGuideViewProps {
   accentBg: string;
   accentText: string;
   buttonBg: string;
+  isDark?: boolean;
 }
 
 type IpaCategory = 'monophthongs' | 'diphthongs' | 'consonants';
@@ -76,6 +77,7 @@ export function IpaGuideView({
   accentBg,
   accentText,
   buttonBg,
+  isDark = false,
 }: IpaGuideViewProps) {
   const [activeCategory, setActiveCategory] = useState<IpaCategory>('monophthongs');
 
@@ -85,10 +87,10 @@ export function IpaGuideView({
     <div className="px-6 max-w-2xl mx-auto space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h2 className={`text-xl font-bold ${accentText}`}>
+          <h2 className={`text-xl font-bold ${isDark ? 'text-zinc-50' : accentText}`}>
             คู่มือการอ่าน IPA
           </h2>
-          <p className="text-xs text-gray-500 mt-0.5">
+          <p className={`text-xs mt-0.5 ${isDark ? 'text-zinc-300' : 'text-gray-500'}`}>
             กดฟังจากคำตัวอย่างได้ทั้งความเร็วปกติ (1.0x) และแบบช้า (0.6x)
           </p>
         </div>
@@ -108,7 +110,9 @@ export function IpaGuideView({
               className={`px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-all ${
                 isActive
                   ? `${accentBg} ${accentText} border-transparent shadow-sm`
-                  : 'bg-white/80 text-gray-500 border-gray-200 hover:bg-white'
+                  : isDark
+                    ? 'bg-zinc-800/90 text-zinc-200 border-zinc-600 hover:bg-zinc-700'
+                    : 'bg-white/80 text-gray-500 border-gray-200 hover:bg-white'
               }`}
             >
               {cat.label}
