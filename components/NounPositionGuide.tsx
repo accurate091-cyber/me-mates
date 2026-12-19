@@ -33,18 +33,18 @@ function ColoredPhrase({
 
 export function NounPositionGuide() {
   const [lv, setLv] = useState(0);
-  const [tab, setTab] = useState<'position' | 'affixes'>('position');
   const [selectedId, setSelectedId] = useState('subj');
   const [showPopup, setShowPopup] = useState(true);
 
   const cur = EXAMPLES[lv];
   const active = cur.items.find((i) => i.id === selectedId) ?? cur.items[0];
 
-  const openInfo = (id: string) => { setSelectedId(id); setTab('position'); setShowPopup(true); };
+  const openInfo = (id: string) => { setSelectedId(id); setShowPopup(true); };
   const changeLv = (idx: number) => { setLv(idx); setSelectedId('subj'); setShowPopup(true); };
 
   return (
     <div className="w-full max-w-2xl mx-auto space-y-4 pb-6">
+      {/* Section 1: ตำแหน่งคำในประโยค */}
       <section className="bg-white rounded-2xl border border-stone-200 p-4 sm:p-5 space-y-4 shadow-sm">
         <div className="flex flex-wrap items-center gap-2.5 text-base sm:text-xl font-extrabold">
           <span className="text-sm sm:text-base font-bold text-stone-600">โครงสร้าง</span>
@@ -76,13 +76,9 @@ export function NounPositionGuide() {
               ))}
               <span className="text-[11px] text-stone-400">{cur.title}</span>
             </div>
-            <div className="flex items-center gap-2">
-              <div className="inline-flex rounded-lg border border-stone-200 bg-stone-50 p-0.5 text-[11px] font-semibold">
-                <button type="button" onClick={() => { setTab('position'); setShowPopup(true); }} className={`px-2 py-0.5 rounded-md ${tab === 'position' ? 'bg-white text-stone-900' : 'text-stone-500'}`}>ตำแหน่ง</button>
-                <button type="button" onClick={() => { setTab('affixes'); setShowPopup(true); }} className={`px-2 py-0.5 rounded-md ${tab === 'affixes' ? 'bg-white text-stone-900' : 'text-stone-500'}`}>Pre/Suf</button>
-              </div>
-              <button type="button" onClick={() => setShowPopup((p) => !p)} className="font-semibold text-amber-800 underline">{showPopup ? 'ซ่อน' : 'ดู'}</button>
-            </div>
+            <button type="button" onClick={() => setShowPopup((p) => !p)} className="font-semibold text-amber-800 underline">
+              {showPopup ? 'ซ่อนคำอธิบาย' : 'ดูคำอธิบาย'}
+            </button>
           </div>
 
           <p className="text-base sm:text-lg font-medium flex flex-wrap items-center gap-1.5">
@@ -100,7 +96,7 @@ export function NounPositionGuide() {
 
           <p className="text-xs text-stone-500">คำแปล: {cur.translation}</p>
 
-          {showPopup && tab === 'position' && (
+          {showPopup && (
             <div className="rounded-xl border border-stone-200 bg-stone-50 p-3 flex items-start justify-between gap-3">
               <div className="space-y-1">
                 <div className="flex items-center gap-2">
@@ -112,41 +108,18 @@ export function NounPositionGuide() {
               <button type="button" onClick={() => setShowPopup(false)} className="text-stone-400 font-bold px-1.5">✕</button>
             </div>
           )}
-
-          {showPopup && tab === 'affixes' && (
-            <div className="rounded-xl border border-stone-200 bg-stone-50 p-3 space-y-2">
-              <div className="grid sm:grid-cols-2 gap-2">
-                {cur.affixes.map((af) => (
-                  <div key={`${af.kind}-${af.token}`} className="rounded-lg bg-white border border-stone-200 p-2.5 text-xs space-y-1">
-                    <div className="flex items-center gap-2">
-                      <span className={`px-2 py-0.5 rounded-full text-[11px] font-bold ${POPUP_BADGE[af.kind]}`}>{af.kind === 'prefix' ? 'Prefix' : 'Suffix'}</span>
-                      <strong className="text-sm text-stone-900">{af.token}</strong>
-                      <span className="text-stone-400">จาก {af.baseWord}</span>
-                    </div>
-                    <p className="text-stone-700">{af.meaning} · {af.example}</p>
-                  </div>
-                ))}
-              </div>
-              <div className="flex flex-wrap gap-1.5 pt-1">
-                {NOUN_SUFFIX_CHEATSHEET.map((item) => (
-                  <span key={item.suf} className="text-[11px] bg-white border border-stone-200 rounded-md px-2 py-0.5">
-                    <strong className="text-rose-700">{item.suf}</strong> · {item.ex}
-                  </span>
-                ))}
-              </div>
-            </div>
-          )}
         </div>
       </section>
 
-      <section className="bg-white rounded-2xl border border-stone-200 p-4 sm:p-5 space-y-3 shadow-sm">
+      {/* Section 2: ประเภทคำนาม (เปลี่ยนตาม Lv. ที่เลือก) */}
+      <section key={`types-lv-${cur.level}`} className="bg-white rounded-2xl border border-stone-200 p-4 sm:p-5 space-y-3 shadow-sm">
         <div className="flex items-center justify-between">
           <h2 className="text-sm font-bold text-stone-800">ประเภทคำนาม · Lv.{cur.level}</h2>
           <span className="text-[11px] text-stone-400">ตามเลเวลที่เลือก</span>
         </div>
         <div className="grid sm:grid-cols-2 gap-2.5">
           {cur.nounTypes.map((nt) => (
-            <div key={nt.word} className="rounded-xl bg-stone-50 border border-stone-200 p-3 space-y-1">
+            <div key={`${cur.level}-${nt.word}`} className="rounded-xl bg-stone-50 border border-stone-200 p-3 space-y-1">
               <div className="flex items-center justify-between gap-2">
                 <span className="text-sm font-bold text-stone-900">{nt.word}</span>
                 <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-white border border-stone-200">{nt.type}</span>
@@ -154,6 +127,37 @@ export function NounPositionGuide() {
               <div className="text-xs font-semibold text-amber-800">{nt.typeTh}</div>
               <p className="text-xs text-stone-600">{nt.note}</p>
             </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Section 3: Prefix / Suffix (แยก section และเปลี่ยนตาม Lv. ที่เลือก) */}
+      <section key={`affixes-lv-${cur.level}`} className="bg-white rounded-2xl border border-stone-200 p-4 sm:p-5 space-y-3 shadow-sm">
+        <div className="flex items-center justify-between">
+          <h2 className="text-sm font-bold text-stone-800">Prefix &amp; Suffix · Lv.{cur.level}</h2>
+          <span className="text-[11px] text-stone-400">ตามเลเวลที่เลือก</span>
+        </div>
+
+        <div className="grid sm:grid-cols-2 gap-2.5">
+          {cur.affixes.map((af) => (
+            <div key={`${cur.level}-${af.kind}-${af.token}`} className="rounded-xl bg-stone-50 border border-stone-200 p-3 text-xs space-y-1">
+              <div className="flex items-center gap-2">
+                <span className={`px-2 py-0.5 rounded-full text-[11px] font-bold ${POPUP_BADGE[af.kind]}`}>
+                  {af.kind === 'prefix' ? 'Prefix' : 'Suffix'}
+                </span>
+                <strong className="text-sm text-stone-900">{af.token}</strong>
+                <span className="text-stone-400">จาก {af.baseWord}</span>
+              </div>
+              <p className="text-stone-700">{af.meaning} · {af.example}</p>
+            </div>
+          ))}
+        </div>
+
+        <div className="flex flex-wrap gap-1.5 pt-1">
+          {NOUN_SUFFIX_CHEATSHEET.map((item) => (
+            <span key={item.suf} className="text-[11px] bg-stone-50 border border-stone-200 rounded-md px-2 py-0.5">
+              <strong className="text-rose-700">{item.suf}</strong> · {item.ex}
+            </span>
           ))}
         </div>
       </section>
