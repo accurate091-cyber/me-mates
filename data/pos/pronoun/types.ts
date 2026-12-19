@@ -48,7 +48,7 @@ export const PRONOUN_TYPE_CARDS: PronounTypeCard[] = [
     badgeClass: 'bg-blue-50 text-blue-800 border-blue-200',
     tipLabel: 'จุดหลอก Subject vs Object',
     tipTitle: 'เช็กตำแหน่งก่อนผันรูป',
-tipCards: [
+    tipCards: [
       {
         label: 'หน้ากริยาแท้ (Subject)',
         detail: 'ใช้ I, we, they, he, she, it, you',
@@ -69,7 +69,7 @@ tipCards: [
       },
     ],
   },
- {
+  {
     id: 'possessive',
     en: 'Possessive Pronouns & Adj.',
     th: 'แสดงความเป็นเจ้าของ',
@@ -149,7 +149,7 @@ tipCards: [
       },
     ],
   },
- {
+  {
     id: 'indefinite',
     en: 'Indefinite Pronouns',
     th: 'ไม่ชี้เฉพาะ',
@@ -173,7 +173,7 @@ tipCards: [
     badgeClass: 'bg-emerald-50 text-emerald-800 border-emerald-200',
     tipLabel: 'สูตรผสม 12 คำ & กริยาเอกพจน์',
     tipTitle: 'คำหน้า × คำท้าย (4 × 3 = 12 คำ)',
-   tipCards: [
+    tipCards: [
       {
         label: 'กฎกริยา',
         detail:
@@ -220,14 +220,11 @@ tipCards: [
         examples: [
           ['Sales beat those of last year.', 'ยอดขายชนะปีที่แล้ว'],
           ['Our test results are better than those of older formulas.', 'ผลทดสอบของเราดีกว่าสูตรรุ่นก่อน'],
-         ['Shipping fees here are lower than those of neighboring hubs.', 'ค่าส่งที่นี่ถูกกว่าศูนย์กระจายสินค้าใกล้เคียง'],
+          ['Shipping fees here are lower than those of neighboring hubs.', 'ค่าส่งที่นี่ถูกกว่าศูนย์กระจายสินค้าใกล้เคียง'],
         ],
-      }, 
-    ],   
-  },     
-  {
-    id: 'relative',
-    en: 'Relative Pronouns',
+      },
+    ],
+  },
   {
     id: 'relative',
     en: 'Relative Pronouns',
@@ -351,7 +348,7 @@ tipCards: [
       },
     ],
   },
- {
+  {
     id: 'distributive',
     en: 'Distributive Pronouns',
     th: 'แบ่งแยก',
@@ -382,8 +379,8 @@ tipCards: [
           ['Each of the boxes is sealed.', 'แต่ละกล่องถูกปิดผนึกแล้ว'],
           ['Each of the employees receives a bonus.', 'พนักงานแต่ละคนได้รับโบนัส'],
           ['Each of the reports needs a signature.', 'รายงานแต่ละฉบับต้องมีลายเซ็น'],
-],
+        ],
       },
-],
+    ],
   },
 ];
