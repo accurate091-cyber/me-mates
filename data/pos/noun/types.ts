@@ -67,7 +67,7 @@ export const NOUN_TYPE_CARDS: NounTypeCard[] = [
       ['board', 'คณะกรรมการบริหาร'],
     ],
     badgeClass: 'bg-emerald-50 text-emerald-800 border-emerald-200',
-    tipLabel: 'ข้อควรระวัง + กฎ -s',
+    tipLabel: 'อ่านเพิ่มเติม',
     tipTitle: 'Countable & Collective Noun · กฎการเติม -s และข้อควรระวัง',
     tipPoints: [
       'เติม -s ปกติ: คำทั่วไป เช่น reports, budgets, projects, employees',
@@ -97,7 +97,7 @@ export const NOUN_TYPE_CARDS: NounTypeCard[] = [
       ['satisfaction', 'ความพึงพอใจ'],
     ],
     badgeClass: 'bg-amber-50 text-amber-800 border-amber-200',
-    tipLabel: 'ข้อควรระวัง ',
+    tipLabel: 'อ่านเพิ่มเติม ',
     tipTitle: 'Abstract Noun · นับได้ vs นับไม่ได้',
     tipPoints: [
       'ถ้ามองเป็น "ภาพรวม / สภาวะ / ความรู้สึก" จะนับไม่ได้ เช่น growth, progress, happiness, advice, information',
