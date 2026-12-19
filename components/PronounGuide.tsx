@@ -77,7 +77,6 @@ export function PronounPositionGuide() {
               O : Object
             </span>
           </div>
-          </div>
         </div>
 
         {/* Legend สี */}
