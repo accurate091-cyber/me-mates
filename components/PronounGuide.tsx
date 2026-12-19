@@ -61,21 +61,22 @@ export function PronounPositionGuide() {
           </div>
 
           {/* แถบโครงสร้าง S + V + O เด่นชัดเหมือนหน้า Noun */}
-          <div className="flex flex-wrap items-center gap-2 sm:gap-2.5 pt-1">
-            <span className="text-xs sm:text-sm font-bold text-stone-600">
+         <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 pt-1">
+            <span className="text-sm sm:text-base font-bold text-stone-700 mr-1">
               โครงสร้าง
             </span>
-            <span className="px-3.5 py-1.5 rounded-xl bg-blue-100/80 text-blue-900 border border-blue-200 text-sm sm:text-base font-extrabold">
+            <span className="px-4 py-2 rounded-2xl bg-blue-100/90 text-blue-900 border border-blue-200 text-base sm:text-xl font-extrabold">
               S : Subject
             </span>
-            <span className="text-stone-400 font-bold text-base">+</span>
-            <span className="px-3.5 py-1.5 rounded-xl bg-stone-100 text-stone-800 border border-stone-200 text-sm sm:text-base font-extrabold">
+            <span className="text-stone-400 font-bold text-lg sm:text-xl">+</span>
+            <span className="px-4 py-2 rounded-2xl bg-stone-200/80 text-stone-900 border border-stone-200 text-base sm:text-xl font-extrabold">
               V : Verb
             </span>
-            <span className="text-stone-400 font-bold text-base">+</span>
-            <span className="px-3.5 py-1.5 rounded-xl bg-emerald-100/80 text-emerald-900 border border-emerald-200 text-sm sm:text-base font-extrabold">
+            <span className="text-stone-400 font-bold text-lg sm:text-xl">+</span>
+            <span className="px-4 py-2 rounded-2xl bg-emerald-100/90 text-emerald-900 border border-emerald-200 text-base sm:text-xl font-extrabold">
               O : Object
             </span>
+          </div>
           </div>
         </div>
 
