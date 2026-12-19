@@ -8,7 +8,7 @@ import { IpaGuideView } from './components/IpaGuideView';
 import { TenseGuideView } from './components/TenseGuideView';
 import { PartOfSpeechGuide } from './components/PartOfSpeechGuide';
 import { HomeView } from './components/HomeView';
-import { DailyCheckInModal } from './components/DailyCheckInModal';
+import { DailyCheckInModal } from './src/components/DailyCheckInModal';
 import { useDailyCheckIn } from './hooks/useDailyCheckIn';
 import { useStudyLogic } from './hooks/useStudyLogic';
 import { audioService } from './services/audioService';
