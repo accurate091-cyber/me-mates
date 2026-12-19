@@ -52,7 +52,8 @@ export const NOUN_TYPE_CARDS: NounTypeCard[] = [
     id: 'countable',
     en: 'Countable Noun',
     th: 'นามนับได้',
-    summary: 'นับแยกเป็นชิ้น/คนได้ มีทั้งเอกพจน์ (a/an) และพหูพจน์ (-s/-es) รวมถึงนามรวมหมู่ที่มองทั้งกลุ่มเป็น 1 หน่วย',
+    summary:
+      'นับแยกเป็นชิ้น/คนได้ มีทั้งเอกพจน์ (a/an) และพหูพจน์ (-s/-es) รวมถึงนามรวมหมู่ที่มองทั้งกลุ่มเป็น 1 หน่วย',
     examples: [
       ['budget', 'งบประมาณ'],
       ['report', 'รายงาน'],
@@ -66,12 +67,16 @@ export const NOUN_TYPE_CARDS: NounTypeCard[] = [
       ['board', 'คณะกรรมการบริหาร'],
     ],
     badgeClass: 'bg-emerald-50 text-emerald-800 border-emerald-200',
-    tipLabel: 'ข้อควรระวัง (Collective)',
-    tipTitle: 'Collective Noun · นับได้ แต่มองเป็น 1 หน่วย',
+    tipLabel: 'ข้อควรระวัง + กฎ -s',
+    tipTitle: 'Countable & Collective Noun · กฎการเติม -s และข้อควรระวัง',
     tipPoints: [
-      'ถ้าพูดถึงหลายกลุ่ม สามารถเติม -s ได้ เช่น two teams, three departments',
-      'เมื่อมองทั้งกลุ่มเป็นก้อนเดียวในข้อสอบ TOEIC มักใช้กริยาเอกพจน์ เช่น "The committee has approved the plan."',
-      'คำว่า staff มักใช้เป็นนามรวมหมู่ได้ทั้งเอกพจน์และพหูพจน์ตามบริบท (ควรระวังการใช้ร่วมกับ a/an)',
+      'เติม -s ปกติ: คำทั่วไป เช่น reports, budgets, projects, employees',
+      'เติม -es: คำที่ลงท้ายด้วย -s, -ss, -x, -ch, -sh, -z, -o บางคำ เช่น boxes, buses, batches, tomatoes',
+      'เปลี่ยน -y เป็น -ies: พยัญชนะ + y เช่น policies, companies (แต่สระ + y เติม -s ปกติ เช่น keys, days)',
+      'เปลี่ยน -f/-fe เป็น -ves: บางคำ เช่น leaves, knives, shelves (มีข้อยกเว้นที่เติม -s ได้ เช่น roofs, chiefs)',
+      'เปลี่ยนรูปไม่คงที่ (Irregular): man → men, woman → women, child → children, person → people, tooth → teeth, foot → feet',
+      'Collective Noun: ถ้าพูดถึงหลายกลุ่มเติม -s ได้ เช่น two teams, three departments; ถ้ามองเป็น 1 หน่วยใน TOEIC มักใช้กริยาเอกพจน์ เช่น "The committee has approved the plan."',
+      'คำว่า staff ใช้เป็นนามรวมหมู่ได้ทั้งเอกพจน์และพหูพจน์ตามบริบท (ระวังการใช้ร่วมกับ a/an)',
     ],
   },
   {
