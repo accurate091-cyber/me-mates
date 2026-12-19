@@ -11,7 +11,7 @@ export interface SpeakOptions {
 class AudioService {
   private static instance: AudioService;
   private currentSpeed: number = 1.0;
-  private mode: AudioMode = 'browser';
+  private mode: AudioMode = 'auto';
   private currentAudio: HTMLAudioElement | null = null;
   private currentUrl: string | null = null;
   private activeAbortController: AbortController | null = null;
