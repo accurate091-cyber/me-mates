@@ -71,10 +71,15 @@ export const NOUN_TYPE_CARDS: NounTypeCard[] = [
     tipTitle: 'Countable & Collective Noun · กฎการเติม -s และข้อควรระวัง',
     tipPoints: [
       'เติม -s ปกติ: คำทั่วไป เช่น reports, budgets, projects, employees',
+      
       'เติม -es: คำที่ลงท้ายด้วย -s, -ss, -x, -ch, -sh, -z, -o บางคำ เช่นbox →  boxes,  bus →  buses,  batch →  batches,  tomato →  tomatoes',
+      
       'เปลี่ยน -y เป็น -ies: พยัญชนะ + y เช่น policy →  policies,  company →  companies (แต่หน้า y เป็นสระ เติม -s ปกติ เช่น keys, days)',
+      
       'เปลี่ยน -f/-fe เป็น -ves: บางคำ เช่น leaf →  leaves, knife →  knives, shelf →  shelves (มีข้อยกเว้นที่เติม -s ได้ เช่น roofs, chiefs)',
+      
       'เปลี่ยนรูปไม่คงที่ (Irregular): man → men, woman → women, child → children, person → people, tooth → teeth, foot → feet',
+      
       'Collective Noun: ถ้าพูดถึงหลายกลุ่มเติม -s ได้ เช่น two teams, three departments; ถ้ามองเป็น 1 หน่วยใน TOEIC มักใช้กริยาเอกพจน์ เช่น "The committee has approved the plan."',
       'คำว่า staff ใช้เป็นนามรวมหมู่ได้ทั้งเอกพจน์และพหูพจน์ตามบริบท (ระวังการใช้ร่วมกับ a/an)',
     ],
@@ -101,7 +106,9 @@ export const NOUN_TYPE_CARDS: NounTypeCard[] = [
     tipTitle: 'Abstract Noun · นับได้ vs นับไม่ได้',
     tipPoints: [
       'ถ้ามองเป็น "ภาพรวม / สภาวะ / ความรู้สึก" จะนับไม่ได้ เช่น growth, progress, happiness, advice, information',
+      
       'ถ้าแยกนับเป็น "ครั้ง / ชิ้น / เหตุการณ์" ได้ จะกลายเป็นนามนับได้ เช่น a problem, an idea, an agreement, a meeting, two solutions',
+      
       'คำยอดฮิตที่ห้ามเติม -s ใน TOEIC: information, advice, equipment, furniture, feedback, luggage',
     ],
   },
@@ -127,7 +134,9 @@ export const NOUN_TYPE_CARDS: NounTypeCard[] = [
     tipTitle: 'รูปแบบและกฎการเติม -s ของ Compound Noun',
     tipPoints: [
       '3 รูปแบบการเขียน: ติดกัน (deadline, database) · มีขีดกลาง (check-in, follow-up) · เว้นวรรค (sales report, office hours)',
+      
       'นับได้หรือไม่ได้ ให้ดูที่ "คำหลังสุด" เช่น sales report → sales reports (นับได้) แต่ customer feedback ห้ามเติม -s ที่ feedback',
+      
       'คำข้างหน้าทำหน้าที่คล้าย Adjective ขยายคำหลัง จึงห้ามเติม -s เช่น a shoe store (ไม่ใช่ shoes store), a 5-day trip (ไม่ใช่ 5-days trip)',
     ],
   },
