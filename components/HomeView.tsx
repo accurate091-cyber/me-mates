@@ -46,8 +46,8 @@ export function HomeView({
   return (
     <div className="px-6 max-w-2xl mx-auto space-y-4">
       {/* 1. ประโยคเชียร์อัพ + ทางลัดเริ่มท่องศัพท์ทันที */}
-      <section className={`border rounded-2xl p-5 shadow-sm space-y-3 ${surface}`}>
-        <div className="flex items-start justify-between gap-3 flex-wrap">
+      <section className={`relative overflow-hidden border rounded-2xl p-5 shadow-sm ${surface}`}>
+        <div className="relative z-10 pr-28 sm:pr-44 space-y-3">
           <div className="space-y-1">
             <p className="text-xs font-semibold text-gray-500">
               สวัสดี, {username || 'ผู้เรียน'}
@@ -65,6 +65,12 @@ export function HomeView({
             เริ่มท่องศัพท์ →
           </button>
         </div>
+
+        <img
+          src="/images/cat-mascot.png"
+          alt="Cat mascot"
+          className="pointer-events-none absolute -bottom-2 right-1 h-28 w-auto object-contain sm:h-36"
+        />
       </section>
 
       {/* 2. Word of the Day (สลับขึ้นมาอยู่ก่อนความคืบหน้า) */}
