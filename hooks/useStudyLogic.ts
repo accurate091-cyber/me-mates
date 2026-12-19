@@ -1,25 +1,38 @@
 // hooks/useStudyLogic.ts
-import { useState, useMemo, useEffect } from 'react';
+import { useState, useMemo, useEffect, useCallback } from 'react';
 import { vocabService, type Word } from '../services/vocabService';
 import { supabase } from '../services/supabaseClient';
 
-const STATUS_KEY = 'me-mates-word-status';
-const CUSTOM_WORDS_KEY = 'me-mates-custom-words';
+const STATUS_KEY_PREFIX = 'me-mates-word-status';
+const CUSTOM_WORDS_KEY_PREFIX = 'me-mates-custom-words';
 
 type StatusMap = Record<string, Word['status']>;
 
-function loadSavedStatus(): StatusMap {
+interface UseStudyLogicOptions {
+  username: string;
+  hasProfile: boolean;
+  onRequireProfile?: () => void;
+}
+
+function getStorageKeys(userKey: string) {
+  return {
+    statusKey: `${STATUS_KEY_PREFIX}:${userKey}`,
+    customWordsKey: `${CUSTOM_WORDS_KEY_PREFIX}:${userKey}`,
+  };
+}
+
+function loadSavedStatus(storageKey: string): StatusMap {
   try {
-    const raw = localStorage.getItem(STATUS_KEY);
+    const raw = localStorage.getItem(storageKey);
     return raw ? (JSON.parse(raw) as StatusMap) : {};
   } catch {
     return {};
   }
 }
 
-function loadCustomWords(): Word[] {
+function loadCustomWords(storageKey: string): Word[] {
   try {
-    const raw = localStorage.getItem(CUSTOM_WORDS_KEY);
+    const raw = localStorage.getItem(storageKey);
     const parsed = raw ? JSON.parse(raw) : [];
     return Array.isArray(parsed) ? (parsed as Word[]) : [];
   } catch {
@@ -27,32 +40,58 @@ function loadCustomWords(): Word[] {
   }
 }
 
-export function useStudyLogic(username: string) {
-  const safeUser = username.trim() || 'ผู้เรียน';
+export function useStudyLogic({
+  username,
+  hasProfile,
+  onRequireProfile,
+}: UseStudyLogicOptions) {
+  const normalizedUser = username.trim().toLowerCase();
+  const canPersist = hasProfile && normalizedUser.length > 0;
+  const storageBucket = canPersist ? normalizedUser : 'guest-draft';
 
-  const [statusMap, setStatusMap] = useState<StatusMap>(() => loadSavedStatus());
-  const [customWords, setCustomWords] = useState<Word[]>(() => loadCustomWords());
+  const { statusKey, customWordsKey } = useMemo(
+    () => getStorageKeys(storageBucket),
+    [storageBucket]
+  );
+
+  const [statusMap, setStatusMap] = useState<StatusMap>(() =>
+    loadSavedStatus(statusKey)
+  );
+  const [customWords, setCustomWords] = useState<Word[]>(() =>
+    loadCustomWords(customWordsKey)
+  );
   const [isSyncing, setIsSyncing] = useState(false);
+
+  // สลับแคชตามโปรไฟล์ที่ใช้งานอยู่
+  useEffect(() => {
+    setStatusMap(loadSavedStatus(statusKey));
+    setCustomWords(loadCustomWords(customWordsKey));
+  }, [statusKey, customWordsKey]);
 
   // เก็บแคชลงเครื่องไว้เสมอ
   useEffect(() => {
     try {
-      localStorage.setItem(STATUS_KEY, JSON.stringify(statusMap));
+      localStorage.setItem(statusKey, JSON.stringify(statusMap));
     } catch {
       // ข้ามหากบันทึกไม่ได้
     }
-  }, [statusMap]);
+  }, [statusKey, statusMap]);
 
   useEffect(() => {
     try {
-      localStorage.setItem(CUSTOM_WORDS_KEY, JSON.stringify(customWords));
+      localStorage.setItem(customWordsKey, JSON.stringify(customWords));
     } catch {
       // ข้ามหากบันทึกไม่ได้
     }
-  }, [customWords]);
+  }, [customWordsKey, customWords]);
 
-  // โหลดข้อมูลล่าสุดจาก Supabase เมื่อเปิดเว็บหรือเปลี่ยนชื่อผู้ใช้
+  // โหลดข้อมูลล่าสุดจาก Supabase เฉพาะเมื่อมีโปรไฟล์จริงแล้วเท่านั้น
   useEffect(() => {
+    if (!canPersist) {
+      setIsSyncing(false);
+      return;
+    }
+
     let isCancelled = false;
 
     async function loadFromSupabase() {
@@ -62,12 +101,12 @@ export function useStudyLogic(username: string) {
           supabase
             .from('custom_words')
             .select('*')
-            .eq('username', safeUser)
+            .eq('username', normalizedUser)
             .order('created_at', { ascending: false }),
           supabase
             .from('word_progress')
             .select('word_id, status')
-            .eq('username', safeUser),
+            .eq('username', normalizedUser),
         ]);
 
         if (isCancelled) return;
@@ -107,7 +146,13 @@ export function useStudyLogic(username: string) {
     return () => {
       isCancelled = true;
     };
-  }, [safeUser]);
+  }, [canPersist, normalizedUser]);
+
+  const guardPersistence = useCallback(() => {
+    if (canPersist) return true;
+    onRequireProfile?.();
+    return false;
+  }, [canPersist, onRequireProfile]);
 
   const words = useMemo<Word[]>(() => {
     const merged = [...customWords, ...vocabService.getWords()];
@@ -118,13 +163,15 @@ export function useStudyLogic(username: string) {
   }, [customWords, statusMap]);
 
   const updateWordStatus = async (id: string, status: Word['status']) => {
+    if (!guardPersistence()) return;
+
     setStatusMap((prev) => ({
       ...prev,
       [id]: status,
     }));
 
     const { error } = await supabase.from('word_progress').upsert({
-      username: safeUser,
+      username: normalizedUser,
       word_id: id,
       status,
       updated_at: new Date().toISOString(),
@@ -139,6 +186,8 @@ export function useStudyLogic(username: string) {
   const markLearning = (id: string) => updateWordStatus(id, 'learning');
 
   const addCustomWord = async (newWord: Omit<Word, 'id' | 'status'>) => {
+    if (!guardPersistence()) return;
+
     const id = `custom-${Date.now()}`;
     const wordObj: Word = {
       ...newWord,
@@ -150,7 +199,7 @@ export function useStudyLogic(username: string) {
 
     const { error } = await supabase.from('custom_words').insert({
       id,
-      username: safeUser,
+      username: normalizedUser,
       word: wordObj.word,
       part_of_speech: (wordObj as any).partOfSpeech ?? 'n.',
       ipa: wordObj.ipa ?? '',
@@ -165,6 +214,8 @@ export function useStudyLogic(username: string) {
   };
 
   const deleteCustomWord = async (id: string) => {
+    if (!guardPersistence()) return;
+
     setCustomWords((prev) => prev.filter((w) => w.id !== id));
 
     await Promise.all([
@@ -172,34 +223,40 @@ export function useStudyLogic(username: string) {
         .from('custom_words')
         .delete()
         .eq('id', id)
-        .eq('username', safeUser),
+        .eq('username', normalizedUser),
       supabase
         .from('word_progress')
         .delete()
         .eq('word_id', id)
-        .eq('username', safeUser),
+        .eq('username', normalizedUser),
     ]);
   };
 
   const resetProgress = async () => {
+    if (!guardPersistence()) return;
+
     setStatusMap({});
 
     const { error } = await supabase
       .from('word_progress')
       .delete()
-      .eq('username', safeUser);
+      .eq('username', normalizedUser);
 
     if (error) {
       console.error('Failed to reset progress:', error.message);
     }
   };
 
-  const quizDeck = useMemo(() => vocabService.getQuizDeck(words), [words.length]);
+  const quizDeck = useMemo(
+    () => vocabService.getQuizDeck(words),
+    [words]
+  );
 
   return {
     words,
     quizDeck,
     isSyncing,
+    canPersist,
     markMastered,
     markLearning,
     addCustomWord,
