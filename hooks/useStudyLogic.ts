@@ -10,7 +10,7 @@ type StatusMap = Record<string, Word['status']>;
 
 interface UseStudyLogicOptions {
   username: string;
-  hasProfile: boolean;
+  hasProfile?: boolean;
   onRequireProfile?: () => void;
 }
 
@@ -40,12 +40,16 @@ function loadCustomWords(storageKey: string): Word[] {
   }
 }
 
-export function useStudyLogic({
-  username,
-  hasProfile,
-  onRequireProfile,
-}: UseStudyLogicOptions) {
-  const normalizedUser = username.trim().toLowerCase();
+export function useStudyLogic(input: string | UseStudyLogicOptions) {
+  const username = typeof input === 'string' ? input : input?.username ?? '';
+  const hasProfile =
+    typeof input === 'string'
+      ? username.trim().length > 0 && username.trim() !== 'ผู้เรียน'
+      : Boolean(input?.hasProfile);
+  const onRequireProfile =
+    typeof input === 'string' ? undefined : input?.onRequireProfile;
+
+  const normalizedUser = String(username || '').trim().toLowerCase();
   const canPersist = hasProfile && normalizedUser.length > 0;
   const storageBucket = canPersist ? normalizedUser : 'guest-draft';
 
@@ -247,10 +251,7 @@ export function useStudyLogic({
     }
   };
 
-  const quizDeck = useMemo(
-    () => vocabService.getQuizDeck(words),
-    [words]
-  );
+  const quizDeck = useMemo(() => vocabService.getQuizDeck(words), [words]);
 
   return {
     words,
