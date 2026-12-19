@@ -2,6 +2,8 @@ import React, { useState } from 'react';
 import { EXAMPLES, POPUP_BADGE, type PhrasePart, ROLES } from '../data/pos/noun/position';
 import { NOUN_TYPE_CARDS, type NounTypeCard } from '../data/pos/noun/types';
 import { NOUN_AFFIX_ITEMS, type NounAffixItem } from '../data/pos/noun/affixes';
+import { NOUN_TYPE_CARDS, type NounTypeCard } from '../data/pos/noun/types';
+import { NOUN_AFFIX_ITEMS, type NounAffixItem } from '../data/pos/noun/affixes';
 
 function ColoredPhrase({
   part,
