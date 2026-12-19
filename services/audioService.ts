@@ -1,7 +1,17 @@
 // services/audioService.ts
+export type AudioMode = 'auto' | 'azure' | 'browser';
+
+export interface SpeakOptions {
+  rate?: number;
+  pitch?: number;
+  lang?: string;
+  voice?: string;
+}
+
 class AudioService {
   private static instance: AudioService;
   private currentSpeed: number = 1.0;
+  private mode: AudioMode = 'browser';
   private currentAudio: HTMLAudioElement | null = null;
   private currentUrl: string | null = null;
   private activeAbortController: AbortController | null = null;
@@ -17,27 +27,51 @@ class AudioService {
   }
 
   public setSpeed(rate: number): void {
-    this.currentSpeed = rate;
+    this.currentSpeed = Math.min(Math.max(rate, 0.5), 2.0);
+  }
+
+  public setMode(mode: AudioMode): void {
+    this.mode = mode;
+  }
+
+  public getMode(): AudioMode {
+    return this.mode;
   }
 
   public unlock(): void {
-    // เรียกใน event ที่ผู้ใช้แตะหน้าจอครั้งแรกได้ หากต้องการปลดล็อกเสียงบน iOS/Safari
+    if (typeof window === 'undefined') return;
+    try {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.getVoices();
+      }
+    } catch {
+      // ignore unlock errors on restricted browsers
+    }
   }
 
   public stop(): void {
     this.playbackToken += 1;
+
     if (this.activeAbortController) {
       this.activeAbortController.abort();
       this.activeAbortController = null;
     }
+
     if (this.currentAudio) {
+      this.currentAudio.onended = null;
+      this.currentAudio.onerror = null;
       this.currentAudio.pause();
       this.currentAudio.currentTime = 0;
       this.currentAudio = null;
     }
+
     if (this.currentUrl) {
       URL.revokeObjectURL(this.currentUrl);
       this.currentUrl = null;
+    }
+
+    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
     }
   }
 
@@ -51,12 +85,63 @@ class AudioService {
     return new Blob([bytes.buffer], { type: mimeType });
   }
 
-  public async speakWord(text: string, rate: number = this.currentSpeed): Promise<void> {
+  private speakWithBrowserFallback(
+    text: string,
+    token: number,
+    options: Required<Pick<SpeakOptions, 'rate' | 'pitch' | 'lang'>>
+  ): Promise<void> {
+    return new Promise((resolve) => {
+      if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
+        resolve();
+        return;
+      }
+      if (token !== this.playbackToken) {
+        resolve();
+        return;
+      }
+
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = options.lang;
+      utterance.rate = Math.min(Math.max(options.rate, 0.1), 10);
+      utterance.pitch = options.pitch;
+
+      const voices = window.speechSynthesis.getVoices();
+      const preferred =
+        voices.find((v) => v.lang.toLowerCase() === options.lang.toLowerCase()) ||
+        voices.find((v) => v.lang.toLowerCase().startsWith('en'));
+      if (preferred) {
+        utterance.voice = preferred;
+      }
+
+      utterance.onend = () => resolve();
+      utterance.onerror = () => resolve();
+
+      window.speechSynthesis.cancel();
+      window.speechSynthesis.speak(utterance);
+    });
+  }
+
+  public async speakWord(
+    text: string,
+    rateOrOptions: number | SpeakOptions = this.currentSpeed
+  ): Promise<void> {
     const trimmed = text.trim();
     if (!trimmed) return;
 
+    const options: SpeakOptions =
+      typeof rateOrOptions === 'number' ? { rate: rateOrOptions } : rateOrOptions;
+    const rate = options.rate ?? this.currentSpeed;
+    const pitch = options.pitch ?? 1.0;
+    const lang = options.lang ?? 'en-GB';
+
     this.stop();
     const token = this.playbackToken;
+
+    if (this.mode === 'browser') {
+      await this.speakWithBrowserFallback(trimmed, token, { rate, pitch, lang });
+      return;
+    }
+
     const controller = new AbortController();
     this.activeAbortController = controller;
 
@@ -64,7 +149,11 @@ class AudioService {
       const response = await fetch('/api/speak', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ text: trimmed, rate }),
+        body: JSON.stringify({
+          text: trimmed,
+          rate,
+          voice: options.voice,
+        }),
         signal: controller.signal,
       });
 
@@ -102,7 +191,10 @@ class AudioService {
       });
     } catch (err) {
       if ((err as Error)?.name === 'AbortError') return;
-      console.warn('Azure voice error, falling back:', err);
+      console.warn('Azure voice error:', err);
+      if (this.mode === 'auto') {
+        await this.speakWithBrowserFallback(trimmed, token, { rate, pitch, lang });
+      }
     } finally {
       if (this.currentUrl) {
         URL.revokeObjectURL(this.currentUrl);
