@@ -200,47 +200,62 @@ export function NounPositionGuide() {
         </div>
       </section>
 
-      {/* Section 2: ประเภทคำนาม (บทเรียนอิสระ 5 หมวดหลัก + ป๊อปอัปข้อควรระวัง) */}
-      <section className="bg-white rounded-2xl border border-stone-200 p-4 sm:p-5 space-y-3 shadow-sm">
+     {/* Section 2: ประเภทคำนาม (บทเรียนอิสระ 5 หมวดหลัก + ป๊อปอัปข้อควรระวัง) */}
+      <section className="bg-white rounded-2xl border border-stone-200 p-4 sm:p-6 space-y-4 shadow-sm">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h2 className="text-sm font-bold text-stone-800">ประเภทคำนาม (5 หมวดหลัก)</h2>
-          <span className="text-[11px] text-stone-400">กดปุ่มข้อควรระวังเพื่อเปิดอ่านเพิ่มเติม</span>
+          <h2 className="text-base sm:text-lg font-bold text-stone-800">
+            ประเภทคำนาม (5 หมวดหลัก)
+          </h2>
+          <span className="text-xs sm:text-sm text-stone-400">
+            กดปุ่มข้อควรระวังเพื่อเปิดอ่านเพิ่มเติม
+          </span>
         </div>
 
-        <div className="grid grid-cols-1 gap-2.5">
+        <div className="grid grid-cols-1 gap-3.5">
           {NOUN_TYPE_CARDS.map((card) => (
             <div
               key={card.id}
-              className="rounded-xl bg-stone-50 border border-stone-200 p-3.5 space-y-2"
+              className="rounded-xl bg-stone-50 border border-stone-200 p-4 sm:p-5 space-y-3"
             >
               <div className="flex flex-wrap items-start justify-between gap-2">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className={`px-2 py-0.5 rounded-full text-xs font-bold border ${card.badgeClass}`}>
+                  <span
+                    className={`px-3 py-1 rounded-full text-xs sm:text-sm font-bold border ${card.badgeClass}`}
+                  >
                     {card.en}
                   </span>
-                  <span className="text-xs font-semibold text-stone-700">{card.th}</span>
+                  <span className="text-sm font-semibold text-stone-700">
+                    {card.th}
+                  </span>
                 </div>
 
                 {card.tipLabel && card.tipPoints && (
                   <button
                     type="button"
                     onClick={() => setActiveTip(card)}
-                    className="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-white border border-stone-300 text-amber-800 hover:bg-amber-50 transition-colors shrink-0"
+                    className="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-white border border-stone-300 text-amber-800 hover:bg-amber-50 transition-colors shrink-0"
                   >
                     {card.tipLabel}
                   </button>
                 )}
               </div>
 
-              <p className="text-xs text-stone-600 leading-relaxed">{card.summary}</p>
+              <p className="text-sm text-stone-600 leading-relaxed">
+                {card.summary}
+              </p>
 
-              <div className="flex flex-wrap gap-1.5 pt-0.5">
-                {card.examples.map((word) => (
+              <div className="flex flex-wrap gap-2 pt-0.5">
+                {card.examples.map(([word, meaning]) => (
                   <span
                     key={`${card.id}-${word}`}
-                    className="text-[11px] font-medium bg-white border border-stone-200 text-stone-800 rounded-md px-2 py-0.5"
+                    className="inline-flex items-center gap-1.5 text-sm bg-white border border-stone-200 text-stone-800 rounded-lg px-3 py-1.5"
                   >
-                    {word}
+                    <strong className="font-semibold text-stone-900">
+                      {word}
+                    </strong>
+                    <span className="text-xs sm:text-sm text-stone-500">
+                      {meaning}
+                    </span>
                   </span>
                 ))}
               </div>
