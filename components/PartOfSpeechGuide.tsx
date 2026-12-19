@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { NounPositionGuide } from './NounPositionGuide';
-import { PronounPositionGuide } from './PronounPositionGuide';
+import { PronounPositionGuide } from './PronounGuide';
 
 export type PosTopicId =
   | 'noun'
