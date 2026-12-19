@@ -16,6 +16,7 @@ export interface PronounLegendItem {
 
 export interface PronounPopupInfo {
   id: string;
+  word: string;
   badge: string;
   badgeClass: string;
   title: string;
@@ -94,7 +95,7 @@ export const PRONOUN_LEGEND: PronounLegendItem[] = [
   },
 ];
 
-// 2. ตารางผัน 5 รูปหลัก (เทียบแถวเดียวจบ)
+// 2. ตารางผัน 5 รูปหลัก (เทียบแถวเดียวจบ — สลับสี 2 โทนใน UI)
 export const PRONOUN_FORM_TABLE: PronounFormRow[] = [
   { person: 'ฉัน', subject: 'I', object: 'me', possAdj: 'my', possPron: 'mine', reflexive: 'myself' },
   { person: 'คุณ', subject: 'you', object: 'you', possAdj: 'your', possPron: 'yours', reflexive: 'yourself / yourselves' },
@@ -105,11 +106,11 @@ export const PRONOUN_FORM_TABLE: PronounFormRow[] = [
   { person: 'มัน', subject: 'it', object: 'it', possAdj: 'its', possPron: '—', reflexive: 'itself' },
 ];
 
-// 3. ตัวอย่างประโยค 5 เลเวล (ไฮไลต์สีตามตำแหน่ง)
+// 3. ตัวอย่างประโยค 5 เลเวล (ปุ่มสั้น Lv.1 - Lv.5 ไม่ระบุระดับความยากง่าย)
 export const PRONOUN_EXAMPLES: PronounExampleLevel[] = [
   {
     level: 1,
-    label: 'Lv.1 พื้นฐาน',
+    label: 'Lv.1',
     focus: 'Subject (หน้ากริยาแท้)',
     tokens: [
       { text: 'She', role: 'subj', popupId: 'lv1-subj' },
@@ -120,10 +121,11 @@ export const PRONOUN_EXAMPLES: PronounExampleLevel[] = [
     items: [
       {
         id: 'lv1-subj',
-        badge: 'Subject ประธาน',
+        word: 'She',
+        badge: 'Subject (S)',
         badgeClass: 'bg-blue-50 text-blue-800 border-blue-200',
         title: 'วางหน้ากริยาแท้ ใช้รูป Subject',
-        summary: 'ในข้อสอบ TOEIC ถ้าช่องว่างอยู่หน้ากริยาแท้และไม่มีคำนามตาม ให้เลือก I, you, we, they, he, she, it',
+        summary: 'อยู่หน้ากริยา "approved" ทำหน้าที่ประธาน — ใน TOEIC ถ้าช่องว่างอยู่หน้ากริยาแท้และไม่มีคำนามตาม ให้เลือก I, you, we, they, he, she, it',
         formula: '[Subject Pronoun] + Verb',
         examples: [
           ['He submitted the report.', 'เขาส่งรายงานแล้ว'],
@@ -134,7 +136,7 @@ export const PRONOUN_EXAMPLES: PronounExampleLevel[] = [
   },
   {
     level: 2,
-    label: 'Lv.2 ตามหลังบุพบท/กริยา',
+    label: 'Lv.2',
     focus: 'Object (หลังกริยา & หลังบุพบท)',
     tokens: [
       { text: 'Please send' },
@@ -146,19 +148,21 @@ export const PRONOUN_EXAMPLES: PronounExampleLevel[] = [
     items: [
       {
         id: 'lv2-obj',
-        badge: 'Object กรรม',
+        word: 'it',
+        badge: 'Object (O)',
         badgeClass: 'bg-emerald-50 text-emerald-800 border-emerald-200',
         title: 'หลังกริยาแท้ ใช้รูป Object',
-        summary: 'เมื่อเป็นกรรมที่ถูกกระทำ ให้ผันเป็น me, you, us, them, him, her, it',
+        summary: 'อยู่หลังกริยา "send" เป็นกรรมที่ถูกกระทำ ให้ผันเป็น me, you, us, them, him, her, it',
         formula: 'Verb + [Object Pronoun]',
         examples: [['We called her yesterday.', 'เราโทรหาเธอเมื่อวาน']],
       },
       {
         id: 'lv2-prep',
-        badge: 'Preposition หลังบุพบท',
+        word: 'them',
+        badge: 'Preposition',
         badgeClass: 'bg-amber-50 text-amber-800 border-amber-200',
         title: 'หลังบุพบท (to, for, with, by) ใช้รูป Object เสมอ',
-        summary: 'เจอ preposition นำหน้าช่องว่าง ให้ตัดรูปประธานทิ้งทันที',
+        summary: 'อยู่หลัง "to" — เจอ preposition นำหน้าช่องว่าง ให้ตัดรูปประธานทิ้งทันที',
         formula: 'Preposition + [Object Pronoun]',
         examples: [['This gift is for us.', 'ของขวัญนี้สำหรับพวกเรา']],
       },
@@ -166,7 +170,7 @@ export const PRONOUN_EXAMPLES: PronounExampleLevel[] = [
   },
   {
     level: 3,
-    label: 'Lv.3 แสดงความเป็นเจ้าของ',
+    label: 'Lv.3',
     focus: 'Possessive Adj vs Possessive Pronoun',
     tokens: [
       { text: 'My', role: 'possAdj', popupId: 'lv3-possAdj' },
@@ -177,19 +181,21 @@ export const PRONOUN_EXAMPLES: PronounExampleLevel[] = [
     items: [
       {
         id: 'lv3-possAdj',
-        badge: 'Possessive Adj หน้าคำนาม',
+        word: 'My',
+        badge: 'Possessive Adj',
         badgeClass: 'bg-indigo-50 text-indigo-800 border-indigo-200',
         title: 'มีคำนามตามหลัง ใช้ Possessive Adj',
-        summary: 'ทำหน้าที่เหมือนคำนำหน้านาม (my, your, our, their, his, her, its) ต้องตามด้วย Noun เสมอ',
+        summary: 'วางหน้าคำนาม "report" — ทำหน้าที่เหมือนคำนำหน้านาม (my, your, our, their, his, her, its) ต้องตามด้วย Noun เสมอ',
         formula: '[Possessive Adj] + Noun',
         examples: [['Its battery is full.', 'แบตเตอรี่ของมันเต็มแล้ว']],
       },
       {
         id: 'lv3-possPron',
-        badge: 'Possessive Pron ยืนเดี่ยว',
+        word: 'yours',
+        badge: 'Possessive Pron',
         badgeClass: 'bg-fuchsia-50 text-fuchsia-800 border-fuchsia-200',
         title: 'ไม่มีคำนามตาม ใช้ Possessive Pronoun',
-        summary: 'ยืนเดี่ยวแทน [Possessive Adj + Noun] เช่น yours = your report',
+        summary: 'ยืนเดี่ยวแทน [Possessive Adj + Noun] ในประโยคนี้ yours = your report',
         formula: 'Verb / Prep + [Possessive Pron] (ห้ามมี Noun ตาม)',
         examples: [['The final decision is theirs.', 'การตัดสินใจสุดท้ายเป็นของพวกเขา']],
       },
@@ -197,7 +203,7 @@ export const PRONOUN_EXAMPLES: PronounExampleLevel[] = [
   },
   {
     level: 4,
-    label: 'Lv.4 สะท้อน & เน้นย้ำ',
+    label: 'Lv.4',
     focus: 'Reflexive & Intensive Pronoun',
     tokens: [
       { text: 'The manager' },
@@ -209,6 +215,7 @@ export const PRONOUN_EXAMPLES: PronounExampleLevel[] = [
     items: [
       {
         id: 'lv4-reflex',
+        word: 'herself',
         badge: 'Reflexive / Intensive',
         badgeClass: 'bg-cyan-50 text-cyan-800 border-cyan-200',
         title: 'ลงท้าย -self / -selves เพื่อเน้นย้ำ',
@@ -218,10 +225,11 @@ export const PRONOUN_EXAMPLES: PronounExampleLevel[] = [
       },
       {
         id: 'lv4-obj',
-        badge: 'Object กรรม',
+        word: 'it',
+        badge: 'Object (O)',
         badgeClass: 'bg-emerald-50 text-emerald-800 border-emerald-200',
         title: 'กรรมตรงของประโยค',
-        summary: 'แทนสิ่งของที่ถูกกล่าวถึงมาก่อนหน้า (it)',
+        summary: 'วางหลังกริยา "checked" แทนสิ่งของที่ถูกกล่าวถึงมาก่อนหน้า',
         formula: 'Verb + [Object Pronoun]',
         examples: [['Please review it carefully.', 'กรุณาตรวจสอบมันอย่างละเอียด']],
       },
@@ -229,7 +237,7 @@ export const PRONOUN_EXAMPLES: PronounExampleLevel[] = [
   },
   {
     level: 5,
-    label: 'Lv.5 ประโยคซับซ้อน (TOEIC)',
+    label: 'Lv.5',
     focus: 'Relative + Reciprocal Pronoun',
     tokens: [
       { text: 'The team' },
@@ -241,15 +249,17 @@ export const PRONOUN_EXAMPLES: PronounExampleLevel[] = [
     items: [
       {
         id: 'lv5-whose',
+        word: 'whose',
         badge: 'Relative (แสดงเจ้าของ)',
         badgeClass: 'bg-indigo-50 text-indigo-800 border-indigo-200',
         title: 'whose + Noun เพื่อเชื่อมความเป็นเจ้าของ',
-        summary: 'ใช้แทนคำนามด้านหน้าเมื่อช่องว่างตามด้วยคำนามที่ถูกครอบครอง',
+        summary: 'วางหน้าคำนาม "draft" ใช้แทนคำนามด้านหน้าเมื่อช่องว่างตามด้วยคำนามที่ถูกครอบครอง',
         formula: 'Noun + [whose] + Noun + Verb',
         examples: [['a client whose order arrived late', 'ลูกค้าที่ออเดอร์มาถึงช้า']],
       },
       {
         id: 'lv5-eachother',
+        word: 'each other',
         badge: 'Reciprocal (ต่างตอบแทน)',
         badgeClass: 'bg-emerald-50 text-emerald-800 border-emerald-200',
         title: 'each other / one another',
