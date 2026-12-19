@@ -25,7 +25,10 @@ const ROLE_PILL_MAP: Record<PronounRoleId, string> = PRONOUN_LEGEND.reduce(
 
 export function PronounPositionGuide() {
   const [lv, setLv] = useState(0);
-  const [activePopup, setActivePopup] = useState<PronounPopupInfo | null>(null);
+  const [activePopup, setActivePopup] = useState<PronounPopupInfo | null>(
+    PRONOUN_EXAMPLES[0].items[0] ?? null
+  );
+  const [showExplain, setShowExplain] = useState(true);
   const [activeTip, setActiveTip] = useState<PronounTypeCard | null>(null);
   const [trapTab, setTrapTab] = useState<PronounTrapTabId>('its-vs-its');
 
@@ -37,33 +40,40 @@ export function PronounPositionGuide() {
   const handleOpenPopup = (popupId?: string) => {
     if (!popupId) return;
     const found = cur.items.find((i) => i.id === popupId);
-    if (found) setActivePopup(found);
+    if (found) {
+      setActivePopup(found);
+      setShowExplain(true);
+    }
   };
 
   return (
     <div className="space-y-6">
       {/* Section 1: โครงสร้าง S + V + O, Legend, ตัวอย่าง 5 เลเวล และตารางผัน 5 รูป */}
       <section className="bg-white rounded-2xl border border-stone-200 p-4 sm:p-6 space-y-5 shadow-sm">
-        <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="space-y-3">
           <div>
-            <h2 className="text-base sm:text-lg font-bold text-stone-800">
-              ตำแหน่งของ Pronoun (5 เลเวล)
+            <h2 className="text-lg sm:text-xl font-extrabold text-stone-900">
+              ตำแหน่งของ Pronoun
             </h2>
             <p className="text-xs sm:text-sm text-stone-500">
               คลิกที่คำไฮไลต์สีในประโยคเพื่อดูสูตรและเหตุผล · เทียบตำแหน่งจากโครงสร้างหลัก
             </p>
           </div>
 
-          <div className="inline-flex flex-wrap items-center gap-1.5 text-xs font-bold">
-            <span className="px-2.5 py-1 rounded-lg bg-blue-50 text-blue-800 border border-blue-200">
+          {/* แถบโครงสร้าง S + V + O เด่นชัดเหมือนหน้า Noun */}
+          <div className="flex flex-wrap items-center gap-2 sm:gap-2.5 pt-1">
+            <span className="text-xs sm:text-sm font-bold text-stone-600">
+              โครงสร้าง
+            </span>
+            <span className="px-3.5 py-1.5 rounded-xl bg-blue-100/80 text-blue-900 border border-blue-200 text-sm sm:text-base font-extrabold">
               S : Subject
             </span>
-            <span className="text-stone-400">+</span>
-            <span className="px-2.5 py-1 rounded-lg bg-stone-100 text-stone-700 border border-stone-200">
+            <span className="text-stone-400 font-bold text-base">+</span>
+            <span className="px-3.5 py-1.5 rounded-xl bg-stone-100 text-stone-800 border border-stone-200 text-sm sm:text-base font-extrabold">
               V : Verb
             </span>
-            <span className="text-stone-400">+</span>
-            <span className="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200">
+            <span className="text-stone-400 font-bold text-base">+</span>
+            <span className="px-3.5 py-1.5 rounded-xl bg-emerald-100/80 text-emerald-900 border border-emerald-200 text-sm sm:text-base font-extrabold">
               O : Object
             </span>
           </div>
@@ -83,36 +93,49 @@ export function PronounPositionGuide() {
           ))}
         </div>
 
-        {/* ตัวเลือก 5 เลเวล */}
-        <div className="flex flex-wrap gap-2">
-          {PRONOUN_EXAMPLES.map((ex, idx) => {
-            const isSelected = idx === lv;
-            return (
-              <button
-                key={ex.level}
-                type="button"
-                onClick={() => {
-                  setLv(idx);
-                  setActivePopup(null);
-                }}
-                className={`px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold border transition-colors ${
-                  isSelected
-                    ? 'bg-stone-900 text-white border-stone-900'
-                    : 'bg-stone-50 text-stone-700 border-stone-200 hover:bg-stone-100'
-                }`}
-              >
-                {ex.label}
-              </button>
-            );
-          })}
+        {/* แถวปุ่ม Lv.1 - Lv.5 + ปุ่มซ่อน/แสดงคำอธิบาย */}
+        <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-stone-100">
+          <div className="flex flex-wrap items-center gap-1.5">
+            {PRONOUN_EXAMPLES.map((ex, idx) => {
+              const isSelected = idx === lv;
+              return (
+                <button
+                  key={ex.level}
+                  type="button"
+                  onClick={() => {
+                    setLv(idx);
+                    setActivePopup(ex.items[0] ?? null);
+                    setShowExplain(true);
+                  }}
+                  className={`px-3 py-1 rounded-full text-xs font-bold border transition-colors ${
+                    isSelected
+                      ? 'bg-stone-900 text-white border-stone-900'
+                      : 'bg-stone-50 text-stone-700 border-stone-200 hover:bg-stone-100'
+                  }`}
+                >
+                  {ex.label}
+                </button>
+              );
+            })}
+            <span className="text-xs text-stone-500 ml-1">{cur.focus}</span>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => {
+              if (!showExplain && !activePopup && cur.items[0]) {
+                setActivePopup(cur.items[0]);
+              }
+              setShowExplain((prev) => !prev);
+            }}
+            className="text-xs font-bold text-amber-800 underline underline-offset-2 hover:text-amber-900"
+          >
+            {showExplain ? 'ซ่อนคำอธิบาย' : 'แสดงคำอธิบาย'}
+          </button>
         </div>
 
         {/* กล่องประโยคตัวอย่าง */}
         <div className="rounded-2xl bg-stone-50 border border-stone-200 p-4 sm:p-5 space-y-2.5">
-          <div className="text-xs font-bold text-stone-500">
-            โฟกัส: <span className="text-stone-800">{cur.focus}</span>
-          </div>
-
           <div className="flex flex-wrap items-center gap-2 text-lg sm:text-xl font-semibold text-stone-900">
             {cur.tokens.map((tok, idx) =>
               tok.role ? (
@@ -130,11 +153,59 @@ export function PronounPositionGuide() {
             )}
           </div>
 
-          <p className="text-sm text-stone-600">แปล: {cur.thai}</p>
+          <p className="text-sm text-stone-600">คำแปล: {cur.thai}</p>
         </div>
 
-        {/* ตารางผัน 5 รูปหลัก */}
-        <div className="space-y-2">
+        {/* กล่องคำอธิบายแบบ Inline (ซ่อนได้เหมือนหน้า Noun) */}
+        {showExplain && activePopup && (
+          <div className="rounded-2xl bg-white border border-stone-200 p-4 space-y-2.5 shadow-sm">
+            <div className="flex items-start justify-between gap-3">
+              <div className="flex flex-wrap items-center gap-2">
+                <span
+                  className={`inline-block px-2.5 py-0.5 rounded-full text-xs font-bold border ${activePopup.badgeClass}`}
+                >
+                  {activePopup.badge}
+                </span>
+                <span className="text-sm sm:text-base font-extrabold text-stone-900">
+                  {activePopup.word}
+                </span>
+              </div>
+              <button
+                type="button"
+                onClick={() => setShowExplain(false)}
+                aria-label="ซ่อนคำอธิบาย"
+                className="w-7 h-7 rounded-full hover:bg-stone-100 text-stone-500 font-bold flex items-center justify-center shrink-0"
+              >
+                ✕
+              </button>
+            </div>
+
+            <p className="text-sm text-stone-700 leading-relaxed">
+              {activePopup.summary}
+            </p>
+
+            <div className="rounded-xl bg-stone-50 border border-stone-200 px-3 py-2 text-xs font-bold text-stone-700">
+              สูตร: {activePopup.formula}
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              {activePopup.examples.map(([en, th]) => (
+                <div
+                  key={en}
+                  className="rounded-xl bg-stone-50 border border-stone-200 px-3 py-2 space-y-0.5"
+                >
+                  <div className="text-xs sm:text-sm font-bold text-stone-900">
+                    {en}
+                  </div>
+                  <div className="text-xs text-stone-600">{th}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* ตารางผัน 5 รูปหลัก (สลับสี 2 โทน อ่านง่ายไม่ลายตา) */}
+        <div className="space-y-2 pt-2">
           <h3 className="text-xs sm:text-sm font-bold text-stone-700">
             ตารางผัน 5 รูปหลัก (เทียบแถวเดียว)
           </h3>
@@ -154,11 +225,13 @@ export function PronounPositionGuide() {
                   <th className="py-2.5 px-3 font-bold text-cyan-800">Reflexive</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-stone-100">
-                {PRONOUN_FORM_TABLE.map((row) => (
+              <tbody className="divide-y divide-stone-200/60">
+                {PRONOUN_FORM_TABLE.map((row, idx) => (
                   <tr
                     key={row.person}
-                    className="hover:bg-stone-50/80 transition-colors"
+                    className={`${
+                      idx % 2 === 0 ? 'bg-white' : 'bg-stone-100/70'
+                    } hover:bg-amber-50/50 transition-colors`}
                   >
                     <td className="py-2.5 px-3 font-medium text-stone-600">
                       {row.person}
@@ -186,11 +259,11 @@ export function PronounPositionGuide() {
         </div>
       </section>
 
-      {/* Section 2: การ์ด 9 หมวด */}
+      {/* Section 2: การ์ดประเภทของ Pronoun */}
       <section className="bg-white rounded-2xl border border-stone-200 p-4 sm:p-6 space-y-4 shadow-sm">
         <div>
-          <h2 className="text-base sm:text-lg font-bold text-stone-800">
-            ประเภทของ Pronoun (9 หมวด)
+          <h2 className="text-lg sm:text-2xl font-extrabold text-stone-900">
+            ประเภทของ Pronoun
           </h2>
           <p className="text-xs sm:text-sm text-stone-500">
             กดที่ปุ่มเทคนิคในการ์ดที่มีจุดหลอกเพื่อเปิดป๊อปอัปการ์ดสรุปแบบอ่านไว
@@ -368,74 +441,7 @@ export function PronounPositionGuide() {
         </div>
       </section>
 
-      {/* Modal 1: คำอธิบายตำแหน่งจาก Section 1 */}
-      {activePopup && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-stone-950/45 backdrop-blur-[2px] p-4"
-          onClick={() => setActivePopup(null)}
-        >
-          <div
-            className="w-full max-w-lg max-h-[85vh] overflow-y-auto rounded-3xl bg-white border border-stone-200 shadow-2xl p-5 sm:p-6 space-y-4"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="flex items-start justify-between gap-3 border-b border-stone-100 pb-3.5">
-              <div className="space-y-1.5">
-                <span
-                  className={`inline-block px-2.5 py-0.5 rounded-full text-xs font-bold border ${activePopup.badgeClass}`}
-                >
-                  {activePopup.badge}
-                </span>
-                <h3 className="text-lg font-bold text-stone-900">
-                  {activePopup.title}
-                </h3>
-              </div>
-              <button
-                type="button"
-                onClick={() => setActivePopup(null)}
-                aria-label="ปิดหน้าต่าง"
-                className="w-9 h-9 rounded-full bg-stone-100 hover:bg-stone-200 text-stone-600 font-bold flex items-center justify-center shrink-0"
-              >
-                ✕
-              </button>
-            </div>
-
-            <div className="rounded-xl bg-stone-50 border border-stone-200 px-3.5 py-2.5 text-xs sm:text-sm font-bold text-stone-800">
-              สูตร: {activePopup.formula}
-            </div>
-
-            <p className="text-sm text-stone-600 leading-relaxed">
-              {activePopup.summary}
-            </p>
-
-            <div className="grid grid-cols-1 gap-2">
-              {activePopup.examples.map(([en, th]) => (
-                <div
-                  key={en}
-                  className="rounded-2xl bg-stone-50 border border-stone-200 px-3.5 py-2.5 space-y-0.5"
-                >
-                  <div className="text-sm font-bold text-stone-900">{en}</div>
-                  <div className="text-xs text-stone-600">{th}</div>
-                </div>
-              ))}
-            </div>
-
-            <div className="flex items-center justify-between pt-2 border-t border-stone-100">
-              <span className="text-xs text-stone-400">
-                แตะพื้นที่ว่างด้านนอกเพื่อปิด
-              </span>
-              <button
-                type="button"
-                onClick={() => setActivePopup(null)}
-                className="px-5 py-2 rounded-xl text-sm font-bold bg-[#2e1065] hover:bg-[#3b1582] text-white transition-colors"
-              >
-                เข้าใจแล้ว
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* Modal 2: การ์ดสรุปจุดหลอกจาก Section 2 */}
+      {/* Modal: การ์ดสรุปจุดหลอกจาก Section 2 */}
       {activeTip && (
         <div
           className="fixed inset-0 z-50 flex items-center justify-center bg-stone-950/45 backdrop-blur-[2px] p-4"
