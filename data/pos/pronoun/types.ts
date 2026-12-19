@@ -48,20 +48,28 @@ export const PRONOUN_TYPE_CARDS: PronounTypeCard[] = [
     badgeClass: 'bg-blue-50 text-blue-800 border-blue-200',
     tipLabel: 'จุดหลอก Subject vs Object',
     tipTitle: 'เช็กตำแหน่งก่อนผันรูป',
-    tipCards: [
+tipCards: [
       {
         label: 'หน้ากริยาแท้ (Subject)',
         detail: 'ใช้ I, we, they, he, she, it, you',
-        examples: [['She approved the budget.', 'เธออนุมัติงบประมาณ']],
+        examples: [
+          ['She approved the budget.', 'เธออนุมัติงบประมาณ'],
+          ['They will attend the meeting tomorrow.', 'พวกเขาจะเข้าร่วมประชุมพรุ่งนี้'],
+          ['We submitted the report on time.', 'พวกเราส่งรายงานตรงเวลา'],
+        ],
       },
       {
         label: 'หลังกริยา / บุพบท (Object)',
         detail: 'ใช้ me, us, them, him, her, it, you',
-        examples: [['Please send it to them.', 'กรุณาส่งให้พวกเขา']],
+        examples: [
+          ['Please send it to them.', 'กรุณาส่งให้พวกเขา'],
+          ['The manager invited us to the conference.', 'ผู้จัดการเชิญพวกเราไปงานประชุม'],
+          ['I spoke with him about the contract.', 'ฉันคุยกับเขาเรื่องสัญญาแล้ว'],
+        ],
       },
     ],
   },
-  {
+ {
     id: 'possessive',
     en: 'Possessive Pronouns & Adj.',
     th: 'แสดงความเป็นเจ้าของ',
@@ -84,12 +92,20 @@ export const PRONOUN_TYPE_CARDS: PronounTypeCard[] = [
       {
         label: 'Possessive Adj. + Noun',
         detail: 'ต้องมีคำนามตามเสมอ (รวม its)',
-        examples: [['my report', 'รายงานของฉัน']],
+        examples: [
+          ['my report', 'รายงานของฉัน'],
+          ['our schedule has been updated.', 'ตารางเวลาของเราได้รับการอัปเดตแล้ว'],
+          ['The company updated its privacy policy.', 'บริษัทอัปเดตนโยบายความเป็นส่วนตัวแล้ว'],
+        ],
       },
       {
         label: 'Possessive Pronoun',
         detail: 'ยืนเดี่ยว ห้ามมีคำนามตาม',
-        examples: [['This draft is mine.', 'ฉบับร่างนี้เป็นของฉัน']],
+        examples: [
+          ['This draft is mine.', 'ฉบับร่างนี้เป็นของฉัน'],
+          ['Their budget is approved, and ours is next.', 'งบของพวกเขาอนุมัติแล้ว ส่วนของเราเป็นคิวถัดไป'],
+          ['Is this notebook yours or hers?', 'สมุดเล่มนี้เป็นของคุณหรือของเธอ'],
+        ],
       },
     ],
   },
@@ -116,12 +132,20 @@ export const PRONOUN_TYPE_CARDS: PronounTypeCard[] = [
       {
         label: 'by oneself',
         detail: 'ด้วยตัวเอง / ตามลำพัง',
-        examples: [['She built it by herself.', 'เธอสร้างมันด้วยตัวเอง']],
+        examples: [
+          ['She built it by herself.', 'เธอสร้างมันด้วยตัวเอง'],
+          ['He completed the onboarding by himself.', 'เขาเรียนรู้งานเริ่มต้นได้ด้วยตัวเอง'],
+          ['They managed the booth by themselves.', 'พวกเขาดูแลบูธกันเองตามลำพัง'],
+        ],
       },
       {
         label: 'Intensive (เน้นย้ำ)',
         detail: 'วางหลังประธานหรือท้ายประโยค',
-        examples: [['The CEO herself signed.', 'ซีอีโอลงนามด้วยตนเอง']],
+        examples: [
+          ['The CEO herself signed.', 'ซีอีโอลงนามด้วยตนเอง'],
+          ['I will confirm the schedule myself.', 'ฉันจะยืนยันตารางเวลาด้วยตัวเอง'],
+          ['The director herself reviewed the final draft.', 'ผู้อำนวยการตรวจร่างสุดท้ายด้วยตนเอง'],
+        ],
       },
     ],
   },
@@ -149,15 +173,17 @@ export const PRONOUN_TYPE_CARDS: PronounTypeCard[] = [
     badgeClass: 'bg-emerald-50 text-emerald-800 border-emerald-200',
     tipLabel: 'สูตรผสม 12 คำ & กริยาเอกพจน์',
     tipTitle: 'คำหน้า × คำท้าย (4 × 3 = 12 คำ)',
-    tipCards: [
+   tipCards: [
       {
         label: 'กฎกริยา',
         detail:
           'ทั้ง 12 คำถือเป็นเอกพจน์ ใช้กริยาเอกพจน์เสมอ (no one เขียนแยกสองคำ)',
         examples: [
           ['Everyone is ready.', 'ทุกคนพร้อมแล้ว'],
+          ['Everybody has received the calendar invite.', 'ทุกคนได้รับคำเชิญในปฏิทินแล้ว'],
           ['Someone has left a key on the desk.', 'มีบางคนลืมกุญแจไว้บนโต๊ะ'],
           ['Is anyone available for a quick call?', 'มีใครว่างคุยสายสั้น ๆ ไหม'],
+          ['No one was absent from yesterday’s briefing.', 'ไม่มีใครขาดการบรีฟเมื่อวาน'],
           ['Nothing changes without approval.', 'ไม่มีอะไรเปลี่ยนแปลงหากไม่ได้รับอนุมัติ'],
         ],
       },
@@ -182,15 +208,22 @@ export const PRONOUN_TYPE_CARDS: PronounTypeCard[] = [
       {
         label: 'that of',
         detail: 'แทนคำนามเอกพจน์หรือนับไม่ได้',
-        examples: [['Our cost is lower than that of rivals.', 'ต้นทุนเราต่ำกว่าคู่แข่ง']],
+        examples: [
+          ['Our cost is lower than that of rivals.', 'ต้นทุนเราต่ำกว่าคู่แข่ง'],
+          ['The quality of this batch matches that of the pilot run.', 'คุณภาพล็อตนี้เทียบเท่ากับรอบทดลอง'],
+          ['Demand in Vientiane exceeded that of last quarter.', 'ความต้องการในเวียงจันทน์สูงกว่าไตรมาสก่อน'],
+        ],
       },
       {
         label: 'those of',
         detail: 'แทนคำนามพหูพจน์',
-        examples: [['Sales beat those of last year.', 'ยอดขายชนะปีที่แล้ว']],
+        examples: [
+          ['Sales beat those of last year.', 'ยอดขายชนะปีที่แล้ว'],
+          ['Our test results are better than those of older formulas.', 'ผลทดสอบของเราดีกว่าสูตรรุ่นก่อน'],
+          ['Shipping fees here are lower than those of neighboring hubs.', 'ค่าส่งที่นี่ถูกกว่าศูนย์กระจายสินค้าใกล้เคียง'],
+        ],
       },
     ],
-  },
   {
     id: 'relative',
     en: 'Relative Pronouns',
@@ -207,17 +240,43 @@ export const PRONOUN_TYPE_CARDS: PronounTypeCard[] = [
     ],
     badgeClass: 'bg-cyan-50 text-cyan-800 border-cyan-200',
     tipLabel: 'เช็กหลังช่องว่าง',
-    tipTitle: 'who vs whom vs whose',
+    tipTitle: 'who vs whom vs which vs whose',
     tipCards: [
       {
-        label: 'ตามด้วยกริยา',
-        detail: 'เลือก who / that',
-        examples: [['the engineer who leads QC', 'วิศวกรผู้คุม QC']],
+        label: 'ตามด้วยกริยา (คน)',
+        detail: 'เลือก who / that ทำหน้าที่ประธานของอนุประโยค',
+        examples: [
+          ['the engineer who leads QC', 'วิศวกรผู้คุม QC'],
+          ['the manager who approved the budget', 'ผู้จัดการที่อนุมัติงบประมาณ'],
+          ['staff that work on Saturdays', 'พนักงานที่ทำงานวันเสาร์'],
+        ],
+      },
+      {
+        label: 'ตามด้วยประธาน + กริยา หรือหลังบุพบท (คน)',
+        detail: 'เลือก whom เมื่อเป็นกรรม หรือวางหลัง preposition เช่น to / with / for',
+        examples: [
+          ['the vendor whom we met yesterday', 'ซัพพลายเออร์ที่เราพบเมื่อวาน'],
+          ['the client with whom we signed', 'ลูกค้าที่เราเซ็นสัญญาด้วย'],
+          ['anyone whom the client selects', 'ใครก็ตามที่ลูกค้าคัดเลือก'],
+        ],
       },
       {
         label: 'ตามด้วยนามที่ถูกครอบครอง',
-        detail: 'เลือก whose',
-        examples: [['a client whose contract ends', 'ลูกค้าที่สัญญาจะหมด']],
+        detail: 'เลือก whose แสดงความเป็นเจ้าของ (ใช้ได้ทั้งคนและองค์กร)',
+        examples: [
+          ['a client whose contract ends', 'ลูกค้าที่สัญญาจะหมด'],
+          ['a supplier whose price rose', 'ผู้ขายที่ราคาปรับขึ้น'],
+          ['the lab whose report is pending', 'ห้องแล็บที่รายงานยังรอผล'],
+        ],
+      },
+      {
+        label: 'ขยายสิ่งของ / สัตว์ / เงื่อนไข',
+        detail: 'เลือก which (หรือ that ในอนุประโยคจำกัดความ) เมื่อหน้าช่องว่างเป็นสิ่งของ',
+        examples: [
+          ['the formula which passed stability tests', 'สูตรที่ผ่านการทดสอบความคงตัว'],
+          ['reports which need revision', 'รายงานที่ต้องแก้ไข'],
+          ['the batch that arrived this morning', 'ล็อตที่เข้ามาเช้านี้'],
+        ],
       },
     ],
   },
@@ -234,6 +293,28 @@ export const PRONOUN_TYPE_CARDS: PronounTypeCard[] = [
       ['Which', 'อันไหน (จากตัวเลือกที่มีอยู่)'],
     ],
     badgeClass: 'bg-rose-50 text-rose-800 border-rose-200',
+    tipLabel: 'ตัวอย่างการใช้ถามจริง',
+    tipTitle: 'Who / Whom / Whose / What / Which',
+    tipCards: [
+      {
+        label: 'ถามหาคน & ความเป็นเจ้าของ',
+        detail: 'Who (ประธาน) · Whom (กรรม / หลังบุพบท) · Whose (ของใคร)',
+        examples: [
+          ['Who is leading the morning meeting?', 'ใครเป็นคนนำประชุมตอนเช้า'],
+          ['To whom should I send the invoice?', 'ฉันควรส่งใบแจ้งหนี้ไปให้ใคร'],
+          ['Whose laptop is on the conference table?', 'โน้ตบุ๊กของใครอยู่บนโต๊ะประชุม'],
+        ],
+      },
+      {
+        label: 'ถามหาสิ่งของ & ตัวเลือก',
+        detail: 'What (ไม่จำกัดตัวเลือก) · Which (มีตัวเลือกจำกัดให้เลือก)',
+        examples: [
+          ['What happened to the delivery?', 'เกิดอะไรขึ้นกับการจัดส่ง'],
+          ['Which proposal did the board approve?', 'บอร์ดอนุมัติข้อเสนอฉบับไหน'],
+          ['Which of these seats do you prefer?', 'คุณชอบที่นั่งไหนในบรรดาที่นั่งเหล่านี้'],
+        ],
+      },
+    ],
   },
   {
     id: 'reciprocal',
@@ -245,17 +326,28 @@ export const PRONOUN_TYPE_CARDS: PronounTypeCard[] = [
       ['one another', 'ซึ่งกันและกัน (ทางการ / กลุ่มใหญ่)'],
     ],
     badgeClass: 'bg-teal-50 text-teal-800 border-teal-200',
-    tipLabel: 'รูปแสดงเจ้าของ',
+    tipLabel: 'รูปแสดงเจ้าของ & ตัวอย่าง',
     tipTitle: 'เติม apostrophe ให้ถูกที่',
     tipCards: [
       {
-        label: 'Possessive',
-        detail: 'each other’s / one another’s',
-        examples: [['They check each other’s drafts.', 'พวกเขาสลับตรวจร่างกัน']],
+        label: 'ใช้ตามหลังกริยา / บุพบท',
+        detail: 'each other (2 คนหรือทั่วไป) · one another (ทางการ / กลุ่มใหญ่)',
+        examples: [
+          ['The two managers email each other daily.', 'ผู้จัดการทั้งสองส่งอีเมลหากันทุกวัน'],
+          ['Team members always support one another.', 'สมาชิกในทีมคอยสนับสนุนซึ่งกันและกันเสมอ'],
+        ],
+      },
+      {
+        label: 'Possessive (แสดงความเป็นเจ้าของ)',
+        detail: 'เติม ’s ท้ายคำว่า other / another เท่านั้น (each other’s / one another’s)',
+        examples: [
+          ['They check each other’s drafts.', 'พวกเขาสลับตรวจร่างงานกัน'],
+          ['We reviewed one another’s schedules before booking.', 'เราตรวจตารางเวลาของกันและกันก่อนจอง'],
+        ],
       },
     ],
   },
-  {
+ {
     id: 'distributive',
     en: 'Distributive Pronouns',
     th: 'แบ่งแยก',
@@ -271,14 +363,22 @@ export const PRONOUN_TYPE_CARDS: PronounTypeCard[] = [
     tipTitle: 'กฎของ each / either / neither',
     tipCards: [
       {
-        label: 'either / neither',
-        detail: 'ใช้กับ 2 สิ่ง และกริยาเอกพจน์',
-        examples: [['Neither option works.', 'ไม่เข้าท่าทั้งสองตัวเลือก']],
+        label: 'either / neither (ใช้กับ 2 สิ่ง)',
+        detail: 'ใช้กับตัวเลือก 2 สิ่ง/2 คน และตามด้วยกริยาเอกพจน์ (ถ้าตามด้วย of + นามพหูพจน์ กริยายังเอกพจน์)',
+        examples: [
+          ['Neither option works.', 'ไม่เข้าท่าทั้งสองตัวเลือก'],
+          ['Either of the two dates is fine.', 'วันไหนก็ได้ในสองวันนี้'],
+          ['Neither of the applicants has experience.', 'ผู้สมัครทั้งสองคนไม่มีประสบการณ์เลย'],
+        ],
       },
       {
-        label: 'each of + plural',
-        detail: 'นามพหูพจน์ แต่กริยามักเอกพจน์',
-        examples: [['Each of the boxes is sealed.', 'แต่ละกล่องถูกปิดผนึกแล้ว']],
+        label: 'each of + plural (กลุ่ม 2 ขึ้นไป)',
+        detail: 'หลัง of ต้องเป็นนามพหูพจน์เสมอ แต่กริยาหลักต้องเป็นเอกพจน์เพราะเน้นทีละหน่วย',
+        examples: [
+          ['Each of the boxes is sealed.', 'แต่ละกล่องถูกปิดผนึกแล้ว'],
+          ['Each of the employees receives a bonus.', 'พนักงานแต่ละคนได้รับโบนัส'],
+          ['Each of the reports needs a signature.', 'รายงานแต่ละฉบับต้องมีลายเซ็น'],
+        ],
       },
     ],
   },
