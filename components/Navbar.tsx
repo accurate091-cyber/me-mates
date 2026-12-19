@@ -7,6 +7,11 @@ import {
   type ThemeConfig,
   type ThemeId,
 } from '../themes';
+import {
+  audioService,
+  VOICE_LIST,
+  type VoiceId,
+} from '../services/audioService';
 
 export type ScreenMode =
   | 'home'
@@ -22,7 +27,7 @@ export type ScreenMode =
 
 export type FontSizeOption = 'sm' | 'md' | 'lg';
 
-type MenuSection = 'profile' | 'theme' | 'font' | null;
+type MenuSection = 'profile' | 'voice' | 'theme' | 'font' | null;
 
 interface ProgressStats {
   total: number;
@@ -83,6 +88,9 @@ export function Navbar({
   const [isGuideOpen, setIsGuideOpen] = useState(false);
   const [openSection, setOpenSection] = useState<MenuSection>('profile');
   const [draftName, setDraftName] = useState(username);
+  const [selectedVoice, setSelectedVoice] = useState<VoiceId>(() =>
+    audioService.getVoice()
+  );
   const [fontSize, setFontSize] = useState<FontSizeOption>(() => {
     if (typeof window === 'undefined') return 'md';
     const saved = localStorage.getItem(FONT_STORAGE_KEY) as FontSizeOption | null;
@@ -147,6 +155,11 @@ export function Navbar({
   const handleSaveName = () => {
     const trimmed = draftName.trim();
     onUsernameChange(trimmed || 'ผู้เรียน');
+  };
+
+  const handleSelectVoice = (voiceId: VoiceId) => {
+    setSelectedVoice(voiceId);
+    audioService.setVoice(voiceId);
   };
 
   const handleSelectGuide = (id: ScreenMode) => {
@@ -252,7 +265,7 @@ export function Navbar({
               }}
               className={`w-9 h-9 rounded-xl border flex flex-col items-center justify-center gap-1 transition-colors ${surfaceButton}`}
               aria-label="เปิดเมนู"
-              title="เมนูผู้ใช้ / ธีม / ขนาดตัวอักษร"
+              title="เมนูผู้ใช้ / เสียงอ่าน / ธีม / ขนาดตัวอักษร"
             >
               <span className={`w-4 h-0.5 rounded-full ${isDarkMode ? 'bg-[#2D2A24]' : 'bg-[#2D3142]'}`} />
               <span className={`w-4 h-0.5 rounded-full ${isDarkMode ? 'bg-[#2D2A24]' : 'bg-[#2D3142]'}`} />
@@ -315,7 +328,55 @@ export function Navbar({
                   )}
                 </div>
 
-                {/* 2. เมนูธีมสี */}
+                {/* 2. เมนูเสียงอ่าน */}
+                <div className={`border rounded-xl overflow-hidden ${dividerColor}`}>
+                  <button
+                    type="button"
+                    onClick={() => toggleSection('voice')}
+                    className={`w-full px-3 py-2 flex items-center justify-between text-xs font-semibold ${textPrimary} ${hoverItem}`}
+                  >
+                    <span>🔊 เสียงอ่าน</span>
+                    <span className={`text-[10px] ${textMuted}`}>
+                      {openSection === 'voice' ? '▲' : '▼'}
+                    </span>
+                  </button>
+
+                  {openSection === 'voice' && (
+                    <div className={`p-2.5 border-t ${surfaceSubtle}`}>
+                      <div className="grid grid-cols-2 gap-1.5">
+                        {VOICE_LIST.map((voice) => {
+                          const isActive = selectedVoice === voice.id;
+                          const accentLabel = voice.locale === 'en-GB' ? 'UK' : 'US';
+                          const genderLabel = voice.gender === 'female' ? 'หญิง' : 'ชาย';
+                          return (
+                            <button
+                              key={voice.id}
+                              type="button"
+                              onClick={() => handleSelectVoice(voice.id)}
+                              className={`px-2.5 py-2 rounded-lg border text-left transition-all flex flex-col gap-0.5 ${
+                                isActive
+                                  ? `${isDarkMode ? 'bg-[#3D362B] border-[#3D362B]' : 'bg-[#2D3142] border-[#2D3142]'} text-white font-bold shadow-sm`
+                                  : `${surfaceInput} hover:opacity-85`
+                              }`}
+                            >
+                              <div className="flex items-center justify-between">
+                                <span className="text-xs font-bold leading-none">
+                                  {voice.label}
+                                </span>
+                                {isActive && <span className="text-[10px]">✓</span>}
+                              </div>
+                              <span className="text-[10px] leading-none opacity-80">
+                                {accentLabel} · {genderLabel}
+                              </span>
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  )}
+                </div>
+
+                {/* 3. เมนูธีมสี */}
                 <div className={`border rounded-xl overflow-hidden ${dividerColor}`}>
                   <button
                     type="button"
@@ -371,7 +432,7 @@ export function Navbar({
                   )}
                 </div>
 
-                {/* 3. เมนูขนาดตัวอักษร */}
+                {/* 4. เมนูขนาดตัวอักษร */}
                 <div className={`border rounded-xl overflow-hidden ${dividerColor}`}>
                   <button
                     type="button"
