@@ -2,8 +2,6 @@ import React, { useState } from 'react';
 import { EXAMPLES, POPUP_BADGE, type PhrasePart, ROLES } from '../data/pos/noun/position';
 import { NOUN_TYPE_CARDS, type NounTypeCard } from '../data/pos/noun/types';
 import { NOUN_AFFIX_ITEMS, type NounAffixItem } from '../data/pos/noun/affixes';
-import { NOUN_TYPE_CARDS, type NounTypeCard } from '../data/pos/noun/types';
-import { NOUN_AFFIX_ITEMS, type NounAffixItem } from '../data/pos/noun/affixes';
 
 function ColoredPhrase({
   part,
@@ -264,42 +262,90 @@ export function NounPositionGuide() {
         </div>
       </section>
 
-      {/* Section 3: Prefix & Suffix ของคำนาม (ข้อมูลคงที่ + คลิกดูตัวอย่าง) */}
-      <section className="bg-white rounded-2xl border border-stone-200 p-4 sm:p-5 space-y-3 shadow-sm">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <h2 className="text-sm font-bold text-stone-800">Prefix &amp; Suffix ของคำนาม</h2>
-          <span className="text-[11px] text-stone-400">คลิกที่ตัว affix เพื่อดูตัวอย่างคำ</span>
+     {/* Section 3: Prefix & Suffix ของคำนาม (แท็บสลับ + จัดแถวตามกลุ่ม) */}
+      <section className="bg-white rounded-2xl border border-stone-200 p-4 sm:p-6 space-y-4 shadow-sm">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 className="text-base sm:text-lg font-bold text-stone-800">
+              Prefix &amp; Suffix ของคำนาม
+            </h2>
+            <p className="text-xs sm:text-sm text-stone-400">
+              Pre- เติมหน้าคำ · Suffix - เติมหลังคำ · คลิกที่แต่ละตัวเพื่อดูตัวอย่างคำและคำแปลไทย
+            </p>
+          </div>
+
+          <div className="inline-flex rounded-xl bg-stone-100 p-1 border border-stone-200">
+            <button
+              type="button"
+              onClick={() => setAffixTab('suffix')}
+              className={`px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-colors ${
+                affixTab === 'suffix'
+                  ? 'bg-rose-600 text-white shadow-sm'
+                  : 'text-stone-600 hover:text-stone-900'
+              }`}
+            >
+              Suffix - เติมหลังคำ
+            </button>
+            <button
+              type="button"
+              onClick={() => setAffixTab('prefix')}
+              className={`px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-colors ${
+                affixTab === 'prefix'
+                  ? 'bg-cyan-700 text-white shadow-sm'
+                  : 'text-stone-600 hover:text-stone-900'
+              }`}
+            >
+              Pre - เติมหน้าคำ
+            </button>
+          </div>
         </div>
 
-        <div className="flex flex-wrap gap-2">
-          {NOUN_AFFIX_ITEMS.map((item) => {
-            const isSelected = selectedAffix?.id === item.id;
-            return (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => setSelectedAffix(item)}
-                className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-semibold transition-colors ${
-                  isSelected
-                    ? 'bg-stone-900 text-white border-stone-900'
-                    : 'bg-stone-50 text-stone-800 border-stone-200 hover:bg-stone-100'
-                }`}
-              >
-                <span
-                  className={`text-[10px] px-1.5 py-0.5 rounded font-bold ${
-                    isSelected
-                      ? 'bg-white/20 text-white'
-                      : item.kind === 'prefix'
-                        ? 'bg-cyan-100 text-cyan-800'
-                        : 'bg-rose-100 text-rose-800'
-                  }`}
-                >
-                  {item.kind === 'prefix' ? 'Pre' : 'Suf'}
-                </span>
-                <strong>{item.token}</strong>
-              </button>
-            );
-          })}
+        <div className="space-y-4">
+          {Array.from(
+            new Set(
+              NOUN_AFFIX_ITEMS.filter((item) => item.kind === affixTab).map(
+                (item) => item.group
+              )
+            )
+          ).map((groupName) => (
+            <div key={groupName} className="space-y-2">
+              <h3 className="text-xs sm:text-sm font-bold text-stone-600">
+                {groupName}
+              </h3>
+              <div className="flex flex-wrap gap-2">
+                {NOUN_AFFIX_ITEMS.filter(
+                  (item) => item.kind === affixTab && item.group === groupName
+                ).map((item) => {
+                  const isSelected = selectedAffix?.id === item.id;
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      onClick={() => setSelectedAffix(item)}
+                      className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-sm font-semibold transition-colors ${
+                        isSelected
+                          ? 'bg-stone-900 text-white border-stone-900'
+                          : 'bg-stone-50 text-stone-800 border-stone-200 hover:bg-stone-100'
+                      }`}
+                    >
+                      <strong>{item.token}</strong>
+                      {item.toeicHighFreq && (
+                        <span
+                          className={`text-[10px] px-1.5 py-0.5 rounded-full font-bold ${
+                            isSelected
+                              ? 'bg-amber-400 text-stone-900'
+                              : 'bg-amber-100 text-amber-800'
+                          }`}
+                        >
+                          TOEIC
+                        </span>
+                      )}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          ))}
         </div>
       </section>
 
