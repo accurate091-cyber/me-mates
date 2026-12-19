@@ -206,7 +206,7 @@ export function NounPositionGuide() {
             ประเภทคำนาม (5 หมวดหลัก)
           </h2>
           <span className="text-xs sm:text-sm text-stone-400">
-            กดปุ่มข้อควรระวังเพื่อเปิดอ่านเพิ่มเติม
+            
           </span>
         </div>
 
