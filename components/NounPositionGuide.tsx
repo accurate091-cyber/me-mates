@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { EXAMPLES, POPUP_BADGE, type PhrasePart, ROLES } from '../data/pos/noun/position';
 import { NOUN_TYPE_CARDS, type NounTypeCard } from '../data/pos/noun/types';
 import { NOUN_AFFIX_ITEMS, type NounAffixItem } from '../data/pos/noun/affixes';
+import { NounRulesSection } from './pos/noun/NounRulesSection';
 
 function ColoredPhrase({
   part,
@@ -272,6 +273,9 @@ export function NounPositionGuide() {
         </div>
       </section>
 
+      <NounRulesSection />
+
+      {/* Section 3: Prefix & Suffix ของคำนาม (แท็บสลับ + จัดแถวตามกลุ่ม) */}
      {/* Section 3: Prefix & Suffix ของคำนาม (แท็บสลับ + จัดแถวตามกลุ่ม) */}
       <section className="bg-white rounded-2xl border border-stone-200 p-4 sm:p-6 space-y-4 shadow-sm">
         <div className="flex flex-wrap items-center justify-between gap-3">
