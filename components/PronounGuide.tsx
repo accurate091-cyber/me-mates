@@ -1,4 +1,8 @@
 import React, { useState } from 'react';
+import { PronounModal } from './pos/pronoun/PronounModal';
+import { PronounPositionSection } from './pos/pronoun/PronounPositionSection';
+import { PronounTrapsSection } from './pos/pronoun/PronounTrapsSection';
+import { PronounTypesSection } from './pos/pronoun/PronounTypesSection';
 import {
   PRONOUN_EXAMPLES,
   PRONOUN_FORM_TABLE,
