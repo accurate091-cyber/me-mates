@@ -1,29 +1,51 @@
 // services/audioService.ts
 export type AudioMode = 'auto' | 'azure' | 'browser';
+export type VoiceGender = 'female' | 'male';
 
 export interface SpeakOptions {
   rate?: number;
   pitch?: number;
   lang?: string;
   voice?: string;
+  gender?: VoiceGender;
 }
+
+const VOICE_STORAGE_KEY = 'me_mates_voice_gender';
+
+const AZURE_VOICES: Record<VoiceGender, string> = {
+  female: 'en-GB-AdaMultilingualNeural',
+  male: 'en-GB-OllieMultilingualNeural',
+};
 
 class AudioService {
   private static instance: AudioService;
   private currentSpeed: number = 1.0;
   private mode: AudioMode = 'auto';
+  private voiceGender: VoiceGender = 'female';
   private currentAudio: HTMLAudioElement | null = null;
   private currentUrl: string | null = null;
   private activeAbortController: AbortController | null = null;
   private playbackToken: number = 0;
 
-  private constructor() {}
+  private constructor() {
+    this.voiceGender = this.loadSavedGender();
+  }
 
   public static getInstance(): AudioService {
     if (!AudioService.instance) {
       AudioService.instance = new AudioService();
     }
     return AudioService.instance;
+  }
+
+  private loadSavedGender(): VoiceGender {
+    if (typeof window === 'undefined') return 'female';
+    try {
+      const saved = window.localStorage.getItem(VOICE_STORAGE_KEY);
+      return saved === 'male' ? 'male' : 'female';
+    } catch {
+      return 'female';
+    }
   }
 
   public setSpeed(rate: number): void {
@@ -36,6 +58,25 @@ class AudioService {
 
   public getMode(): AudioMode {
     return this.mode;
+  }
+
+  public setVoiceGender(gender: VoiceGender): void {
+    this.voiceGender = gender === 'male' ? 'male' : 'female';
+    if (typeof window !== 'undefined') {
+      try {
+        window.localStorage.setItem(VOICE_STORAGE_KEY, this.voiceGender);
+      } catch {
+        // ignore storage errors
+      }
+    }
+  }
+
+  public getVoiceGender(): VoiceGender {
+    return this.voiceGender;
+  }
+
+  public getAzureVoice(gender: VoiceGender = this.voiceGender): string {
+    return AZURE_VOICES[gender];
   }
 
   public unlock(): void {
@@ -88,7 +129,9 @@ class AudioService {
   private speakWithBrowserFallback(
     text: string,
     token: number,
-    options: Required<Pick<SpeakOptions, 'rate' | 'pitch' | 'lang'>>
+    options: Required<Pick<SpeakOptions, 'rate' | 'pitch' | 'lang'>> & {
+      gender: VoiceGender;
+    }
   ): Promise<void> {
     return new Promise((resolve) => {
       if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
@@ -106,9 +149,20 @@ class AudioService {
       utterance.pitch = options.pitch;
 
       const voices = window.speechSynthesis.getVoices();
+      const genderHints =
+        options.gender === 'male'
+          ? ['male', 'daniel', 'oliver', 'arthur', 'ryan', 'george']
+          : ['female', 'kate', 'serena', 'martha', 'sonia', 'libby'];
+
+      const ukVoices = voices.filter((v) => v.lang.toLowerCase().startsWith('en-gb'));
+      const matchedGender = ukVoices.find((v) =>
+        genderHints.some((hint) => v.name.toLowerCase().includes(hint))
+      );
       const preferred =
-        voices.find((v) => v.lang.toLowerCase() === options.lang.toLowerCase()) ||
+        matchedGender ||
+        ukVoices[0] ||
         voices.find((v) => v.lang.toLowerCase().startsWith('en'));
+
       if (preferred) {
         utterance.voice = preferred;
       }
@@ -133,12 +187,14 @@ class AudioService {
     const rate = options.rate ?? this.currentSpeed;
     const pitch = options.pitch ?? 1.0;
     const lang = options.lang ?? 'en-GB';
+    const gender = options.gender ?? this.voiceGender;
+    const selectedVoice = options.voice ?? AZURE_VOICES[gender];
 
     this.stop();
     const token = this.playbackToken;
 
     if (this.mode === 'browser') {
-      await this.speakWithBrowserFallback(trimmed, token, { rate, pitch, lang });
+      await this.speakWithBrowserFallback(trimmed, token, { rate, pitch, lang, gender });
       return;
     }
 
@@ -152,7 +208,7 @@ class AudioService {
         body: JSON.stringify({
           text: trimmed,
           rate,
-          voice: options.voice,
+          voice: selectedVoice,
         }),
         signal: controller.signal,
       });
@@ -193,7 +249,7 @@ class AudioService {
       if ((err as Error)?.name === 'AbortError') return;
       console.warn('Azure voice error:', err);
       if (this.mode === 'auto') {
-        await this.speakWithBrowserFallback(trimmed, token, { rate, pitch, lang });
+        await this.speakWithBrowserFallback(trimmed, token, { rate, pitch, lang, gender });
       }
     } finally {
       if (this.currentUrl) {
