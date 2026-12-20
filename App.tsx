@@ -162,6 +162,7 @@ export function App() {
         onThemeChange={setThemeId}
         username={username}
         onUsernameChange={setUsername}
+        avatarId={avatarId}
         stats={stats}
         onOpenProfile={() => setProfileOpen(true)}
       />
@@ -172,6 +173,8 @@ export function App() {
             username={username}
             words={words}
             stats={stats}
+            streak={checkIn.currentStreak}
+            pixieDust={checkIn.pixieDust}
             darkMode={darkMode}
             theme={theme}
             onNavigate={(screen) => setActiveScreen(screen)}
