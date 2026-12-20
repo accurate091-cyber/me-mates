@@ -15,6 +15,7 @@ import { FlashcardSection } from './components/views/FlashcardSection';
 import { GuideSection } from './components/views/GuideSection';
 import { HomeSection } from './components/views/HomeSection';
 import { DailyCheckInModal } from './src/components/DailyCheckInModal';
+import { ProfileModal } from './components/ProfileModal';
 
 function safeGetStorage(key: string): string | null {
   try {
@@ -61,6 +62,18 @@ export function App() {
 
   const [username, setUsername] = useState<string>(() => {
     return safeGetStorage('me-mates-username') || 'ผู้เรียน';
+  });
+  const [profileOpen, setProfileOpen] = useState(false);
+  const [avatarId, setAvatarId] = useState<string>(
+    () => safeGetStorage('me-mates-avatar') || 'cat'
+  );
+  const [isRegistered, setIsRegistered] = useState<boolean>(
+    () => safeGetStorage('me-mates-registered') === 'true'
+  );
+
+  useEffect(() => {
+    safeSetStorage('me-mates-username', username);
+  }, [username]);
   });
 
   useEffect(() => {
@@ -225,6 +238,22 @@ export function App() {
         error={checkIn.error}
         onClaim={checkIn.claimCheckIn}
         onClose={checkIn.closeModal}
+      />
+            <ProfileModal
+        isOpen={profileOpen}
+        username={username}
+        avatarId={avatarId}
+        isRegistered={isRegistered}
+        streak={checkIn.currentStreak}
+        pixieDust={0}
+        onSave={({ username: newName, avatarId: newAvatar }) => {
+          setUsername(newName);
+          setAvatarId(newAvatar);
+          setIsRegistered(true);
+          safeSetStorage('me-mates-avatar', newAvatar);
+          safeSetStorage('me-mates-registered', 'true');
+        }}
+        onClose={() => setProfileOpen(false)}
       />
     </div>
   );
