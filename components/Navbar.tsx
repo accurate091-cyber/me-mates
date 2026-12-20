@@ -18,6 +18,7 @@ export type ScreenMode =
   | 'vocab'
   | 'flashcard'
   | 'quiz'
+  | 'spelling'
   | 'ipa'
   | 'tense'
   | 'pos'
@@ -51,6 +52,7 @@ const MAIN_NAV_ITEMS: { id: Exclude<ScreenMode, 'home'>; label: string }[] = [
   { id: 'vocab', label: 'คลังคำ' },
   { id: 'flashcard', label: 'แฟลชการ์ด' },
   { id: 'quiz', label: 'เกม' },
+  { id: 'spelling', label: 'สะกดคำ' },
 ];
 
 const GUIDE_IDS: ScreenMode[] = [
