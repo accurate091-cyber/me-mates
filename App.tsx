@@ -74,7 +74,6 @@ export function App() {
   useEffect(() => {
     safeSetStorage('me-mates-username', username);
   }, [username]);
-  });
 
   useEffect(() => {
     safeSetStorage('me-mates-username', username);
