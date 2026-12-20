@@ -46,14 +46,18 @@ const FALLBACK_WORDS: HomeWordItem[] = [
   },
 ];
 
-function getDailyIndex(length: number, offset: number): number {
+function getDailyIndex(length: number): number {
   if (length <= 0) return 0;
   const now = new Date();
-  const daySeed =
-    now.getFullYear() * 1000 +
-    (now.getMonth() + 1) * 37 +
-    now.getDate();
-  return (daySeed + offset) % length;
+  const dateKey = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(
+    now.getDate()
+  ).padStart(2, '0')}`;
+
+  let hash = 0;
+  for (let i = 0; i < dateKey.length; i++) {
+    hash = (hash * 31 + dateKey.charCodeAt(i)) >>> 0;
+  }
+  return hash % length;
 }
 
 export function WordOfDayCard({
@@ -62,13 +66,25 @@ export function WordOfDayCard({
   theme,
   onOpenVocab,
 }: WordOfDayCardProps) {
-  const [shuffleOffset, setShuffleOffset] = useState(0);
-
   const pool = words.length > 0 ? words : FALLBACK_WORDS;
-  const currentWord = useMemo(
-    () => pool[getDailyIndex(pool.length, shuffleOffset)],
-    [pool, shuffleOffset]
-  );
+  const dailyIndex = useMemo(() => getDailyIndex(pool.length), [pool.length]);
+  const [manualIndex, setManualIndex] = useState<number | null>(null);
+
+  const activeIndex =
+    manualIndex !== null && manualIndex < pool.length
+      ? manualIndex
+      : dailyIndex;
+
+  const currentWord = pool[activeIndex] ?? pool[0];
+
+  const handleRandomWord = () => {
+    if (pool.length <= 1) return;
+    let next = Math.floor(Math.random() * pool.length);
+    while (next === activeIndex) {
+      next = Math.floor(Math.random() * pool.length);
+    }
+    setManualIndex(next);
+  };
 
   const isInDeck = words.some(
     (w) => w.word.toLowerCase() === currentWord.word.toLowerCase()
@@ -98,7 +114,7 @@ export function WordOfDayCard({
 
         <button
           type="button"
-          onClick={() => setShuffleOffset((prev) => prev + 1)}
+          onClick={handleRandomWord}
           className={`text-xs px-2.5 py-1 rounded-lg border font-semibold transition-colors ${theme.buttonBg} ${theme.accentText}`}
         >
           สุ่มคำอื่น
