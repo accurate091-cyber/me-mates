@@ -42,6 +42,7 @@ interface NavbarProps {
   onThemeChange: (id: ThemeId) => void;
   username: string;
   onUsernameChange: (name: string) => void;
+  avatarId?: string;
   stats?: ProgressStats;
   onOpenProfile?: () => void;
 }
@@ -69,6 +70,17 @@ const FONT_SIZE_PX: Record<FontSizeOption, string> = {
 
 const FONT_STORAGE_KEY = 'vocab-studio-font-size';
 
+const AVATAR_EMOJI_MAP: Record<string, string> = {
+  cat: '🐱',
+  dog: '🐶',
+  fox: '🦊',
+  panda: '🐼',
+  rabbit: '🐰',
+  bear: '🐻',
+  owl: '🦉',
+  star: '⭐',
+};
+
 export function Navbar({
   activeScreen,
   onScreenChange,
@@ -77,6 +89,7 @@ export function Navbar({
   onThemeChange,
   username,
   onUsernameChange,
+  avatarId,
   onOpenProfile,
 }: NavbarProps) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -95,6 +108,7 @@ export function Navbar({
 
   const isGuideActive = GUIDE_IDS.includes(activeScreen);
   const isDarkMode = checkIsDarkTheme(themeId);
+  const avatarEmoji = avatarId ? AVATAR_EMOJI_MAP[avatarId] ?? '👤' : '👤';
 
   const surfaceHeader = isDarkMode
     ? 'bg-[#FBF7EE]/90 border-[#E8DEC8]'
@@ -225,7 +239,10 @@ export function Navbar({
                   }}
                   className={`w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-semibold transition-colors cursor-pointer ${textPrimary} hover:bg-black/5`}
                 >
-                  <span>โปรไฟล์</span>
+                  <span className="flex items-center gap-2">
+                    <span className="text-base leading-none">{avatarEmoji}</span>
+                    <span>โปรไฟล์</span>
+                  </span>
                   <span className={`text-xs truncate max-w-[110px] ${textMuted}`}>
                     @{username}
                   </span>
