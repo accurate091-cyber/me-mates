@@ -43,6 +43,7 @@ interface NavbarProps {
   username: string;
   onUsernameChange: (name: string) => void;
   stats?: ProgressStats;
+  onOpenProfile?: () => void;
 }
 
 const MAIN_NAV_ITEMS: { id: Exclude<ScreenMode, 'home'>; label: string }[] = [
@@ -76,6 +77,7 @@ export function Navbar({
   onThemeChange,
   username,
   onUsernameChange,
+  onOpenProfile,
 }: NavbarProps) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isGuideOpen, setIsGuideOpen] = useState(false);
@@ -208,7 +210,33 @@ export function Navbar({
             </button>
 
             {isMenuOpen && (
-              <div className="absolute right-0">
+              <div
+                className={`absolute right-0 mt-2 w-64 rounded-2xl border backdrop-blur shadow-lg p-2 z-30 ${
+                  isDarkMode
+                    ? 'bg-[#FBF7EE]/95 border-[#E3D7BE]'
+                    : 'bg-white/95 border-gray-200'
+                }`}
+              >
+                <button
+                  type="button"
+                  onClick={() => {
+                    setIsMenuOpen(false);
+                    onOpenProfile?.();
+                  }}
+                  className={`w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-semibold transition-colors cursor-pointer ${textPrimary} hover:bg-black/5`}
+                >
+                  <span>โปรไฟล์</span>
+                  <span className={`text-xs truncate max-w-[110px] ${textMuted}`}>
+                    @{username}
+                  </span>
+                </button>
+
+                <div
+                  className={`my-1 border-t ${
+                    isDarkMode ? 'border-[#E8DEC8]' : 'border-gray-100'
+                  }`}
+                />
+
                 <SettingsMenu
                   username={username}
                   onUsernameChange={onUsernameChange}
