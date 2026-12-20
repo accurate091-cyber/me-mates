@@ -76,10 +76,6 @@ export function App() {
   }, [username]);
 
   useEffect(() => {
-    safeSetStorage('me-mates-username', username);
-  }, [username]);
-
-  useEffect(() => {
     safeSetStorage('me-mates-theme', themeId);
   }, [themeId]);
 
@@ -167,6 +163,7 @@ export function App() {
         username={username}
         onUsernameChange={setUsername}
         stats={stats}
+        onOpenProfile={() => setProfileOpen(true)}
       />
 
       <main className="py-4">
@@ -211,7 +208,7 @@ export function App() {
           />
         )}
 
-        {(activeScreen === 'quiz') && (
+        {activeScreen === 'quiz' && (
           <QuizSection
             questions={masteredWords}
             onGoFlashcard={() => setActiveScreen('flashcard')}
@@ -238,13 +235,14 @@ export function App() {
         onClaim={checkIn.claimCheckIn}
         onClose={checkIn.closeModal}
       />
-            <ProfileModal
+
+      <ProfileModal
         isOpen={profileOpen}
         username={username}
         avatarId={avatarId}
         isRegistered={isRegistered}
         streak={checkIn.currentStreak}
-        pixieDust={0}
+        pixieDust={checkIn.pixieDust}
         onSave={({ username: newName, avatarId: newAvatar }) => {
           setUsername(newName);
           setAvatarId(newAvatar);
