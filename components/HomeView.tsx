@@ -9,6 +9,8 @@ interface HomeViewProps {
   username: string;
   words: HomeWordItem[];
   stats: StudyStatsSummary;
+  streak?: number;
+  pixieDust?: number;
   darkMode: boolean;
   theme: ThemeConfig;
   onNavigate: (screen: ScreenMode) => void;
@@ -24,6 +26,8 @@ export function HomeView({
   username,
   words,
   stats,
+  streak = 0,
+  pixieDust = 0,
   darkMode,
   theme,
   onNavigate,
@@ -66,11 +70,34 @@ export function HomeView({
           </button>
         </div>
 
-    <img
+        <img
           src={`${import.meta.env.BASE_URL}images/cat-mascot.png`}
           alt="Cat mascot"
           className="pointer-events-none absolute inset-y-0 right-2 h-full w-auto object-contain object-bottom"
         />
+      </section>
+
+      {/* 1.5 แถบ Streak & Pixie Dust */}
+      <section className="grid grid-cols-2 gap-3">
+        <div className={`border rounded-2xl px-4 py-3 shadow-sm flex items-center justify-between ${surface}`}>
+          <div className="flex items-center gap-2">
+            <span className="text-lg leading-none" aria-hidden="true">🔥</span>
+            <span className="text-xs font-bold text-gray-500">Streak</span>
+          </div>
+          <span className={`text-base font-extrabold ${theme.accentText}`}>
+            {streak} วัน
+          </span>
+        </div>
+
+        <div className={`border rounded-2xl px-4 py-3 shadow-sm flex items-center justify-between ${surface}`}>
+          <div className="flex items-center gap-2">
+            <span className="text-lg leading-none" aria-hidden="true">✨</span>
+            <span className="text-xs font-bold text-gray-500">Pixie Dust</span>
+          </div>
+          <span className={`text-base font-extrabold ${theme.accentText}`}>
+            {pixieDust}
+          </span>
+        </div>
       </section>
 
       {/* 2. Word of the Day (สลับขึ้นมาอยู่ก่อนความคืบหน้า) */}
