@@ -1,10 +1,10 @@
 import React from 'react';
-import { VOICE_LIST, VoiceId, audioService } from '../../services/audioService';
+import { VOICE_LIST, VoiceId } from '../../services/audioService';
 import { ThemeId, ThemeConfig } from '../../themes';
 
 interface SettingsMenuProps {
-  username: string;
-  onUsernameChange: (name: string) => void;
+  username?: string;
+  onUsernameChange?: (name: string) => void;
   selectedVoice: VoiceId;
   onVoiceChange: (voice: VoiceId) => void;
   themes: ThemeConfig[];
@@ -17,8 +17,6 @@ interface SettingsMenuProps {
 }
 
 export function SettingsMenu({
-  username,
-  onUsernameChange,
   selectedVoice,
   onVoiceChange,
   themes,
@@ -27,25 +25,22 @@ export function SettingsMenu({
   fontSize,
   onFontSizeChange,
   isDarkMode,
-  onClose,
 }: SettingsMenuProps) {
-  const [draftName, setDraftName] = React.useState(username);
-  const [openSection, setOpenSection] = React.useState<'profile' | 'voice' | 'theme' | 'font' | null>('profile');
+  const [openSection, setOpenSection] = React.useState<'voice' | 'theme' | 'font' | null>(null);
 
-  const surfacePopup = isDarkMode ? 'bg-[#FBF7EE] border-[#E3D7BE]' : 'bg-white border-gray-200';
-  const surfaceSubtle = isDarkMode ? 'bg-[#F4EDE0]/70 border-[#E3D7BE]' : 'bg-gray-50/50 border-gray-100';
-  const surfaceInput = isDarkMode ? 'bg-[#FFFDF7] border-[#DFD2B7] text-[#2D2A24]' : 'bg-white border-gray-200 text-[#2D3142]';
+  const surfaceSubtle = isDarkMode
+    ? 'bg-[#F4EDE0]/70 border-[#E3D7BE]'
+    : 'bg-gray-50/50 border-gray-100';
+  const surfaceInput = isDarkMode
+    ? 'bg-[#FFFDF7] border-[#DFD2B7] text-[#2D2A24]'
+    : 'bg-white border-gray-200 text-[#2D3142]';
   const dividerColor = isDarkMode ? 'border-[#E8DEC8]' : 'border-gray-100';
   const textPrimary = isDarkMode ? 'text-[#2D2A24]' : 'text-[#2D3142]';
   const textMuted = isDarkMode ? 'text-[#6B6254]' : 'text-gray-500';
   const hoverItem = isDarkMode ? 'hover:bg-[#F1E8D6]' : 'hover:bg-gray-50';
 
-  const toggleSection = (section: 'profile' | 'voice' | 'theme' | 'font') => {
+  const toggleSection = (section: 'voice' | 'theme' | 'font') => {
     setOpenSection((prev) => (prev === section ? null : section));
-  };
-
-  const handleSaveName = () => {
-    onUsernameChange(draftName.trim() || 'ผู้เรียน');
   };
 
   const FONT_SIZE_OPTIONS = [
@@ -55,60 +50,8 @@ export function SettingsMenu({
   ];
 
   return (
-    <div className={`mt-2 w-72 border rounded-2xl shadow-xl p-2 z-30 space-y-1.5 ${surfacePopup}`}>
-      <div className={`flex items-center justify-between px-2.5 pt-1 pb-1.5 border-b ${dividerColor}`}>
-        <span className={`text-xs font-bold truncate ${textPrimary}`}>
-          สวัสดี, {username || 'ผู้เรียน'}
-        </span>
-        <button
-          type="button"
-          onClick={onClose}
-          className={`text-xs px-1 ${textMuted} hover:${textPrimary}`}
-          title="ปิดเมนู"
-        >
-          ✕
-        </button>
-      </div>
-
-      {/* 1. เมนูชื่อผู้ใช้ */}
-      <div className={`border rounded-xl overflow-hidden ${dividerColor}`}>
-        <button
-          type="button"
-          onClick={() => toggleSection('profile')}
-          className={`w-full px-3 py-2 flex items-center justify-between text-xs font-semibold ${textPrimary} ${hoverItem}`}
-        >
-          <span>👤 ชื่อผู้ใช้</span>
-          <span className={`text-[10px] ${textMuted}`}>
-            {openSection === 'profile' ? '▲' : '▼'}
-          </span>
-        </button>
-
-        {openSection === 'profile' && (
-          <div className={`px-3 pb-3 pt-1 space-y-2 border-t ${surfaceSubtle}`}>
-            <input
-              type="text"
-              value={draftName}
-              onChange={(e) => setDraftName(e.target.value)}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter') handleSaveName();
-              }}
-              placeholder="กรอกชื่อของคุณ..."
-              className={`w-full px-2.5 py-1.5 text-xs border rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-200 ${surfaceInput}`}
-            />
-            <button
-              type="button"
-              onClick={handleSaveName}
-              className={`w-full py-1.5 rounded-lg text-white text-xs font-bold hover:opacity-90 ${
-                isDarkMode ? 'bg-[#3D362B]' : 'bg-[#2D3142]'
-              }`}
-            >
-              บันทึกชื่อ
-            </button>
-          </div>
-        )}
-      </div>
-
-      {/* 2. เมนูเสียงอ่าน */}
+    <div className="space-y-1.5 pt-1">
+      {/* 1. เมนูเสียงอ่าน */}
       <div className={`border rounded-xl overflow-hidden ${dividerColor}`}>
         <button
           type="button"
@@ -156,7 +99,7 @@ export function SettingsMenu({
         )}
       </div>
 
-      {/* 3. เมนูธีมสี */}
+      {/* 2. เมนูธีมสี */}
       <div className={`border rounded-xl overflow-hidden ${dividerColor}`}>
         <button
           type="button"
@@ -201,7 +144,7 @@ export function SettingsMenu({
         )}
       </div>
 
-      {/* 4. เมนูขนาดตัวอักษร */}
+      {/* 3. เมนูขนาดตัวอักษร */}
       <div className={`border rounded-xl overflow-hidden ${dividerColor}`}>
         <button
           type="button"
