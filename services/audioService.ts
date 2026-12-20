@@ -1,4 +1,3 @@
-// services/audioService.ts
 export type AudioMode = 'auto' | 'azure' | 'browser';
 export type VoiceGender = 'female' | 'male';
 export type VoiceId = 'mabel' | 'abel' | 'giselle' | 'gael';
@@ -241,12 +240,35 @@ class AudioService {
         return;
       }
 
+      let targetLang = options.lang;
+      const voices = window.speechSynthesis.getVoices();
+
+      // Thai fallback mapping based on gender
+      if (targetLang.toLowerCase().includes('th')) {
+        targetLang = 'th-TH';
+        const thVoice = voices.find(
+          (v) =>
+            v.lang.toLowerCase().includes('th') &&
+            v.name.toLowerCase().includes(options.gender === 'male' ? 'male' : 'female')
+        ) || voices.find((v) => v.lang.toLowerCase().includes('th'));
+        if (thVoice) {
+          const utterance = new SpeechSynthesisUtterance(text);
+          utterance.voice = thVoice;
+          utterance.lang = 'th-TH';
+          utterance.rate = Math.min(Math.max(options.rate, 0.4), 2.0);
+          utterance.onend = () => resolve();
+          utterance.onerror = () => resolve();
+          window.speechSynthesis.cancel();
+          window.speechSynthesis.speak(utterance);
+          return;
+        }
+      }
+
       const utterance = new SpeechSynthesisUtterance(text);
-      utterance.lang = options.lang;
+      utterance.lang = targetLang;
       utterance.rate = Math.min(Math.max(options.rate, 0.1), 10);
       utterance.pitch = options.pitch;
 
-      const voices = window.speechSynthesis.getVoices();
       const genderHints =
         options.gender === 'male'
           ? ['male', 'daniel', 'oliver', 'arthur', 'ryan', 'george', 'andrew']
@@ -302,13 +324,19 @@ class AudioService {
     let audioUrl: string | null = null;
 
     try {
+      // Resolve Azure voice ID for English or mapped Thai voice ID
+      let azureVoiceToUse = voiceOption.azureVoice;
+      if (lang.toLowerCase().includes('th')) {
+        azureVoiceToUse = gender === 'male' ? 'th-TH-NiwatNeural' : 'th-TH-PremwadeeNeural';
+      }
+
       const response = await fetch('/api/speak', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           text: trimmed,
           rate,
-          voice: voiceOption.id,
+          voice: azureVoiceToUse,
         }),
         signal: controller.signal,
       });
