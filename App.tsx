@@ -9,7 +9,7 @@ import {
   isDarkTheme,
   type ThemeId,
 } from './themes';
-import { VocabSection } from './components/views/VocabSection';
+import { VocabView as VocabSection } from './components/views/VocabView';
 import { QuizSection } from './components/views/QuizSection';
 import { FlashcardSection } from './components/views/FlashcardSection';
 import { GuideSection } from './components/views/GuideSection';
