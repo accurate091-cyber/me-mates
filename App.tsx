@@ -14,6 +14,7 @@ import { QuizSection } from './components/views/QuizSection';
 import { FlashcardSection } from './components/views/FlashcardSection';
 import { GuideSection } from './components/views/GuideSection';
 import { HomeSection } from './components/views/HomeSection';
+import { SpellingStudioView } from './components/views/SpellingStudioView';
 import { DailyCheckInModal } from './src/components/DailyCheckInModal';
 import { ProfileModal } from './components/ProfileModal';
 
@@ -216,6 +217,14 @@ export function App() {
             questions={masteredWords}
             onGoFlashcard={() => setActiveScreen('flashcard')}
             darkMode={darkMode}
+          />
+        )}
+
+        {activeScreen === 'spelling' && (
+          <SpellingStudioView
+            words={words}
+            isDarkMode={darkMode}
+            theme={theme}
           />
         )}
 
