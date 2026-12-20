@@ -17,6 +17,7 @@ export function SpellingStudioView({
   isDarkMode,
   theme,
 }: SpellingStudioViewProps) {
+  const darkMode = isDarkMode;
   const [selectedWordIds, setSelectedWordIds] = useState<string[]>(() =>
     words.map((w) => w.id)
   );
@@ -64,15 +65,15 @@ export function SpellingStudioView({
     }
   };
 
-  const surface = isDarkMode
+  const surface = darkMode
     ? 'bg-[#FBF7EE] border-[#E3D7BE] text-[#2D2A24]'
     : 'bg-white border-gray-200 text-[#2D3142]';
 
-  const spotlightBox = isDarkMode
+  const spotlightBox = darkMode
     ? 'bg-[#FFFDF7] border-2 border-[#C89D54]/60 shadow-inner'
     : `bg-amber-50/60 border-2 ${theme.cardBorder} shadow-inner`;
 
-  const playButtonColor = isDarkMode ? 'bg-[#3D362B]' : 'bg-[#2D3142]';
+  const playButtonColor = darkMode ? 'bg-[#3D362B]' : 'bg-[#2D3142]';
 
   return (
     <div className="px-6 max-w-2xl mx-auto space-y-6 pb-12">
@@ -91,7 +92,7 @@ export function SpellingStudioView({
           type="button"
           onClick={() => setIsDeckBuilderOpen(true)}
           className={`px-4 py-2 rounded-2xl border text-xs font-bold transition-colors ${
-            isDarkMode
+            darkMode
               ? 'bg-[#F4EDE0] border-[#DFD2B7] text-[#2D2A24]'
               : 'bg-gray-100 border-gray-200 text-[#2D3142] hover:bg-gray-200'
           }`}
@@ -104,7 +105,7 @@ export function SpellingStudioView({
       <ModeSelector
         currentMode={playbackMode}
         onSelectMode={setPlaybackMode}
-        isDarkMode={isDarkMode}
+        isDarkMode={darkMode}
         theme={theme}
       />
 
@@ -181,7 +182,7 @@ export function SpellingStudioView({
                 className={`w-11 h-11 rounded-2xl border flex items-center justify-center transition-colors ${
                   currentIndex === 0
                     ? 'opacity-30 cursor-not-allowed border-gray-200'
-                    : isDarkMode
+                    : darkMode
                     ? 'border-[#E3D7BE] hover:bg-[#F2E8D5]'
                     : 'border-gray-200 hover:bg-gray-100'
                 }`}
@@ -205,7 +206,7 @@ export function SpellingStudioView({
                 className={`w-11 h-11 rounded-2xl border flex items-center justify-center transition-colors ${
                   currentIndex + 1 >= activeWords.length
                     ? 'opacity-30 cursor-not-allowed border-gray-200'
-                    : isDarkMode
+                    : darkMode
                     ? 'border-[#E3D7BE] hover:bg-[#F2E8D5]'
                     : 'border-gray-200 hover:bg-gray-100'
                 }`}
@@ -237,7 +238,7 @@ export function SpellingStudioView({
                   className={`px-3 py-1 rounded-xl text-xs font-semibold transition-all ${
                     isCurrent
                       ? `${playButtonColor} text-white shadow-sm`
-                      : isDarkMode
+                      : darkMode
                       ? 'bg-[#F4EDE0] hover:bg-[#E3D7BE]'
                       : 'bg-gray-100 hover:bg-gray-200'
                   }`}
@@ -258,7 +259,7 @@ export function SpellingStudioView({
         selectedWordIds={selectedWordIds}
         onSelectWord={handleSelectWord}
         onToggleAll={handleToggleAll}
-        darkMode={isDarkMode}
+        darkMode={darkMode}
         theme={theme}
       />
     </div>
