@@ -1,0 +1,15 @@
+{
+  "short_name": "Me & Mates",
+  "name": "Vocab Studio — Me & Mates",
+  "icons": [
+    {
+      "src": "/apple-touch-icon.jpeg",
+      "sizes": "180x180",
+      "type": "image/jpeg"
+    }
+  ],
+  "start_url": "/me-mates/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff"
+}
