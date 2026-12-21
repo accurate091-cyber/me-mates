@@ -24,6 +24,10 @@ interface UseSpellingEngineParams {
   onLoopComplete?: () => void;
 }
 
+const SPELL_LETTER_RATE = 1.05;
+const SPELL_LETTER_GAP_MS = 70;
+const MEANING_TH_RATE = 0.82;
+
 export function useSpellingEngine({
   words,
   playbackMode,
@@ -99,9 +103,9 @@ export function useSpellingEngine({
         const char = cleanWord[i];
         if (/[a-z0-9]/.test(char)) {
           setCurrentLetterIdx(i);
-          const ok = await speakText(char, runId, { lang, rate: 0.85 });
+          const ok = await speakText(char, runId, { lang, rate: SPELL_LETTER_RATE });
           if (!ok || runIdRef.current !== runId) return false;
-          const stillActive = await waitMs(150, runId);
+          const stillActive = await waitMs(SPELL_LETTER_GAP_MS, runId);
           if (!stillActive) return false;
         }
       }
@@ -134,7 +138,7 @@ export function useSpellingEngine({
 
     const runSequence = async () => {
       setCurrentStep('speak-word');
-      if (!(await speakText(currentItem.word, runId, { lang: englishLang, rate: 0.9 }))) return;
+      if (!(await speakText(currentItem.word, runId, { lang: englishLang, rate: 0.95 }))) return;
       if (disposed || runIdRef.current !== runId) return;
 
       setCurrentStep('spell-word');
@@ -142,12 +146,12 @@ export function useSpellingEngine({
       if (disposed || runIdRef.current !== runId) return;
 
       setCurrentStep('repeat-word');
-      if (!(await speakText(currentItem.word, runId, { lang: englishLang, rate: 0.95 }))) return;
+      if (!(await speakText(currentItem.word, runId, { lang: englishLang, rate: 1.0 }))) return;
       if (disposed || runIdRef.current !== runId) return;
 
       setCurrentStep('show-meaning');
       if (currentItem.meaning) {
-        if (!(await speakText(currentItem.meaning, runId, { lang: 'th-TH', rate: 0.95 }))) return;
+        if (!(await speakText(currentItem.meaning, runId, { lang: 'th-TH', rate: MEANING_TH_RATE }))) return;
         if (disposed || runIdRef.current !== runId) return;
       }
 
