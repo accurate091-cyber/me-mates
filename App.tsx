@@ -1,119 +1,327 @@
-import React, { useState } from 'react';
-import type { ScreenMode } from './Navbar';
+import React, { useState, useEffect, useMemo } from 'react';
+import { Navbar, type ScreenMode } from './components/Navbar';
+import { useDailyCheckIn } from './src/hooks/useDailyCheckIn';
+import { useStudyLogic } from './hooks/useStudyLogic';
+import { useVocabSearch } from './hooks/useVocabSearch';
+import { supabase } from './services/supabaseClient';
+import {
+  THEMES,
+  getThemeById,
+  isDarkTheme,
+  type ThemeId,
+} from './themes';
+import { VocabView as VocabSection } from './components/views/VocabView';
+import { QuizSection } from './components/views/QuizSection';
+import { FlashcardSection } from './components/views/FlashcardSection';
+import { GuideSection } from './components/views/GuideSection';
+import { HomeSection } from './components/views/HomeSection';
+import { SpellingStudioView } from './components/views/SpellingStudioView';
+import { DailyCheckInModal } from './src/components/DailyCheckInModal';
+import { ProfileModal } from './components/ProfileModal';
 
-interface NavbarProps {
-  activeScreen: ScreenMode;
-  onScreenChange: (screen: ScreenMode) => void;
-  themes: Array<{ id: string; name?: string }>;
-  themeId: string;
-  onThemeChange: (id: any) => void;
-  username: string;
-  onUsernameChange: (name: string) => void;
-  avatarId: string;
-  stats: { total: number; mastered: number; learning: number; newCount: number };
-  onOpenProfile: () => void;
+function safeGetStorage(key: string): string | null {
+  try {
+    return window.localStorage.getItem(key);
+  } catch {
+    return null;
+  }
 }
 
-const NAV_ITEMS: Array<{ id: ScreenMode; label: string }> = [
-  { id: 'vocab', label: 'คลังคำ' },
-  { id: 'flashcard', label: 'แฟลชการ์ด' },
-  { id: 'quiz', label: 'เกม' },
-  { id: 'spelling', label: 'สะกดคำ' },
-];
+function safeSetStorage(key: string, value: string): void {
+  try {
+    window.localStorage.setItem(key, value);
+  } catch {
+    // ignore storage errors
+  }
+}
 
-export function Navbar({
-  activeScreen,
-  onScreenChange,
-  username,
-  onOpenProfile,
-}: NavbarProps) {
-  const [menuOpen, setMenuOpen] = useState(false);
+function renderHighlightedExample(example: string, targetWord: string) {
+  const clean = targetWord.trim();
+  if (!clean) return example;
+  const escaped = clean.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const regex = new RegExp(`(\\b${escaped}\\w*\\b)`, 'gi');
+  const parts = example.split(regex);
 
-  const go = (screen: ScreenMode) => {
-    onScreenChange(screen);
-    setMenuOpen(false);
-  };
-
-  return (
-    <header className="sticky top-0 z-40 w-full border-b border-black/5 bg-[#F7F3EA]/95 backdrop-blur">
-      <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-2 px-3 sm:px-4">
-        <button
-          type="button"
-          onClick={() => go('home')}
-          className="min-w-0 shrink-0 truncate text-base font-extrabold text-[#2D3142] cursor-pointer"
-        >
-          Vocab Studio
-        </button>
-
-        {/* แสดงเฉพาะจอใหญ่ กันล้นบน iPhone */}
-        <nav className="hidden md:flex items-center gap-1">
-          {NAV_ITEMS.map((item) => (
-            <button
-              key={item.id}
-              type="button"
-              onClick={() => go(item.id)}
-              className={`shrink-0 whitespace-nowrap rounded-lg px-3 py-1.5 text-sm font-semibold cursor-pointer ${
-                activeScreen === item.id
-                  ? 'bg-[#2D3142] text-white'
-                  : 'text-[#2D3142]/80 hover:bg-black/5'
-              }`}
-            >
-              {item.label}
-            </button>
-          ))}
-        </nav>
-
-        <div className="flex shrink-0 items-center gap-2">
-          <button
-            type="button"
-            onClick={onOpenProfile}
-            className="hidden sm:inline-flex max-w-[120px] truncate rounded-full border border-black/10 bg-white px-3 py-1 text-xs font-semibold text-[#2D3142] cursor-pointer"
-          >
-            {username}
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setMenuOpen((v) => !v)}
-            aria-label="เปิดเมนู"
-            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-black/10 bg-white text-[#2D3142] cursor-pointer"
-          >
-            ☰
-          </button>
-        </div>
-      </div>
-
-      {menuOpen && (
-        <div className="border-t border-black/5 bg-[#F7F3EA] px-4 py-3 space-y-1.5">
-          <button
-            type="button"
-            onClick={() => go('home')}
-            className="block w-full rounded-lg px-3 py-2 text-left text-sm font-semibold hover:bg-black/5"
-          >
-            หน้าหลัก
-          </button>
-          {NAV_ITEMS.map((item) => (
-            <button
-              key={item.id}
-              type="button"
-              onClick={() => go(item.id)}
-              className="block w-full rounded-lg px-3 py-2 text-left text-sm font-semibold hover:bg-black/5"
-            >
-              {item.label}
-            </button>
-          ))}
-          <button
-            type="button"
-            onClick={() => {
-              setMenuOpen(false);
-              onOpenProfile();
-            }}
-            className="block w-full rounded-lg px-3 py-2 text-left text-sm font-semibold text-[#4F46E5] hover:bg-black/5"
-          >
-            โปรไฟล์ ({username})
-          </button>
-        </div>
-      )}
-    </header>
+  return parts.map((part, idx) =>
+    idx % 2 === 1 ? (
+      <strong key={idx} className="font-extrabold text-[#2D3142] not-italic">
+        {part}
+      </strong>
+    ) : (
+      <React.Fragment key={idx}>{part}</React.Fragment>
+    )
   );
 }
+
+export function App() {
+  const [activeScreen, setActiveScreen] = useState<ScreenMode>('home');
+  const [themeId, setThemeId] = useState<ThemeId>(() => {
+    const saved = safeGetStorage('me-mates-theme') as ThemeId | null;
+    return THEMES.some((t) => t.id === saved)
+      ? (saved as ThemeId)
+      : 'celestial-prism';
+  });
+
+  const [username, setUsername] = useState<string>(() => {
+    return safeGetStorage('me-mates-username') || 'ผู้เรียน';
+  });
+  const [profileOpen, setProfileOpen] = useState(false);
+  const [avatarId, setAvatarId] = useState<string>(
+    () => safeGetStorage('me-mates-avatar') || 'cat'
+  );
+  const [isRegistered, setIsRegistered] = useState<boolean>(
+    () => safeGetStorage('me-mates-registered') === 'true'
+  );
+
+  useEffect(() => {
+    safeSetStorage('me-mates-username', username);
+  }, [username]);
+
+  useEffect(() => {
+    safeSetStorage('me-mates-theme', themeId);
+  }, [themeId]);
+
+  const {
+    words,
+    markMastered,
+    markLearning,
+    addCustomWord,
+    deleteCustomWord,
+  } = useStudyLogic(username);
+
+  const checkIn = useDailyCheckIn(username);
+
+  const {
+    searchQuery,
+    setSearchQuery,
+    aiSearching,
+    aiError,
+    aiResult,
+    handleAiLookup,
+    clearSearch,
+  } = useVocabSearch();
+
+  const [aiSavedNotice, setAiSavedNotice] = useState('');
+
+  const masteredWords = useMemo(
+    () => words.filter((w) => w.status === 'mastered'),
+    [words]
+  );
+
+  const theme = getThemeById(themeId);
+  const darkMode = isDarkTheme(themeId);
+
+  const stats = useMemo(() => {
+    const mastered = words.filter((w) => w.status === 'mastered').length;
+    const learning = words.filter((w) => w.status === 'learning').length;
+    const newCount = words.filter((w) => w.status === 'new').length;
+    return { total: words.length, mastered, learning, newCount };
+  }, [words]);
+
+  const filteredWords = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    if (!q) return words;
+    return words.filter((item) => {
+      const inWord = item.word.toLowerCase().includes(q);
+      const inMeaning = item.meaning.toLowerCase().includes(q);
+      const inIpa = (item.ipa || '').toLowerCase().includes(q);
+      const inPos = (item.partOfSpeech || '').toLowerCase().includes(q);
+      const inFamily = (item.wordFamily || []).some((f) =>
+        f.toLowerCase().includes(q)
+      );
+      return inWord || inMeaning || inIpa || inPos || inFamily;
+    });
+  }, [words, searchQuery]);
+
+  const handleSaveAiResult = () => {
+    if (!aiResult) return;
+    addCustomWord({
+      word: aiResult.word,
+      partOfSpeech: aiResult.partOfSpeech,
+      ipa: aiResult.ipa,
+      meaning: aiResult.meaning || aiResult.word,
+      example: aiResult.example || undefined,
+      wordFamily: aiResult.wordFamily.length > 0 ? aiResult.wordFamily : undefined,
+    });
+    setAiSavedNotice(`บันทึกคำว่า "${aiResult.word}" เข้าคลังคำศัพท์แล้ว ✨`);
+  };
+
+  const isAlreadyInDeck = aiResult
+    ? words.some((w) => w.word.toLowerCase() === aiResult.word.toLowerCase())
+    : false;
+
+  return (
+    <div
+      className={`min-h-screen w-full overflow-x-hidden transition-all duration-300 text-[#2D3142] ${theme.bg} ${
+        darkMode ? 'dark-soft' : ''
+      }`}
+    >
+      <Navbar
+        activeScreen={activeScreen}
+        onScreenChange={setActiveScreen}
+        themes={THEMES}
+        themeId={themeId}
+        onThemeChange={setThemeId}
+        username={username}
+        onUsernameChange={setUsername}
+        avatarId={avatarId}
+        stats={stats}
+        onOpenProfile={() => setProfileOpen(true)}
+      />
+
+      <main className="py-4">
+        {activeScreen === 'home' && (
+          <HomeSection
+            username={username}
+            words={words}
+            stats={stats}
+            streak={checkIn.currentStreak}
+            pixieDust={checkIn.pixieDust}
+            darkMode={darkMode}
+            theme={theme}
+            onNavigate={(screen) => setActiveScreen(screen)}
+          />
+        )}
+
+        {activeScreen === 'vocab' && (
+          <VocabSection
+            words={words}
+            filteredWords={filteredWords}
+            searchQuery={searchQuery}
+            onSearchChange={setSearchQuery}
+            aiSearching={aiSearching}
+            aiError={aiError}
+            aiResult={aiResult}
+            aiSavedNotice={aiSavedNotice}
+            handleAiLookup={() => handleAiLookup()}
+            handleSaveAiResult={handleSaveAiResult}
+            clearSearch={clearSearch}
+            isAlreadyInDeck={isAlreadyInDeck}
+            addCustomWord={addCustomWord}
+            deleteCustomWord={deleteCustomWord}
+            darkMode={darkMode}
+            theme={theme}
+            renderHighlightedExample={renderHighlightedExample}
+          />
+        )}
+
+        {activeScreen === 'flashcard' && (
+          <FlashcardSection
+            words={words}
+            onMarkMastered={markMastered}
+            onMarkLearning={markLearning}
+          />
+        )}
+
+        {activeScreen === 'quiz' && (
+          <QuizSection
+            questions={masteredWords}
+            onGoFlashcard={() => setActiveScreen('flashcard')}
+            darkMode={darkMode}
+          />
+        )}
+
+        {activeScreen === 'spelling' && (
+          <SpellingStudioView
+            words={words}
+            isDarkMode={darkMode}
+            theme={theme}
+          />
+        )}
+
+        {['ipa', 'tense', 'pos'].includes(activeScreen) && (
+          <GuideSection
+            activeScreen={activeScreen}
+            theme={theme}
+            darkMode={darkMode}
+            onNavigate={setActiveScreen}
+          />
+        )}
+      </main>
+
+      <DailyCheckInModal
+        isOpen={checkIn.isOpen}
+        isClaiming={checkIn.isClaiming}
+        currentStreak={checkIn.currentStreak}
+        claimResult={checkIn.claimResult}
+        error={checkIn.error}
+        onClaim={checkIn.claimCheckIn}
+        onClose={checkIn.closeModal}
+      />
+
+      <ProfileModal
+        isOpen={profileOpen}
+        username={username}
+        avatarId={avatarId}
+        isRegistered={isRegistered}
+        streak={checkIn.currentStreak}
+        pixieDust={checkIn.pixieDust}
+        fixId={checkIn.fixId}
+        onSave={async ({ username: newName, avatarId: newAvatar }) => {
+          const prevName = username;
+          const currentFixId = checkIn.fixId;
+
+          setUsername(newName);
+          setAvatarId(newAvatar);
+          setIsRegistered(true);
+          safeSetStorage('me-mates-avatar', newAvatar);
+          safeSetStorage('me-mates-registered', 'true');
+
+          if (currentFixId) {
+            const { error } = await supabase
+              .from('user_profiles')
+              .update({ username: newName, theme_id: themeId })
+              .eq('fix_id', currentFixId);
+
+            if (error) {
+              console.error('Failed to rename profile by fix_id:', error);
+              setUsername(prevName);
+            }
+            return;
+          }
+
+          const { error } = await supabase
+            .from('user_profiles')
+            .upsert(
+              { username: newName, theme_id: themeId },
+              { onConflict: 'username', ignoreDuplicates: true }
+            );
+
+          if (error) {
+            console.error('Failed to sync profile to Supabase:', error);
+          }
+        }}
+        onRestoreByFixId={async (fixIdInput) => {
+          const { data, error } = await supabase
+            .from('user_profiles')
+            .select('username, theme_id, fix_id')
+            .eq('fix_id', fixIdInput)
+            .maybeSingle();
+
+          if (error) {
+            console.error('Failed to restore profile by fix_id:', error);
+            return { ok: false, message: 'เกิดข้อผิดพลาดในการเชื่อมต่อ กรุณาลองใหม่' };
+          }
+
+          if (!data) {
+            return { ok: false, message: 'ไม่พบโปรไฟล์ที่ใช้ Fix ID นี้' };
+          }
+
+          setUsername(data.username);
+          setIsRegistered(true);
+          safeSetStorage('me-mates-registered', 'true');
+          safeSetStorage('me-mates-username', data.username);
+
+          if (data.theme_id && THEMES.some((t) => t.id === data.theme_id)) {
+            setThemeId(data.theme_id as ThemeId);
+          }
+
+          return { ok: true, message: `กู้คืนโปรไฟล์ "${data.username}" สำเร็จแล้ว!` };
+        }}
+        onClose={() => setProfileOpen(false)}
+      />
+    </div>
+  );
+}
+
+export default App;
