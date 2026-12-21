@@ -1,0 +1,32 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    font-family: 'Nunito', 'Noto Sans Thai', sans-serif;
+  }
+}
+
+@layer components {
+  /* โหมดธีมเข้มถนอมสายตา: เปลี่ยนกล่องสีขาวจ้าให้เป็นครีมนวล */
+  .dark-soft .bg-white {
+    background-color: #fbf7ee !important;
+  }
+  .dark-soft .bg-white\/90 {
+    background-color: rgba(251, 247, 238, 0.92) !important;
+  }
+  .dark-soft .bg-white\/80 {
+    background-color: rgba(251, 247, 238, 0.85) !important;
+  }
+  .dark-soft .bg-gray-50,
+  .dark-soft .bg-gray-50\/50 {
+    background-color: #f4ede0 !important;
+  }
+  .dark-soft .bg-gray-100,
+  .dark-soft .bg-gray-100\/80 {
+    background-color: #efe7d6 !important;
+  }
+  .dark-soft .border-gray-100,
+  .dark-soft .border-gray-200 {
+    border-color: #e3d7be !important;
+  }
+}
