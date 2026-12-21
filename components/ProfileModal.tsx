@@ -24,6 +24,7 @@ interface ProfileModalProps {
 
 export function ProfileModal({
   isOpen,
+  fixId,
   username,
   avatarId,
   isRegistered,
@@ -67,10 +68,16 @@ export function ProfileModal({
           </button>
         </div>
 
-        <div className="mb-4 flex items-center gap-3 rounded-xl bg-slate-100 px-3 py-2 text-xs">
+        <div className="mb-3 flex items-center gap-3 rounded-xl bg-slate-100 px-3 py-2 text-xs">
           <span>🔥 Streak: <strong>{streak}</strong> วัน</span>
           <span>✨ Pixie Dust: <strong>{pixieDust}</strong></span>
         </div>
+
+        {fixId && (
+          <div className="mb-4">
+            <FixIdBadge fixId={fixId} />
+          </div>
+        )}
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
