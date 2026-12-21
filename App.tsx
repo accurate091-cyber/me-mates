@@ -364,8 +364,10 @@ export function App() {
         }}
         onClose={() => setProfileOpen(false)}
       />
-    </div>
-  );
-}
+   <div
+      className={`min-h-screen w-full overflow-x-hidden transition-all duration-300 text-[#2D3142] ${theme.bg} ${
+        darkMode ? 'dark-soft' : ''
+      }`}
+    >
 
 export default App;
