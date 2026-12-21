@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { FixIdBadge } from './FixIdBadge';
 
 const PROFILE_AVATARS = [
   { id: 'cat', label: 'แมว', glyph: '🐱' },
@@ -11,6 +12,7 @@ const PROFILE_AVATARS = [
 
 interface ProfileModalProps {
   isOpen: boolean;
+  fixId?: string | null;
   username: string;
   avatarId: string;
   isRegistered: boolean;
