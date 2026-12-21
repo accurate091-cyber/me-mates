@@ -1,6 +1,7 @@
 import React from 'react';
 import { VOICE_LIST, VoiceId } from '../../services/audioService';
 import { ThemeId, ThemeConfig } from '../../themes';
+import { FixIdBadge } from '../FixIdBadge';
 
 interface SettingsMenuProps {
   username?: string;
