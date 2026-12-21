@@ -20,7 +20,7 @@ export function BottomNav({
   ];
 
   return (
-    <nav className="md:hidden fixed bottom-0 left-0 right-0 z-40 border-t border-black/10 bg-[#F7F3EA]/95 pb-[env(safe-area-inset-bottom)] backdrop-blur">
+    <nav className="lg:hidden fixed bottom-0 left-0 right-0 z-40 border-t border-black/10 bg-[#F7F3EA]/95 pb-[env(safe-area-inset-bottom)] backdrop-blur">
       <div className="grid grid-cols-5 h-16">
         {navItems.map((item) => {
           const isActive = activeScreen === item.id;
