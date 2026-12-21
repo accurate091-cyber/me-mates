@@ -293,6 +293,77 @@ export function App() {
         }}
         onClose={() => setProfileOpen(false)}
       />
+      <ProfileModal
+        isOpen={profileOpen}
+        username={username}
+        avatarId={avatarId}
+        isRegistered={isRegistered}
+        streak={checkIn.currentStreak}
+        pixieDust={checkIn.pixieDust}
+        fixId={checkIn.fixId}
+        onSave={async ({ username: newName, avatarId: newAvatar }) => {
+          const prevName = username;
+          const currentFixId = checkIn.fixId;
+
+          setUsername(newName);
+          setAvatarId(newAvatar);
+          setIsRegistered(true);
+          safeSetStorage('me-mates-avatar', newAvatar);
+          safeSetStorage('me-mates-registered', 'true');
+
+          if (currentFixId) {
+            const { error } = await supabase
+              .from('user_profiles')
+              .update({ username: newName, theme_id: themeId })
+              .eq('fix_id', currentFixId);
+
+            if (error) {
+              console.error('Failed to rename profile by fix_id:', error);
+              setUsername(prevName);
+            }
+            return;
+          }
+
+          const { error } = await supabase
+            .from('user_profiles')
+            .upsert(
+              { username: newName, theme_id: themeId },
+              { onConflict: 'username', ignoreDuplicates: true }
+            );
+
+          if (error) {
+            console.error('Failed to sync profile to Supabase:', error);
+          }
+        }}
+        onRestoreByFixId={async (fixIdInput) => {
+          const { data, error } = await supabase
+            .from('user_profiles')
+            .select('username, theme_id, fix_id')
+            .eq('fix_id', fixIdInput)
+            .maybeSingle();
+
+          if (error) {
+            console.error('Failed to restore profile by fix_id:', error);
+            return { ok: false, message: 'เกิดข้อผิดพลาดในการเชื่อมต่อ กรุณาลองใหม่' };
+          }
+
+          if (!data) {
+            return { ok: false, message: 'ไม่พบโปรไฟล์ที่ใช้ Fix ID นี้' };
+          }
+
+          setUsername(data.username);
+          setIsRegistered(true);
+          safeSetStorage('me-mates-registered', 'true');
+          safeSetStorage('me-mates-username', data.username);
+
+          if (data.theme_id && THEMES.some((t) => t.id === data.theme_id)) {
+            setThemeId(data.theme_id as ThemeId);
+          }
+
+          return { ok: true, message: `กู้คืนโปรไฟล์ "${data.username}" สำเร็จแล้ว!` };
+        }}
+        onClose={() => setProfileOpen(false)}
+      />
     </div>
   );
 }
