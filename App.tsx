@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { Navbar, type ScreenMode } from './components/Navbar';
+import { BottomNav } from './components/BottomNav';
 import { useDailyCheckIn } from './src/hooks/useDailyCheckIn';
 import { useStudyLogic } from './hooks/useStudyLogic';
 import { useVocabSearch } from './hooks/useVocabSearch';
@@ -170,7 +171,7 @@ export function App() {
         onOpenProfile={() => setProfileOpen(true)}
       />
 
-      <main className="py-4">
+      <main className="py-4 pb-20">
         {activeScreen === 'home' && (
           <HomeSection
             username={username}
@@ -241,6 +242,11 @@ export function App() {
       </main>
 
       <FloatingNav onSelect={(view) => setActiveScreen(view)} />
+
+      <BottomNav
+        activeScreen={activeScreen}
+        onScreenChange={setActiveScreen}
+      />
 
       <DailyCheckInModal
         isOpen={checkIn.isOpen}
