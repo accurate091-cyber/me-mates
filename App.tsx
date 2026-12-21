@@ -7,7 +7,7 @@ import { useVocabSearch } from './hooks/useVocabSearch';
 import { supabase } from './services/supabaseClient';
 import { FloatingNav } from './components/FloatingNav';
 import { SettingsMenu } from './components/Navbar/SettingsMenu';
-import type { VoiceId } from './services/audioService';
+import { audioService, type VoiceId } from './services/audioService';
 import {
   THEMES,
   getThemeById,
@@ -90,8 +90,9 @@ export function App() {
     return saved === 'sm' || saved === 'md' || saved === 'lg' ? saved : 'md';
   });
   const [selectedVoice, setSelectedVoice] = useState<VoiceId>(() => {
-    return (safeGetStorage('me-mates-voice') as VoiceId) || ('en-GB-female' as VoiceId);
+    return audioService.getVoice();
   });
+  const [audioError, setAudioError] = useState<string | null>(null);
 
   useEffect(() => {
     safeSetStorage('me-mates-username', username);
@@ -110,8 +111,21 @@ export function App() {
   }, [fontSize]);
 
   useEffect(() => {
-    safeSetStorage('me-mates-voice', selectedVoice);
+    audioService.setVoice(selectedVoice);
   }, [selectedVoice]);
+
+  useEffect(() => {
+    let timer: number | undefined;
+    audioService.setOnError((msg) => {
+      setAudioError(msg);
+      if (timer) window.clearTimeout(timer);
+      timer = window.setTimeout(() => setAudioError(null), 4000);
+    });
+    return () => {
+      if (timer) window.clearTimeout(timer);
+      audioService.setOnError(undefined);
+    };
+  }, []);
 
   const {
     words,
@@ -251,6 +265,11 @@ export function App() {
     return { ok: true, message: `กู้คืนโปรไฟล์ "${data.username}" สำเร็จแล้ว!` };
   };
 
+  const handleVoiceChange = (voice: VoiceId) => {
+    setSelectedVoice(voice);
+    audioService.setVoice(voice);
+  };
+
   return (
     <div
       data-font-size={fontSize}
@@ -341,6 +360,12 @@ export function App() {
         )}
       </main>
 
+      {audioError && (
+        <div className="fixed bottom-20 left-1/2 z-50 -translate-x-1/2 rounded-full bg-rose-600 px-4 py-1.5 text-xs font-semibold text-white shadow-lg">
+          เล่นเสียง Azure ไม่สำเร็จ: {audioError}
+        </div>
+      )}
+
       <FloatingNav onSelect={(view) => setActiveScreen(view)} />
 
       <BottomNav
@@ -379,7 +404,7 @@ export function App() {
               onAvatarChange={(nextAvatar) => handleSaveProfile({ username, avatarId: nextAvatar })}
               fixId={checkIn.fixId}
               selectedVoice={selectedVoice}
-              onVoiceChange={setSelectedVoice}
+              onVoiceChange={handleVoiceChange}
               themes={THEMES}
               themeId={themeId}
               onThemeChange={setThemeId}
