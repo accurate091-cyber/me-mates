@@ -41,10 +41,10 @@ export function ModeSelector({
             onClick={() => onSelectMode(m.id)}
             className={`p-4 rounded-3xl border transition-all text-left flex flex-col justify-between space-y-2 ${
               isSelected
-                ? darkMode
+                ? isDarkMode
                   ? 'border-[#C89D54] bg-[#FFF8EE] shadow-md scale-[1.01]'
                   : 'border-[#2D3142] bg-amber-50/60 shadow-md scale-[1.01]'
-                : darkMode
+                : isDarkMode
                 ? 'border-[#E3D7BE]/40 bg-[#F4EDE0]/50 hover:border-[#E3D7BE]'
                 : 'border-gray-200 bg-white hover:border-gray-300'
             }`}
