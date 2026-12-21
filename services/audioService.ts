@@ -79,13 +79,15 @@ function resolveSpeakEndpoint(): string {
 class AudioService {
   private static instance: AudioService;
   private currentSpeed: number = 1.0;
-  private mode: AudioMode = 'auto';
+  private mode: AudioMode = 'azure';
   private voiceId: VoiceId = DEFAULT_VOICE_ID;
   private voiceGender: VoiceGender = 'female';
   private currentAudio: HTMLAudioElement | null = null;
   private currentUrl: string | null = null;
   private activeAbortController: AbortController | null = null;
   private playbackToken: number = 0;
+  private lastError: string | null = null;
+  private onErrorCallback?: (message: string) => void;
 
   private constructor() {
     this.voiceId = this.loadSavedVoiceId();
@@ -97,6 +99,14 @@ class AudioService {
       AudioService.instance = new AudioService();
     }
     return AudioService.instance;
+  }
+
+  public setOnError(cb?: (message: string) => void): void {
+    this.onErrorCallback = cb;
+  }
+
+  public getLastError(): string | null {
+    return this.lastError;
   }
 
   private loadSavedVoiceId(): VoiceId {
@@ -148,8 +158,9 @@ class AudioService {
     this.currentSpeed = Math.min(Math.max(rate, 0.5), 2.0);
   }
 
-  public setMode(mode: AudioMode): void {
-    this.mode = mode;
+  public setMode(_mode: AudioMode): void {
+    // บังคับใช้ Azure เสมอ เพื่อไม่ให้หลุดไปเป็นเสียงเครื่อง
+    this.mode = 'azure';
   }
 
   public getMode(): AudioMode {
@@ -193,14 +204,7 @@ class AudioService {
   }
 
   public unlock(): void {
-    if (typeof window === 'undefined') return;
-    try {
-      if ('speechSynthesis' in window) {
-        window.speechSynthesis.getVoices();
-      }
-    } catch {
-      // ignore unlock errors on restricted browsers
-    }
+    // เก็บเมธอดไว้เพื่อไม่ให้จุดที่เรียกใช้เดิม error
   }
 
   public stop(): void {
@@ -223,10 +227,6 @@ class AudioService {
       URL.revokeObjectURL(this.currentUrl);
       this.currentUrl = null;
     }
-
-    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
-      window.speechSynthesis.cancel();
-    }
   }
 
   private base64ToBlob(base64: string, mimeType: string = 'audio/mpeg'): Blob {
@@ -239,79 +239,6 @@ class AudioService {
     return new Blob([bytes.buffer], { type: mimeType });
   }
 
-  private speakWithBrowserFallback(
-    text: string,
-    token: number,
-    options: Required<Pick<SpeakOptions, 'rate' | 'pitch' | 'lang'>> & {
-      gender: VoiceGender;
-    }
-  ): Promise<void> {
-    return new Promise((resolve) => {
-      if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
-        resolve();
-        return;
-      }
-      if (token !== this.playbackToken) {
-        resolve();
-        return;
-      }
-
-      let targetLang = options.lang;
-      const voices = window.speechSynthesis.getVoices();
-
-      if (targetLang.toLowerCase().includes('th')) {
-        targetLang = 'th-TH';
-        const thVoice =
-          voices.find(
-            (v) =>
-              v.lang.toLowerCase().includes('th') &&
-              v.name.toLowerCase().includes(options.gender === 'male' ? 'male' : 'female')
-          ) || voices.find((v) => v.lang.toLowerCase().includes('th'));
-        if (thVoice) {
-          const utterance = new SpeechSynthesisUtterance(text);
-          utterance.voice = thVoice;
-          utterance.lang = 'th-TH';
-          utterance.rate = Math.min(Math.max(options.rate, 0.4), 2.0);
-          utterance.onend = () => resolve();
-          utterance.onerror = () => resolve();
-          window.speechSynthesis.cancel();
-          window.speechSynthesis.speak(utterance);
-          return;
-        }
-      }
-
-      const utterance = new SpeechSynthesisUtterance(text);
-      utterance.lang = targetLang;
-      utterance.rate = Math.min(Math.max(options.rate, 0.1), 10);
-      utterance.pitch = options.pitch;
-
-      const genderHints =
-        options.gender === 'male'
-          ? ['male', 'daniel', 'oliver', 'arthur', 'ryan', 'george', 'andrew']
-          : ['female', 'kate', 'serena', 'martha', 'sonia', 'libby', 'ava'];
-
-      const localePrefix = options.lang.toLowerCase().startsWith('en-us') ? 'en-us' : 'en-gb';
-      const localeVoices = voices.filter((v) => v.lang.toLowerCase().startsWith(localePrefix));
-      const matchedGender = localeVoices.find((v) =>
-        genderHints.some((hint) => v.name.toLowerCase().includes(hint))
-      );
-      const preferred =
-        matchedGender ||
-        localeVoices[0] ||
-        voices.find((v) => v.lang.toLowerCase().startsWith('en'));
-
-      if (preferred) {
-        utterance.voice = preferred;
-      }
-
-      utterance.onend = () => resolve();
-      utterance.onerror = () => resolve();
-
-      window.speechSynthesis.cancel();
-      window.speechSynthesis.speak(utterance);
-    });
-  }
-
   public async speakWord(
     text: string,
     rateOrOptions: number | SpeakOptions = this.currentSpeed
@@ -322,18 +249,13 @@ class AudioService {
     const options: SpeakOptions =
       typeof rateOrOptions === 'number' ? { rate: rateOrOptions } : rateOrOptions;
     const rate = options.rate ?? this.currentSpeed;
-    const pitch = options.pitch ?? 1.0;
     const voiceOption = this.resolveVoiceOption(options.voice, options.gender);
     const lang = options.lang ?? voiceOption.locale;
     const gender = options.gender ?? voiceOption.gender;
 
     this.stop();
+    this.lastError = null;
     const token = this.playbackToken;
-
-    if (this.mode === 'browser') {
-      await this.speakWithBrowserFallback(trimmed, token, { rate, pitch, lang, gender });
-      return;
-    }
 
     const controller = new AbortController();
     this.activeAbortController = controller;
@@ -391,10 +313,11 @@ class AudioService {
       });
     } catch (err) {
       if ((err as Error)?.name === 'AbortError') return;
+      const message =
+        err instanceof Error ? err.message : 'ไม่สามารถเชื่อมต่อเสียง Azure ได้';
+      this.lastError = message;
       console.warn('Azure voice error:', err);
-      if (this.mode === 'auto') {
-        await this.speakWithBrowserFallback(trimmed, token, { rate, pitch, lang, gender });
-      }
+      this.onErrorCallback?.(message);
     } finally {
       if (audioUrl && this.currentUrl === audioUrl) {
         URL.revokeObjectURL(audioUrl);
