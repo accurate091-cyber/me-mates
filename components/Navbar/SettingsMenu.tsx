@@ -208,8 +208,8 @@ export function SettingsMenu({
           </span>
         </button>
 
-        {openSection === 'theme' && (
-          <div className={`p-3 border-t ${surfaceSubtle}`}>
+                {openSection === 'theme' && (
+          <div className={`p-3 border-t space-y-2.5 ${surfaceSubtle}`}>
             <div className="grid grid-cols-6 gap-2">
               {themes.map((t) => {
                 const isActive = t.id === themeId;
@@ -235,6 +235,11 @@ export function SettingsMenu({
                   </button>
                 );
               })}
+            </div>
+
+            {/* แสดงชื่อธีมที่เลือกอยู่ด้านล่าง */}
+            <div className={`pt-1.5 border-t text-center text-xs font-semibold ${dividerColor} ${textPrimary}`}>
+              ธีมที่เลือก: <span className="font-bold">{themes.find((t) => t.id === themeId)?.name ?? themeId}</span>
             </div>
           </div>
         )}
