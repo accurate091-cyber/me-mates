@@ -248,7 +248,7 @@ export function App() {
         onClaim={checkIn.claimCheckIn}
         onClose={checkIn.closeModal}
       />
-      
+
       <ProfileModal
         isOpen={profileOpen}
         username={username}
@@ -256,13 +256,29 @@ export function App() {
         isRegistered={isRegistered}
         streak={checkIn.currentStreak}
         pixieDust={checkIn.pixieDust}
-        fixId={checkIn.fixId} // <-- เพิ่มบรรทัดนี้
-onSave={async ({ username: newName, avatarId: newAvatar }) => {
+        fixId={checkIn.fixId}
+        onSave={async ({ username: newName, avatarId: newAvatar }) => {
+          const prevName = username;
+          const currentFixId = checkIn.fixId;
+
           setUsername(newName);
           setAvatarId(newAvatar);
           setIsRegistered(true);
           safeSetStorage('me-mates-avatar', newAvatar);
           safeSetStorage('me-mates-registered', 'true');
+
+          if (currentFixId) {
+            const { error } = await supabase
+              .from('user_profiles')
+              .update({ username: newName, theme_id: themeId })
+              .eq('fix_id', currentFixId);
+
+            if (error) {
+              console.error('Failed to rename profile by fix_id:', error);
+              setUsername(prevName);
+            }
+            return;
+          }
 
           const { error } = await supabase
             .from('user_profiles')
@@ -280,4 +296,5 @@ onSave={async ({ username: newName, avatarId: newAvatar }) => {
     </div>
   );
 }
+
 export default App;
