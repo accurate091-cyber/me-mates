@@ -19,6 +19,7 @@ interface ProfileModalProps {
   streak?: number;
   pixieDust?: number;
   onSave: (data: { username: string; avatarId: string }) => void;
+  onRestoreByFixId: (fixIdInput: string) => Promise<{ ok: boolean; message: string }>;
   onClose: () => void;
 }
 
@@ -31,15 +32,22 @@ export function ProfileModal({
   streak = 0,
   pixieDust = 0,
   onSave,
+  onRestoreByFixId,
   onClose,
 }: ProfileModalProps) {
   const [nameInput, setNameInput] = useState(username);
   const [selectedAvatar, setSelectedAvatar] = useState(avatarId || 'cat');
 
+  const [restoreInput, setRestoreInput] = useState('');
+  const [isRestoring, setIsRestoring] = useState(false);
+  const [restoreMsg, setRestoreMsg] = useState<{ ok: boolean; text: string } | null>(null);
+
   useEffect(() => {
     if (isOpen) {
       setNameInput(username);
       setSelectedAvatar(avatarId || 'cat');
+      setRestoreInput('');
+      setRestoreMsg(null);
     }
   }, [isOpen, username, avatarId]);
 
@@ -52,9 +60,27 @@ export function ProfileModal({
     onClose();
   };
 
+  const handleRestore = async () => {
+    const cleaned = restoreInput.trim().toUpperCase();
+    if (!cleaned) {
+      setRestoreMsg({ ok: false, text: 'กรุณากรอก Fix ID ก่อนครับ' });
+      return;
+    }
+
+    setIsRestoring(true);
+    setRestoreMsg(null);
+    const res = await onRestoreByFixId(cleaned);
+    setIsRestoring(false);
+
+    setRestoreMsg({ ok: res.ok, text: res.message });
+    if (res.ok) {
+      setRestoreInput('');
+    }
+  };
+
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 px-4">
-      <div className="w-full max-w-sm rounded-2xl bg-white p-5 text-[#2D3142] shadow-xl">
+      <div className="w-full max-w-sm rounded-2xl bg-white p-5 text-[#2D3142] shadow-xl max-h-[90vh] overflow-y-auto">
         <div className="flex items-center justify-between mb-3">
           <h2 className="text-base font-bold">
             {isRegistered ? 'โปรไฟล์ของฉัน' : 'สมัครใช้งานโปรไฟล์'}
@@ -122,6 +148,41 @@ export function ProfileModal({
             {isRegistered ? 'บันทึกโปรไฟล์' : 'สมัครและบันทึก'}
           </button>
         </form>
+
+        <div className="mt-5 border-t border-gray-200 pt-4">
+          <label className="block text-xs font-bold mb-1.5">
+            กู้คืน / ย้ายโปรไฟล์ด้วย Fix ID
+          </label>
+          <p className="text-[11px] text-gray-500 mb-2">
+            เปลี่ยนเครื่องหรือล้างเบราว์เซอร์? กรอกรหัส เช่น MM-99ADB53C เพื่อดึงโปรไฟล์เดิมกลับมา
+          </p>
+          <div className="flex gap-2">
+            <input
+              type="text"
+              value={restoreInput}
+              onChange={(e) => setRestoreInput(e.target.value)}
+              placeholder="MM-XXXXXXXX"
+              className="flex-1 rounded-xl border border-gray-300 px-3 py-2 text-sm uppercase focus:outline-none focus:ring-2 focus:ring-[#2D3142]"
+            />
+            <button
+              type="button"
+              onClick={handleRestore}
+              disabled={isRestoring}
+              className="rounded-xl border border-[#2D3142] px-3 py-2 text-xs font-bold text-[#2D3142] hover:bg-slate-100 disabled:opacity-50 cursor-pointer whitespace-nowrap"
+            >
+              {isRestoring ? 'กำลังค้นหา...' : 'กู้คืน'}
+            </button>
+          </div>
+          {restoreMsg && (
+            <p
+              className={`mt-2 text-xs font-medium ${
+                restoreMsg.ok ? 'text-emerald-600' : 'text-rose-600'
+              }`}
+            >
+              {restoreMsg.text}
+            </p>
+          )}
+        </div>
       </div>
     </div>
   );
