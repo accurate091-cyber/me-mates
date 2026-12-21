@@ -1,3 +1,4 @@
+
 export type AudioMode = 'auto' | 'azure' | 'browser';
 export type VoiceGender = 'female' | 'male';
 export type VoiceId = 'mabel' | 'abel' | 'giselle' | 'gael';
@@ -20,6 +21,13 @@ export interface SpeakOptions {
 
 const VOICE_ID_STORAGE_KEY = 'me_mates_voice_id';
 const LEGACY_GENDER_STORAGE_KEY = 'me_mates_voice_gender';
+
+const SUPABASE_SPEAK_ENDPOINT =
+  'https://qavfptqtanddwnctoxgw.supabase.co/functions/v1/bright-service';
+
+// Fallback anon key เผื่อ build บน GitHub Pages ไม่ได้ใส่ VITE_SUPABASE_ANON_KEY
+const FALLBACK_SUPABASE_ANON_KEY =
+  'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFhdmZwdHF0YW5kZHduY3RveGd3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjY0ODgxNTAsImV4cCI6MjA4MjA2NDE1MH0.placeholder'; // แทนที่ด้วย anon key จริงถ้าต้องใช้ fallback
 
 export const VOICE_OPTIONS: Record<VoiceId, VoiceOption> = {
   mabel: {
@@ -61,19 +69,27 @@ function isVoiceId(value: string): value is VoiceId {
 }
 
 function resolveSpeakEndpoint(): string {
-  const envBase =
-    typeof import.meta !== 'undefined' && import.meta.env?.VITE_API_BASE_URL
-      ? String(import.meta.env.VITE_API_BASE_URL).trim()
+  const envEndpoint =
+    typeof import.meta !== 'undefined' && import.meta.env?.VITE_SPEAK_ENDPOINT
+      ? String(import.meta.env.VITE_SPEAK_ENDPOINT).trim()
       : '';
-  if (envBase) {
-    return `${envBase.replace(/\/+$/, '')}/api/speak`;
+  if (envEndpoint) {
+    return envEndpoint;
   }
 
-  if (typeof window !== 'undefined' && window.location.hostname.endsWith('github.io')) {
-    return 'https://me-mates-production.up.railway.app/api/speak';
+  return SUPABASE_SPEAK_ENDPOINT;
+}
+
+function resolveSupabaseAnonKey(): string {
+  const envKey =
+    typeof import.meta !== 'undefined' && import.meta.env?.VITE_SUPABASE_ANON_KEY
+      ? String(import.meta.env.VITE_SUPABASE_ANON_KEY).trim()
+      : '';
+  if (envKey) {
+    return envKey;
   }
 
-  return '/api/speak';
+  return FALLBACK_SUPABASE_ANON_KEY.endsWith('.placeholder') ? '' : FALLBACK_SUPABASE_ANON_KEY;
 }
 
 class AudioService {
@@ -268,9 +284,18 @@ class AudioService {
       }
 
       const endpoint = resolveSpeakEndpoint();
+      const anonKey = resolveSupabaseAnonKey();
+      const headers: Record<string, string> = {
+        'Content-Type': 'application/json',
+      };
+      if (anonKey) {
+        headers.apikey = anonKey;
+        headers.Authorization = `Bearer ${anonKey}`;
+      }
+
       const response = await fetch(endpoint, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers,
         body: JSON.stringify({
           text: trimmed,
           rate,
