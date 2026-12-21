@@ -4,100 +4,51 @@ import type { ScreenMode } from './Navbar';
 interface BottomNavProps {
   activeScreen: ScreenMode;
   onScreenChange: (screen: ScreenMode) => void;
-  onOpenProfile?: () => void;
+  onOpenSettings: () => void;
 }
 
 export function BottomNav({
   activeScreen,
   onScreenChange,
-  onOpenProfile,
+  onOpenSettings,
 }: BottomNavProps) {
-  const navItems: { id: ScreenMode; label: string; icon: React.ReactNode }[] = [
-    {
-      id: 'home',
-      label: 'หน้าหลัก',
-      icon: (
-        <svg
-          className="h-6 w-6"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-        >
-          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
-          <polyline points="9 22 9 12 15 12 15 22" />
-        </svg>
-      ),
-    },
-    {
-      id: 'vocab',
-      label: 'คลังคำ',
-      icon: (
-        <svg
-          className="h-6 w-6"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-        >
-          <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-0.5-5" />
-          <path d="M6 17h14" />
-        </svg>
-      ),
-    },
-    {
-      id: 'flashcard',
-      label: 'แฟลชการ์ด',
-      icon: (
-        <svg
-          className="h-6 w-6"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-        >
-          <polygon points="12 2 2 7 12 12 22 7 12 2" />
-          <polyline points="2 17 12 22 22 17" />
-          <polyline points="2 12 12 17 22 12" />
-        </svg>
-      ),
-    },
-    {
-      id: 'spelling',
-      label: 'ฝึกฝน',
-      icon: (
-        <svg
-          className="h-6 w-6"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-        >
-          <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
-        </svg>
-      ),
-    },
+  const navItems: Array<{ id: ScreenMode; label: string; icon: string }> = [
+    { id: 'home', label: 'หน้าหลัก', icon: '🏠' },
+    { id: 'vocab', label: 'คลังคำ', icon: '📖' },
+    { id: 'flashcard', label: 'แฟลชการ์ด', icon: '🗂️' },
+    { id: 'quiz', label: 'ฝึกฝน', icon: '⭐' },
   ];
 
   return (
-    <nav className="fixed bottom-0 left-0 right-0 z-40 flex h-16 items-center justify-around border-t border-gray-200 bg-white/90 px-4 backdrop-blur-md lg:hidden">
-      {navItems.map((item) => {
-        const isActive = activeScreen === item.id;
-        return (
-          <button
-            key={item.id}
-            onClick={() => onScreenChange(item.id)}
-            className={`flex flex-col items-center justify-center gap-1 transition-colors ${
-              isActive
-                ? 'text-[#2D3142] font-bold'
-                : 'text-gray-400 hover:text-gray-600'
-            }`}
-          >
-            {item.icon}
-            <span className="text-[11px]">{item.label}</span>
-          </button>
-        );
-      })}
+    <nav className="md:hidden fixed bottom-0 left-0 right-0 z-40 border-t border-black/10 bg-[#F7F3EA]/95 pb-[env(safe-area-inset-bottom)] backdrop-blur">
+      <div className="grid grid-cols-5 h-16">
+        {navItems.map((item) => {
+          const isActive = activeScreen === item.id;
+          return (
+            <button
+              key={item.id}
+              type="button"
+              onClick={() => onScreenChange(item.id)}
+              className={`flex flex-col items-center justify-center gap-0.5 text-[11px] font-semibold cursor-pointer ${
+                isActive ? 'text-[#2D3142]' : 'text-[#2D3142]/50'
+              }`}
+            >
+              <span className="text-lg leading-none">{item.icon}</span>
+              <span>{item.label}</span>
+            </button>
+          );
+        })}
+
+        {/* ปุ่มที่ 5: ตั้งค่า (รวม โปรไฟล์ / ธีม / เสียง / ขนาดตัวอักษร) */}
+        <button
+          type="button"
+          onClick={onOpenSettings}
+          className="flex flex-col items-center justify-center gap-0.5 text-[11px] font-semibold text-[#2D3142]/50 hover:text-[#2D3142] cursor-pointer"
+        >
+          <span className="text-lg leading-none">⚙️</span>
+          <span>ตั้งค่า</span>
+        </button>
+      </div>
     </nav>
   );
 }
