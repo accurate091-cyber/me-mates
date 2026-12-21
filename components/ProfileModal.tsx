@@ -19,7 +19,7 @@ interface ProfileModalProps {
   streak?: number;
   pixieDust?: number;
   onSave: (data: { username: string; avatarId: string }) => void;
-  onRestoreByFixId: (fixIdInput: string) => Promise<{ ok: boolean; message: string }>;
+  onRestoreByFixId?: (fixIdInput: string) => Promise<{ ok: boolean; message: string }>;
   onClose: () => void;
 }
 
@@ -48,6 +48,7 @@ export function ProfileModal({
       setSelectedAvatar(avatarId || 'cat');
       setRestoreInput('');
       setRestoreMsg(null);
+      setIsRestoring(false);
     }
   }, [isOpen, username, avatarId]);
 
@@ -67,14 +68,30 @@ export function ProfileModal({
       return;
     }
 
+    if (typeof onRestoreByFixId !== 'function') {
+      setRestoreMsg({
+        ok: false,
+        text: 'ยังไม่พบฟังก์ชันกู้คืน กรุณาตรวจสอบไฟล์ App.tsx',
+      });
+      return;
+    }
+
     setIsRestoring(true);
     setRestoreMsg(null);
-    const res = await onRestoreByFixId(cleaned);
-    setIsRestoring(false);
-
-    setRestoreMsg({ ok: res.ok, text: res.message });
-    if (res.ok) {
-      setRestoreInput('');
+    try {
+      const res = await onRestoreByFixId(cleaned);
+      setRestoreMsg({ ok: res.ok, text: res.message });
+      if (res.ok) {
+        setRestoreInput('');
+      }
+    } catch (err) {
+      console.error('Restore failed:', err);
+      setRestoreMsg({
+        ok: false,
+        text: 'เชื่อมต่อไม่สำเร็จ หรือมีข้อผิดพลาดในระบบ',
+      });
+    } finally {
+      setIsRestoring(false);
     }
   };
 
