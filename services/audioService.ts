@@ -60,6 +60,22 @@ function isVoiceId(value: string): value is VoiceId {
   return value === 'mabel' || value === 'abel' || value === 'giselle' || value === 'gael';
 }
 
+function resolveSpeakEndpoint(): string {
+  const envBase =
+    typeof import.meta !== 'undefined' && import.meta.env?.VITE_API_BASE_URL
+      ? String(import.meta.env.VITE_API_BASE_URL).trim()
+      : '';
+  if (envBase) {
+    return `${envBase.replace(/\/+$/, '')}/api/speak`;
+  }
+
+  if (typeof window !== 'undefined' && window.location.hostname.endsWith('github.io')) {
+    return 'https://me-mates-production.up.railway.app/api/speak';
+  }
+
+  return '/api/speak';
+}
+
 class AudioService {
   private static instance: AudioService;
   private currentSpeed: number = 1.0;
@@ -243,14 +259,14 @@ class AudioService {
       let targetLang = options.lang;
       const voices = window.speechSynthesis.getVoices();
 
-      // Thai fallback mapping based on gender
       if (targetLang.toLowerCase().includes('th')) {
         targetLang = 'th-TH';
-        const thVoice = voices.find(
-          (v) =>
-            v.lang.toLowerCase().includes('th') &&
-            v.name.toLowerCase().includes(options.gender === 'male' ? 'male' : 'female')
-        ) || voices.find((v) => v.lang.toLowerCase().includes('th'));
+        const thVoice =
+          voices.find(
+            (v) =>
+              v.lang.toLowerCase().includes('th') &&
+              v.name.toLowerCase().includes(options.gender === 'male' ? 'male' : 'female')
+          ) || voices.find((v) => v.lang.toLowerCase().includes('th'));
         if (thVoice) {
           const utterance = new SpeechSynthesisUtterance(text);
           utterance.voice = thVoice;
@@ -324,13 +340,13 @@ class AudioService {
     let audioUrl: string | null = null;
 
     try {
-      // Resolve Azure voice ID for English or mapped Thai voice ID
       let azureVoiceToUse = voiceOption.azureVoice;
       if (lang.toLowerCase().includes('th')) {
         azureVoiceToUse = gender === 'male' ? 'th-TH-NiwatNeural' : 'th-TH-PremwadeeNeural';
       }
 
-      const response = await fetch('/api/speak', {
+      const endpoint = resolveSpeakEndpoint();
+      const response = await fetch(endpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -342,7 +358,7 @@ class AudioService {
       });
 
       if (!response.ok) {
-        throw new Error(`HTTP ${response.status} from /api/speak`);
+        throw new Error(`HTTP ${response.status} from ${endpoint}`);
       }
 
       const contentType = response.headers.get('content-type') || '';
@@ -354,7 +370,7 @@ class AudioService {
         const data = await response.json();
         const rawBase64 = data?.audio ?? data?.body;
         if (typeof rawBase64 !== 'string' || !rawBase64) {
-          throw new Error('Invalid audio payload from /api/speak');
+          throw new Error('Invalid audio payload from speak endpoint');
         }
         audioBlob = this.base64ToBlob(rawBase64, data?.mimeType || 'audio/mpeg');
       }
@@ -363,7 +379,6 @@ class AudioService {
 
       audioUrl = URL.createObjectURL(audioBlob);
       const audio = new Audio(audioUrl);
-      // ให้ Azure TTS คุมความเร็วผ่าน rate ที่ส่งไป ไม่ลดซ้ำที่ตัวเล่นเสียง
       audio.playbackRate = 1.0;
 
       this.currentUrl = audioUrl;
