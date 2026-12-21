@@ -24,11 +24,6 @@ interface UseSpellingEngineParams {
   onLoopComplete?: () => void;
 }
 
-type AudioServiceWithControls = typeof audioService & {
-  stop?: () => void;
-  speak?: (text: string, options?: { lang?: string; rate?: number }) => Promise<boolean>;
-};
-
 export function useSpellingEngine({
   words,
   playbackMode,
@@ -42,9 +37,6 @@ export function useSpellingEngine({
 
   const timeoutRef = useRef<number | null>(null);
   const runIdRef = useRef<number>(0);
-  const synthRef = useRef<SpeechSynthesis | null>(
-    typeof window !== 'undefined' ? window.speechSynthesis : null
-  );
 
   const clearTimer = useCallback(() => {
     if (timeoutRef.current !== null) {
@@ -59,13 +51,7 @@ export function useSpellingEngine({
         runIdRef.current += 1;
       }
       clearTimer();
-
-      const svc = audioService as AudioServiceWithControls;
-      svc.stop?.();
-
-      if (synthRef.current) {
-        synthRef.current.cancel();
-      }
+      audioService.stop();
       setCurrentLetterIdx(-1);
     },
     [clearTimer]
@@ -89,57 +75,18 @@ export function useSpellingEngine({
       runId: number,
       options: { lang: string; rate?: number }
     ): Promise<boolean> => {
-      if (!text.trim() || runIdRef.current !== runId) return false;
+      const trimmed = text.trim();
+      if (!trimmed || runIdRef.current !== runId) return false;
 
-      const rate = options.rate ?? 0.9;
-      const svc = audioService as AudioServiceWithControls;
-
-      // พยายามใช้ audioService (Azure TTS) ก่อน ถ้าไม่มีหรือคืน false ค่อย fallback เป็น speechSynthesis
-      if (typeof svc.speak === 'function') {
-        try {
-          const playedByService = await svc.speak(text, {
-            lang: options.lang,
-            rate,
-          });
-          if (runIdRef.current !== runId) return false;
-          if (playedByService) return true;
-        } catch {
-          if (runIdRef.current !== runId) return false;
-        }
-      }
-
-      if (!synthRef.current || typeof SpeechSynthesisUtterance === 'undefined') {
+      try {
+        await audioService.speakWord(trimmed, {
+          lang: options.lang,
+          rate: options.rate ?? 0.9,
+        });
+        return runIdRef.current === runId;
+      } catch {
         return false;
       }
-
-      synthRef.current.cancel();
-
-      return new Promise<boolean>((resolve) => {
-        if (runIdRef.current !== runId) {
-          resolve(false);
-          return;
-        }
-
-        const utterance = new SpeechSynthesisUtterance(text);
-        utterance.lang = options.lang;
-        utterance.rate = rate;
-
-        let settled = false;
-        const finish = () => {
-          if (settled) return;
-          settled = true;
-          resolve(runIdRef.current === runId);
-        };
-
-        utterance.onend = finish;
-        utterance.onerror = finish;
-
-        try {
-          synthRef.current?.speak(utterance);
-        } catch {
-          finish();
-        }
-      });
     },
     []
   );
@@ -164,7 +111,7 @@ export function useSpellingEngine({
     [speakText, waitMs]
   );
 
-  // ตัดรอบเก่าทันทีเมื่อเปลี่ยนโหมดระหว่างเล่น
+  // ตัดรอบเก่าทันทีเมื่อสลับโหมดระหว่างเล่น
   useEffect(() => {
     stopAllSpeech(true);
     if (isPlaying && playbackMode === 'manual') {
@@ -180,8 +127,8 @@ export function useSpellingEngine({
 
     const runId = ++runIdRef.current;
     const currentItem = words[currentIndex];
-    const voice = audioService.getVoice();
-    const englishLang = voice?.locale || 'en-US';
+    const voiceOption = audioService.getVoiceOption();
+    const englishLang = voiceOption.locale || 'en-GB';
 
     let disposed = false;
 
@@ -241,7 +188,7 @@ export function useSpellingEngine({
     stopAllSpeech,
   ]);
 
-  // หยุดทุกอย่างเมื่อออกจากหน้า Spelling Studio แน่ๆ
+  // หยุดเสียงทันทีเมื่อออกจากหน้า
   useEffect(() => {
     return () => {
       stopAllSpeech(true);
@@ -249,6 +196,7 @@ export function useSpellingEngine({
   }, [stopAllSpeech]);
 
   const start = useCallback(() => {
+    audioService.unlock();
     stopAllSpeech(true);
     setCurrentIndex(0);
     setIsPlaying(true);
@@ -260,6 +208,7 @@ export function useSpellingEngine({
   }, [stopAllSpeech]);
 
   const resume = useCallback(() => {
+    audioService.unlock();
     stopAllSpeech(true);
     setIsPlaying(true);
   }, [stopAllSpeech]);
