@@ -3,6 +3,7 @@ import { Navbar, type ScreenMode } from './components/Navbar';
 import { useDailyCheckIn } from './src/hooks/useDailyCheckIn';
 import { useStudyLogic } from './hooks/useStudyLogic';
 import { useVocabSearch } from './hooks/useVocabSearch';
+import { supabase } from './services/supabaseClient';
 import {
   THEMES,
   getThemeById,
