@@ -6,7 +6,7 @@ import { useStudyLogic } from './hooks/useStudyLogic';
 import { useVocabSearch } from './hooks/useVocabSearch';
 import { supabase } from './services/supabaseClient';
 import { FloatingNav } from './components/FloatingNav';
-import { SettingsMenu } from './components/SettingsMenu';
+import { SettingsMenu } from './components/Navbar/SettingsMenu';
 import type { VoiceId } from './services/audioService';
 import {
   THEMES,
