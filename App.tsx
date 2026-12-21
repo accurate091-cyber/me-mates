@@ -247,7 +247,7 @@ export function App() {
         onClaim={checkIn.claimCheckIn}
         onClose={checkIn.closeModal}
       />
-
+      
       <ProfileModal
         isOpen={profileOpen}
         username={username}
@@ -255,6 +255,7 @@ export function App() {
         isRegistered={isRegistered}
         streak={checkIn.currentStreak}
         pixieDust={checkIn.pixieDust}
+        fixId={checkIn.fixId} // <-- เพิ่มบรรทัดนี้
         onSave={({ username: newName, avatarId: newAvatar }) => {
           setUsername(newName);
           setAvatarId(newAvatar);
