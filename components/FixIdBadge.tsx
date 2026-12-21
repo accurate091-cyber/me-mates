@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import { FixIdBadge } from './FixIdBadge';
 
 interface FixIdBadgeProps {
   fixId?: string | null;
