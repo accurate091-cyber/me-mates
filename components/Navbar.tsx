@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import type { ScreenMode } from './Navbar';
 
 interface NavbarProps {
@@ -34,6 +34,17 @@ export function Navbar({
     setMenuOpen(false);
   };
 
+  // ปิด dropdown อัตโนมัติถ้าหมุนจอไปเป็น md ขึ้นไป
+  useEffect(() => {
+    const mq = window.matchMedia('(min-width: 768px)');
+    const handleChange = () => {
+      if (mq.matches) setMenuOpen(false);
+    };
+    handleChange();
+    mq.addEventListener('change', handleChange);
+    return () => mq.removeEventListener('change', handleChange);
+  }, []);
+
   return (
     <header className="sticky top-0 z-40 w-full border-b border-black/5 bg-[#F7F3EA]/95 backdrop-blur">
       <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-2 px-3 sm:px-4">
@@ -45,7 +56,7 @@ export function Navbar({
           Vocab Studio
         </button>
 
-        {/* แสดงเฉพาะจอใหญ่ กันล้นบน iPhone */}
+        {/* แสดงเฉพาะจอ md ขึ้นไป */}
         <nav className="hidden md:flex items-center gap-1">
           {NAV_ITEMS.map((item) => (
             <button
@@ -72,11 +83,12 @@ export function Navbar({
             {username}
           </button>
 
+          {/* ซ่อน ☰ บนจอ md ขึ้นไป เพื่อไม่ให้ซ้ำกับแท็บแนวนอน */}
           <button
             type="button"
             onClick={() => setMenuOpen((v) => !v)}
             aria-label="เปิดเมนู"
-            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-black/10 bg-white text-[#2D3142] cursor-pointer"
+            className="flex md:hidden h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-black/10 bg-white text-[#2D3142] cursor-pointer"
           >
             ☰
           </button>
@@ -84,11 +96,13 @@ export function Navbar({
       </div>
 
       {menuOpen && (
-        <div className="border-t border-black/5 bg-[#F7F3EA] px-4 py-3 space-y-1.5">
+        <div className="md:hidden border-t border-black/5 bg-[#F7F3EA] px-4 py-3 space-y-1.5">
           <button
             type="button"
             onClick={() => go('home')}
-            className="block w-full rounded-lg px-3 py-2 text-left text-sm font-semibold hover:bg-black/5"
+            className={`block w-full rounded-lg px-3 py-2 text-left text-sm font-semibold ${
+              activeScreen === 'home' ? 'bg-[#2D3142] text-white' : 'hover:bg-black/5'
+            }`}
           >
             หน้าหลัก
           </button>
@@ -97,7 +111,9 @@ export function Navbar({
               key={item.id}
               type="button"
               onClick={() => go(item.id)}
-              className="block w-full rounded-lg px-3 py-2 text-left text-sm font-semibold hover:bg-black/5"
+              className={`block w-full rounded-lg px-3 py-2 text-left text-sm font-semibold ${
+                activeScreen === item.id ? 'bg-[#2D3142] text-white' : 'hover:bg-black/5'
+              }`}
             >
               {item.label}
             </button>
