@@ -6,6 +6,8 @@ import { FixIdBadge } from '../FixIdBadge';
 interface SettingsMenuProps {
   username?: string;
   onUsernameChange?: (name: string) => void;
+  avatarId?: string;
+  onAvatarChange?: (id: string) => void;
   selectedVoice: VoiceId;
   onVoiceChange: (voice: VoiceId) => void;
   themes: ThemeConfig[];
@@ -17,7 +19,26 @@ interface SettingsMenuProps {
   onClose: () => void;
 }
 
+const AVATAR_OPTIONS = [
+  { id: 'cat', label: 'แมว', icon: '🐱' },
+  { id: 'spark', label: 'ประกาย', icon: '✨' },
+  { id: 'moon', label: 'พระจันทร์', icon: '🌙' },
+  { id: 'book', label: 'สมุด', icon: '📘' },
+  { id: 'star', label: 'ดาว', icon: '⭐' },
+  { id: 'sprout', label: 'ต้นกล้า', icon: '🌱' },
+];
+
+const FONT_SIZE_OPTIONS = [
+  { id: 'sm' as const, label: 'เล็ก', sample: 'A-' },
+  { id: 'md' as const, label: 'ปกติ', sample: 'A' },
+  { id: 'lg' as const, label: 'ใหญ่', sample: 'A+' },
+];
+
 export function SettingsMenu({
+  username = '',
+  onUsernameChange,
+  avatarId = 'cat',
+  onAvatarChange,
   selectedVoice,
   onVoiceChange,
   themes,
@@ -26,8 +47,15 @@ export function SettingsMenu({
   fontSize,
   onFontSizeChange,
   isDarkMode,
+  onClose,
 }: SettingsMenuProps) {
-  const [openSection, setOpenSection] = React.useState<'voice' | 'theme' | 'font' | null>(null);
+  const [openSection, setOpenSection] = React.useState<'profile' | 'voice' | 'theme' | 'font' | null>('profile');
+  const [nameDraft, setNameDraft] = React.useState(username);
+  const [savedToast, setSavedToast] = React.useState(false);
+
+  React.useEffect(() => {
+    setNameDraft(username);
+  }, [username]);
 
   const surfaceSubtle = isDarkMode
     ? 'bg-[#F4EDE0]/70 border-[#E3D7BE]'
@@ -39,19 +67,88 @@ export function SettingsMenu({
   const textPrimary = isDarkMode ? 'text-[#2D2A24]' : 'text-[#2D3142]';
   const textMuted = isDarkMode ? 'text-[#6B6254]' : 'text-gray-500';
   const hoverItem = isDarkMode ? 'hover:bg-[#F1E8D6]' : 'hover:bg-gray-50';
+  const activeBtn = isDarkMode
+    ? 'bg-[#3D362B] border-[#3D362B] text-white font-bold shadow-sm'
+    : 'bg-[#2D3142] border-[#2D3142] text-white font-bold shadow-sm';
 
-  const toggleSection = (section: 'voice' | 'theme' | 'font') => {
+  const toggleSection = (section: 'profile' | 'voice' | 'theme' | 'font') => {
     setOpenSection((prev) => (prev === section ? null : section));
   };
 
-  const FONT_SIZE_OPTIONS = [
-    { id: 'sm' as const, label: 'เล็ก', sample: 'A-' },
-    { id: 'md' as const, label: 'ปกติ', sample: 'A' },
-    { id: 'lg' as const, label: 'ใหญ่', sample: 'A+' },
-  ];
+  const handleSaveName = (e: React.FormEvent) => {
+    e.preventDefault();
+    const trimmed = nameDraft.trim();
+    if (trimmed && onUsernameChange) {
+      onUsernameChange(trimmed);
+      setSavedToast(true);
+      window.setTimeout(() => setSavedToast(false), 1500);
+    }
+  };
 
   return (
     <div className="space-y-1.5 pt-1">
+      {/* 0. โปรไฟล์ + Fix ID */}
+      <div className={`border rounded-xl overflow-hidden ${dividerColor}`}>
+        <button
+          type="button"
+          onClick={() => toggleSection('profile')}
+          className={`w-full px-3 py-2 flex items-center justify-between text-xs font-semibold ${textPrimary} ${hoverItem}`}
+        >
+          <span>👤 โปรไฟล์</span>
+          <span className={`text-[10px] ${textMuted}`}>
+            {openSection === 'profile' ? '▲' : '▼'}
+          </span>
+        </button>
+
+        {openSection === 'profile' && (
+          <div className={`p-2.5 border-t space-y-2.5 ${surfaceSubtle}`}>
+            <div className="flex items-center justify-between gap-2">
+              <span className={`text-[11px] font-semibold ${textMuted}`}>รหัสย้ายเครื่อง</span>
+              <FixIdBadge />
+            </div>
+
+            {onUsernameChange && (
+              <form onSubmit={handleSaveName} className="flex gap-1.5">
+                <input
+                  type="text"
+                  value={nameDraft}
+                  onChange={(e) => setNameDraft(e.target.value)}
+                  placeholder="ชื่อผู้ใช้งาน"
+                  className={`min-w-0 flex-1 rounded-lg border px-2.5 py-1.5 text-xs outline-none ${surfaceInput}`}
+                />
+                <button
+                  type="submit"
+                  className={`rounded-lg border px-3 py-1.5 text-xs cursor-pointer ${activeBtn}`}
+                >
+                  {savedToast ? '✓' : 'บันทึก'}
+                </button>
+              </form>
+            )}
+
+            {onAvatarChange && (
+              <div className="grid grid-cols-3 gap-1.5">
+                {AVATAR_OPTIONS.map((av) => {
+                  const isActive = avatarId === av.id;
+                  return (
+                    <button
+                      key={av.id}
+                      type="button"
+                      onClick={() => onAvatarChange(av.id)}
+                      className={`px-2 py-1.5 rounded-lg border text-xs flex items-center justify-center gap-1 transition-all ${
+                        isActive ? activeBtn : `${surfaceInput} hover:opacity-85`
+                      }`}
+                    >
+                      <span>{av.icon}</span>
+                      <span>{av.label}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+          </div>
+        )}
+      </div>
+
       {/* 1. เมนูเสียงอ่าน */}
       <div className={`border rounded-xl overflow-hidden ${dividerColor}`}>
         <button
@@ -78,9 +175,7 @@ export function SettingsMenu({
                     type="button"
                     onClick={() => onVoiceChange(voice.id)}
                     className={`px-2.5 py-2 rounded-lg border text-left transition-all flex flex-col gap-0.5 ${
-                      isActive
-                        ? `${isDarkMode ? 'bg-[#3D362B] border-[#3D362B]' : 'bg-[#2D3142] border-[#2D3142]'} text-white font-bold shadow-sm`
-                        : `${surfaceInput} hover:opacity-85`
+                      isActive ? activeBtn : `${surfaceInput} hover:opacity-85`
                     }`}
                   >
                     <div className="flex items-center justify-between">
@@ -169,9 +264,7 @@ export function SettingsMenu({
                     type="button"
                     onClick={() => onFontSizeChange(opt.id)}
                     className={`py-1.5 rounded-lg border text-xs transition-all flex flex-col items-center gap-0.5 ${
-                      isActive
-                        ? `${isDarkMode ? 'bg-[#3D362B] border-[#3D362B]' : 'bg-[#2D3142] border-[#2D3142]'} text-white font-bold shadow-sm`
-                        : `${surfaceInput} hover:opacity-85`
+                      isActive ? activeBtn : `${surfaceInput} hover:opacity-85`
                     }`}
                   >
                     <span className="font-bold leading-none">{opt.sample}</span>
@@ -183,6 +276,14 @@ export function SettingsMenu({
           </div>
         )}
       </div>
+
+      <button
+        type="button"
+        onClick={onClose}
+        className={`w-full mt-1 py-1.5 rounded-xl border text-xs font-semibold ${dividerColor} ${textMuted} ${hoverItem}`}
+      >
+        ปิด
+      </button>
     </div>
   );
 }
