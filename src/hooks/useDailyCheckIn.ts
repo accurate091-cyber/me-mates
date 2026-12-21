@@ -25,6 +25,7 @@ export function useDailyCheckIn(username: string | null) {
   const [isClaiming, setIsClaiming] = useState(false);
   const [currentStreak, setCurrentStreak] = useState(0);
   const [pixieDust, setPixieDust] = useState(0);
+  const [fixId, setFixId] = useState<string | null>(null);
   const [claimResult, setClaimResult] = useState<CheckInResult | null>(null);
   const [error, setError] = useState<string | null>(null);
 
@@ -34,15 +35,18 @@ export function useDailyCheckIn(username: string | null) {
     const checkStatus = async () => {
       const { data, error: fetchError } = await supabase
         .from('user_profiles')
-        .select('pixie_dust, current_streak, last_checkin_date')
+        .select('fix_id, pixie_dust, current_streak, last_checkin_date')
         .eq('username', username)
-        .single();
+        .maybeSingle();
 
-      if (fetchError || !data) {
+      if (fetchError) {
         console.error('Failed to check daily status:', fetchError);
         return;
       }
 
+      if (!data) return;
+
+      setFixId(data.fix_id ?? null);
       setPixieDust(data.pixie_dust ?? 0);
       setCurrentStreak(data.current_streak ?? 0);
 
@@ -90,6 +94,7 @@ export function useDailyCheckIn(username: string | null) {
     isClaiming,
     currentStreak,
     pixieDust,
+    fixId,
     claimResult,
     error,
     claimCheckIn,
