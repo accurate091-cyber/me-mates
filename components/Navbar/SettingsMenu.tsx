@@ -8,6 +8,7 @@ interface SettingsMenuProps {
   onUsernameChange?: (name: string) => void;
   avatarId?: string;
   onAvatarChange?: (id: string) => void;
+  fixId?: string | null; // <--- เพิ่มตรงนี้
   selectedVoice: VoiceId;
   onVoiceChange: (voice: VoiceId) => void;
   themes: ThemeConfig[];
@@ -39,6 +40,7 @@ export function SettingsMenu({
   onUsernameChange,
   avatarId = 'cat',
   onAvatarChange,
+  fixId, // <--- รับ prop ตรงนี้
   selectedVoice,
   onVoiceChange,
   themes,
@@ -102,10 +104,8 @@ export function SettingsMenu({
 
         {openSection === 'profile' && (
           <div className={`p-2.5 border-t space-y-2.5 ${surfaceSubtle}`}>
-            <div className="flex items-center justify-between gap-2">
-              <span className={`text-[11px] font-semibold ${textMuted}`}>รหัสย้ายเครื่อง</span>
-              <FixIdBadge />
-            </div>
+            {/* <--- แก้ตรงนี้ให้ส่ง fixId เข้าไป */}
+            {fixId && <FixIdBadge fixId={fixId} className="w-full" />}
 
             {onUsernameChange && (
               <form onSubmit={handleSaveName} className="flex gap-1.5">
