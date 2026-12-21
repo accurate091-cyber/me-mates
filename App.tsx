@@ -257,17 +257,27 @@ export function App() {
         streak={checkIn.currentStreak}
         pixieDust={checkIn.pixieDust}
         fixId={checkIn.fixId} // <-- เพิ่มบรรทัดนี้
-        onSave={({ username: newName, avatarId: newAvatar }) => {
+onSave={async ({ username: newName, avatarId: newAvatar }) => {
           setUsername(newName);
           setAvatarId(newAvatar);
           setIsRegistered(true);
           safeSetStorage('me-mates-avatar', newAvatar);
           safeSetStorage('me-mates-registered', 'true');
+
+          const { error } = await supabase
+            .from('user_profiles')
+            .upsert(
+              { username: newName, theme_id: themeId },
+              { onConflict: 'username', ignoreDuplicates: true }
+            );
+
+          if (error) {
+            console.error('Failed to sync profile to Supabase:', error);
+          }
         }}
         onClose={() => setProfileOpen(false)}
       />
     </div>
   );
 }
-
 export default App;
