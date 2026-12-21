@@ -6,6 +6,8 @@ import { useStudyLogic } from './hooks/useStudyLogic';
 import { useVocabSearch } from './hooks/useVocabSearch';
 import { supabase } from './services/supabaseClient';
 import { FloatingNav } from './components/FloatingNav';
+import { SettingsMenu } from './components/SettingsMenu';
+import type { VoiceId } from './services/audioService';
 import {
   THEMES,
   getThemeById,
@@ -20,6 +22,8 @@ import { HomeSection } from './components/views/HomeSection';
 import { SpellingStudioView } from './components/views/SpellingStudioView';
 import { DailyCheckInModal } from './src/components/DailyCheckInModal';
 import { ProfileModal } from './components/ProfileModal';
+
+type FontSize = 'sm' | 'md' | 'lg';
 
 function safeGetStorage(key: string): string | null {
   try {
@@ -55,6 +59,12 @@ function renderHighlightedExample(example: string, targetWord: string) {
   );
 }
 
+const FONT_SIZE_CLASS: Record<FontSize, string> = {
+  sm: 'text-[14px]',
+  md: 'text-[16px]',
+  lg: 'text-[18px]',
+};
+
 export function App() {
   const [activeScreen, setActiveScreen] = useState<ScreenMode>('home');
   const [themeId, setThemeId] = useState<ThemeId>(() => {
@@ -68,12 +78,20 @@ export function App() {
     return safeGetStorage('me-mates-username') || 'ผู้เรียน';
   });
   const [profileOpen, setProfileOpen] = useState(false);
+  const [settingsOpen, setSettingsOpen] = useState(false);
   const [avatarId, setAvatarId] = useState<string>(
     () => safeGetStorage('me-mates-avatar') || 'cat'
   );
   const [isRegistered, setIsRegistered] = useState<boolean>(
     () => safeGetStorage('me-mates-registered') === 'true'
   );
+  const [fontSize, setFontSize] = useState<FontSize>(() => {
+    const saved = safeGetStorage('me-mates-font-size') as FontSize | null;
+    return saved === 'sm' || saved === 'md' || saved === 'lg' ? saved : 'md';
+  });
+  const [selectedVoice, setSelectedVoice] = useState<VoiceId>(() => {
+    return (safeGetStorage('me-mates-voice') as VoiceId) || ('en-GB-female' as VoiceId);
+  });
 
   useEffect(() => {
     safeSetStorage('me-mates-username', username);
@@ -82,6 +100,18 @@ export function App() {
   useEffect(() => {
     safeSetStorage('me-mates-theme', themeId);
   }, [themeId]);
+
+  useEffect(() => {
+    safeSetStorage('me-mates-avatar', avatarId);
+  }, [avatarId]);
+
+  useEffect(() => {
+    safeSetStorage('me-mates-font-size', fontSize);
+  }, [fontSize]);
+
+  useEffect(() => {
+    safeSetStorage('me-mates-voice', selectedVoice);
+  }, [selectedVoice]);
 
   const {
     words,
@@ -152,9 +182,79 @@ export function App() {
     ? words.some((w) => w.word.toLowerCase() === aiResult.word.toLowerCase())
     : false;
 
+  const handleSaveProfile = async ({
+    username: newName,
+    avatarId: newAvatar,
+  }: {
+    username: string;
+    avatarId: string;
+  }) => {
+    const prevName = username;
+    const currentFixId = checkIn.fixId;
+
+    setUsername(newName);
+    setAvatarId(newAvatar);
+    setIsRegistered(true);
+    safeSetStorage('me-mates-avatar', newAvatar);
+    safeSetStorage('me-mates-registered', 'true');
+
+    if (currentFixId) {
+      const { error } = await supabase
+        .from('user_profiles')
+        .update({ username: newName, theme_id: themeId })
+        .eq('fix_id', currentFixId);
+
+      if (error) {
+        console.error('Failed to rename profile by fix_id:', error);
+        setUsername(prevName);
+      }
+      return;
+    }
+
+    const { error } = await supabase
+      .from('user_profiles')
+      .upsert(
+        { username: newName, theme_id: themeId },
+        { onConflict: 'username', ignoreDuplicates: true }
+      );
+
+    if (error) {
+      console.error('Failed to sync profile to Supabase:', error);
+    }
+  };
+
+  const handleRestoreByFixId = async (fixIdInput: string) => {
+    const { data, error } = await supabase
+      .from('user_profiles')
+      .select('username, theme_id, fix_id')
+      .eq('fix_id', fixIdInput)
+      .maybeSingle();
+
+    if (error) {
+      console.error('Failed to restore profile by fix_id:', error);
+      return { ok: false, message: 'เกิดข้อผิดพลาดในการเชื่อมต่อ กรุณาลองใหม่' };
+    }
+
+    if (!data) {
+      return { ok: false, message: 'ไม่พบโปรไฟล์ที่ใช้ Fix ID นี้' };
+    }
+
+    setUsername(data.username);
+    setIsRegistered(true);
+    safeSetStorage('me-mates-registered', 'true');
+    safeSetStorage('me-mates-username', data.username);
+
+    if (data.theme_id && THEMES.some((t) => t.id === data.theme_id)) {
+      setThemeId(data.theme_id as ThemeId);
+    }
+
+    return { ok: true, message: `กู้คืนโปรไฟล์ "${data.username}" สำเร็จแล้ว!` };
+  };
+
   return (
     <div
-      className={`min-h-screen w-full overflow-x-hidden transition-all duration-300 text-[#2D3142] ${theme.bg} ${
+      data-font-size={fontSize}
+      className={`min-h-screen w-full overflow-x-hidden transition-all duration-300 text-[#2D3142] ${FONT_SIZE_CLASS[fontSize]} ${theme.bg} ${
         darkMode ? 'dark-soft' : ''
       }`}
     >
@@ -246,7 +346,51 @@ export function App() {
       <BottomNav
         activeScreen={activeScreen}
         onScreenChange={setActiveScreen}
+        onOpenSettings={() => setSettingsOpen(true)}
       />
+
+      {settingsOpen && (
+        <div
+          className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/45 p-3 backdrop-blur-[2px]"
+          onClick={() => setSettingsOpen(false)}
+        >
+          <div
+            className="w-full max-w-md max-h-[85vh] overflow-y-auto rounded-3xl bg-[#F7F3EA] p-4 shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="mb-2 flex items-center justify-between px-1">
+              <h2 className="text-base font-extrabold text-[#2D3142]">ตั้งค่า</h2>
+              <button
+                type="button"
+                onClick={() => {
+                  setSettingsOpen(false);
+                  setProfileOpen(true);
+                }}
+                className="rounded-full border border-black/10 bg-white px-3 py-1 text-xs font-semibold text-[#2D3142]"
+              >
+                ซิงก์ / กู้คืน Fix ID
+              </button>
+            </div>
+
+            <SettingsMenu
+              username={username}
+              onUsernameChange={(name) => handleSaveProfile({ username: name, avatarId })}
+              avatarId={avatarId}
+              onAvatarChange={(nextAvatar) => handleSaveProfile({ username, avatarId: nextAvatar })}
+              fixId={checkIn.fixId}
+              selectedVoice={selectedVoice}
+              onVoiceChange={setSelectedVoice}
+              themes={THEMES}
+              themeId={themeId}
+              onThemeChange={setThemeId}
+              fontSize={fontSize}
+              onFontSizeChange={setFontSize}
+              isDarkMode={darkMode}
+              onClose={() => setSettingsOpen(false)}
+            />
+          </div>
+        </div>
+      )}
 
       <DailyCheckInModal
         isOpen={checkIn.isOpen}
@@ -266,67 +410,8 @@ export function App() {
         streak={checkIn.currentStreak}
         pixieDust={checkIn.pixieDust}
         fixId={checkIn.fixId}
-        onSave={async ({ username: newName, avatarId: newAvatar }) => {
-          const prevName = username;
-          const currentFixId = checkIn.fixId;
-
-          setUsername(newName);
-          setAvatarId(newAvatar);
-          setIsRegistered(true);
-          safeSetStorage('me-mates-avatar', newAvatar);
-          safeSetStorage('me-mates-registered', 'true');
-
-          if (currentFixId) {
-            const { error } = await supabase
-              .from('user_profiles')
-              .update({ username: newName, theme_id: themeId })
-              .eq('fix_id', currentFixId);
-
-            if (error) {
-              console.error('Failed to rename profile by fix_id:', error);
-              setUsername(prevName);
-            }
-            return;
-          }
-
-          const { error } = await supabase
-            .from('user_profiles')
-            .upsert(
-              { username: newName, theme_id: themeId },
-              { onConflict: 'username', ignoreDuplicates: true }
-            );
-
-          if (error) {
-            console.error('Failed to sync profile to Supabase:', error);
-          }
-        }}
-        onRestoreByFixId={async (fixIdInput) => {
-          const { data, error } = await supabase
-            .from('user_profiles')
-            .select('username, theme_id, fix_id')
-            .eq('fix_id', fixIdInput)
-            .maybeSingle();
-
-          if (error) {
-            console.error('Failed to restore profile by fix_id:', error);
-            return { ok: false, message: 'เกิดข้อผิดพลาดในการเชื่อมต่อ กรุณาลองใหม่' };
-          }
-
-          if (!data) {
-            return { ok: false, message: 'ไม่พบโปรไฟล์ที่ใช้ Fix ID นี้' };
-          }
-
-          setUsername(data.username);
-          setIsRegistered(true);
-          safeSetStorage('me-mates-registered', 'true');
-          safeSetStorage('me-mates-username', data.username);
-
-          if (data.theme_id && THEMES.some((t) => t.id === data.theme_id)) {
-            setThemeId(data.theme_id as ThemeId);
-          }
-
-          return { ok: true, message: `กู้คืนโปรไฟล์ "${data.username}" สำเร็จแล้ว!` };
-        }}
+        onSave={handleSaveProfile}
+        onRestoreByFixId={handleRestoreByFixId}
         onClose={() => setProfileOpen(false)}
       />
     </div>
