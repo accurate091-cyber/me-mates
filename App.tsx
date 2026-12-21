@@ -240,6 +240,8 @@ export function App() {
         )}
       </main>
 
+      <FloatingNav onSelect={(view) => setActiveScreen(view)} />
+
       <DailyCheckInModal
         isOpen={checkIn.isOpen}
         isClaiming={checkIn.isClaiming}
