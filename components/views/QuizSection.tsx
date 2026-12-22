@@ -26,28 +26,17 @@ export function QuizSection({
   preferHumanAudio = true,
   onCompleteDiagnostic,
 }: QuizSectionProps) {
-  if (questions.length === 0) {
-    const isDiagnostic = mode === 'diagnostic';
+  const isDiagnostic = mode === 'diagnostic';
 
+  if (!isDiagnostic && questions.length === 0) {
     return (
       <div className="mx-auto max-w-2xl space-y-3 px-6 py-12 text-center">
         <p
-          className={`text-base font-bold ${
-            darkMode ? 'text-white' : 'text-[#2D3142]'
-          }`}
-        >
-          {isDiagnostic
-            ? 'ยังไม่มีชุดแบบทดสอบ TOEIC เบื้องต้น'
-            : 'ยังไม่มีคำศัพท์ที่จำได้แล้ว'}
-        </p>
-        <p
-          className={`text-sm ${
+          className={`text-base font-bold ${ darkMode ? 'text-white' : 'text-[#2D3142]' }`} > ยังไม่มีคำศัพท์ที่จำได้แล้ว </p> <p className={`text-sm ${
             darkMode ? 'text-slate-300' : 'text-gray-500'
           }`}
         >
-          {isDiagnostic
-            ? 'ตรวจสอบชุดคำถาม TOEIC (Grammar 10 + Listening 10) หรือกลับไปทวนคำศัพท์ในหน้าแฟลชการ์ดก่อนนะครับ'
-            : 'ลองไปฝึกในหน้าแฟลชการ์ดแล้วกด “จำได้แล้ว” ก่อนนะครับ แล้วคำเหล่านั้นจะมาออกในแบบทดสอบนี้'}
+          ลองไปฝึกในหน้าแฟลชการ์ดแล้วกด “จำได้แล้ว” ก่อนนะครับ แล้วคำเหล่านั้นจะมาออกในแบบทดสอบนี้
         </p>
         <button
           type="button"
