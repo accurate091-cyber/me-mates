@@ -5,13 +5,15 @@ import { BottomNav } from './components/BottomNav';
 import { useDailyCheckIn } from './src/hooks/useDailyCheckIn';
 import { useStudyLogic } from './hooks/useStudyLogic';
 import { useVocabSearch } from './hooks/useVocabSearch';
-import { useIsLandscape } from './hooks/useIsLandscape';
 import { useProfileSync } from './hooks/useProfileSync';
 import { safeGetStorage, safeSetStorage } from './utils/storage';
 import { renderHighlightedExample } from './utils/highlightExample';
 import { FloatingNav } from './components/FloatingNav';
 import { SettingsModal } from './components/SettingsModal';
 import { audioService, type VoiceId } from './services/audioService';
+import { useIsLandscape } from './hooks/useIsLandscape';
+import { safeGetStorage, safeSetStorage } from './utils/storage';
+import { renderHighlightedExample } from './utils/highlightExample';
 import {
   THEMES,
   getThemeById,
