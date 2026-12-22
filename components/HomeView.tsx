@@ -4,6 +4,7 @@ import type { ThemeConfig } from '../themes';
 import type { ScreenMode } from './Navbar';
 import { WordOfDayCard, type HomeWordItem } from './home/WordOfDayCard';
 import { AiInsightCard, type StudyStatsSummary } from './home/AiInsightCard';
+import type { DiagnosticConfig } from './views/HomeSection';
 
 interface HomeViewProps {
   username: string;
@@ -14,12 +15,25 @@ interface HomeViewProps {
   darkMode: boolean;
   theme: ThemeConfig;
   onNavigate: (screen: ScreenMode) => void;
+  isProfileReady?: boolean;
+  diagnosticConfig?: DiagnosticConfig;
+  onOpenProfile?: () => void;
 }
 
 const CHEER_LINES = [
   'Small steps every day build big confidence.',
   'อุ่นเครื่องวันละนิด ก่อนเข้าสนามจริงแบบไม่ต้องรีบ',
   'จำได้เพิ่มอีกคำในวันนี้ ก็คือแต้มต่อที่เพิ่มขึ้นแล้ว',
+  'Consistency beats intensity every single time.',
+  'ไม่ต้องเพอร์เฟกต์ตั้งแต่รอบแรก แค่ออกเสียงต่อก็ชนะแล้ว',
+  'Every word you review is a brick in your fluency.',
+  'วันนี้ฟังออกอีกนิด พรุ่งนี้จะยิ่งจับใจความได้ไวขึ้น',
+  'Progress is still progress, even at 0.6x speed.',
+  'เหนื่อยได้แต่ไม่ต้องทิ้งจังหวะ พักสั้น ๆ แล้วกลับมาทวนต่อ',
+  'Your future self will thank you for showing up today.',
+  'คำศัพท์ที่เคยสะดุด วันหนึ่งจะกลายเป็นคำที่คุ้นหูเอง',
+  'Listen closely, speak boldly, and keep going.',
+  'สตรีคยาว ๆ เริ่มจากคำเดียวที่คุณไม่ยอมกดข้ามวันนี้',
 ];
 
 export function HomeView({
@@ -31,11 +45,30 @@ export function HomeView({
   darkMode,
   theme,
   onNavigate,
+  isProfileReady = false,
+  diagnosticConfig,
+  onOpenProfile,
 }: HomeViewProps) {
   const cheerLine = useMemo(() => {
     const dayIndex = new Date().getDate() % CHEER_LINES.length;
     return CHEER_LINES[dayIndex];
   }, []);
+
+  const grammarCount = diagnosticConfig?.grammarQuestions ?? 10;
+  const listeningCount = diagnosticConfig?.listeningQuestions ?? 10;
+  const preferHumanAudio = diagnosticConfig?.preferHumanAudio ?? true;
+
+  const focusPreview = useMemo(() => {
+    const learningWords = words
+      .filter((w) => w.status === 'learning')
+      .slice(0, 3)
+      .map((w) => w.word);
+    const newCount = Math.max(
+      0,
+      stats.total - stats.mastered - stats.learning
+    );
+    return { learningWords, newCount };
+  }, [words, stats]);
 
   const surface = darkMode
     ? 'bg-[#FBF7EE]/95 border-[#E3D7BE] text-[#2D2A24]'
@@ -49,30 +82,55 @@ export function HomeView({
 
   return (
     <div className="px-6 max-w-2xl mx-auto space-y-4">
-      {/* 1. ประโยคเชียร์อัพ + ทางลัดเริ่มท่องศัพท์ทันที */}
+      {/* 1. ประโยคเชียร์อัพ + ปุ่มตามสถานะโปรไฟล์ */}
       <section className={`relative overflow-hidden border rounded-2xl p-5 shadow-sm ${surface}`}>
         <div className="relative z-10 pr-28 sm:pr-44 space-y-3">
           <div className="space-y-1">
-            <p className="text-xs font-semibold text-gray-500">
-              สวัสดี, {username || 'ผู้เรียน'}
-            </p>
+            <div className="flex flex-wrap items-center gap-2">
+              <p className="text-xs font-semibold text-gray-500">
+                สวัสดี, {username || 'ผู้เรียน'}
+              </p>
+              <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-bold text-amber-900">
+                วิเชียรมาศธาตุดิน
+              </span>
+            </div>
             <h2 className={`text-xl sm:text-2xl font-extrabold leading-snug ${theme.accentText}`}>
               {cheerLine}
             </h2>
           </div>
 
-          <button
-            type="button"
-            onClick={() => onNavigate('flashcard')}
-            className={`px-4 py-2 rounded-xl border text-xs font-extrabold transition-colors shrink-0 ${theme.buttonBg} ${theme.accentText}`}
-          >
-            เริ่มท่องศัพท์ →
-          </button>
+          <div className="flex flex-wrap items-center gap-2">
+            {isProfileReady ? (
+              <button
+                type="button"
+                onClick={() => onNavigate('quiz')}
+                className={`px-4 py-2 rounded-xl border text-xs font-extrabold transition-colors shrink-0 ${theme.buttonBg} ${theme.accentText}`}
+              >
+                ทดสอบภาษาอังกฤษเบื้องต้น ({grammarCount}+{listeningCount}) →
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={() => onOpenProfile?.()}
+                className={`px-4 py-2 rounded-xl border text-xs font-extrabold transition-colors shrink-0 ${theme.buttonBg} ${theme.accentText}`}
+              >
+                เข้าสู่ระบบโปรไฟล์เพื่อเริ่มทดสอบ →
+              </button>
+            )}
+
+            <button
+              type="button"
+              onClick={() => onNavigate('flashcard')}
+              className="px-3.5 py-2 rounded-xl border border-black/10 bg-white/80 text-xs font-bold text-[#2D3142] transition-colors shrink-0"
+            >
+              เริ่มท่องศัพท์
+            </button>
+          </div>
         </div>
 
         <img
           src={`${import.meta.env.BASE_URL}images/cat-mascot.png`}
-          alt="Cat mascot"
+          alt="น้องมาสคอตวิเชียรมาศธาตุดิน"
           className="pointer-events-none absolute inset-y-0 right-2 h-full w-auto object-contain object-bottom"
         />
       </section>
@@ -100,7 +158,7 @@ export function HomeView({
         </div>
       </section>
 
-      {/* 2. Word of the Day (สลับขึ้นมาอยู่ก่อนความคืบหน้า) */}
+      {/* 2. Word of the Day */}
       <WordOfDayCard
         words={words}
         darkMode={darkMode}
@@ -142,7 +200,7 @@ export function HomeView({
         </div>
       </section>
 
-      {/* 4. วิเคราะห์โดย AI ครึ่งซ้าย + เว้นครึ่งขวาไว้รอไอเดีย */}
+      {/* 4. วิเคราะห์โดย AI + สรุปจุดเน้นแบบทดสอบ 10+10 */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-start">
         <AiInsightCard
           words={words}
@@ -150,7 +208,39 @@ export function HomeView({
           darkMode={darkMode}
           theme={theme}
         />
-        <div aria-hidden="true" className="hidden md:block" />
+
+        <section className={`border rounded-2xl p-5 shadow-sm space-y-3 ${surface}`}>
+          <div className="flex items-center justify-between">
+            <h3 className={`text-sm font-extrabold ${theme.accentText}`}>
+              แผนทดสอบเบื้องต้น
+            </h3>
+            <span className="text-[11px] font-semibold text-gray-500">
+              {preferHumanAudio ? 'Listening เน้นเสียงคนจริง' : 'โหมดมาตรฐาน'}
+            </span>
+          </div>
+
+          <div className="grid grid-cols-2 gap-2 text-xs">
+            <div className={`border rounded-xl p-2.5 ${statSurface}`}>
+              <p className="font-extrabold text-[#2D3142]">Grammar</p>
+              <p className="text-[11px] text-gray-500">{grammarCount} ข้อ</p>
+            </div>
+            <div className={`border rounded-xl p-2.5 ${statSurface}`}>
+              <p className="font-extrabold text-[#2D3142]">Listening</p>
+              <p className="text-[11px] text-gray-500">{listeningCount} ข้อ</p>
+            </div>
+          </div>
+
+          <div className="text-xs text-gray-600 space-y-1">
+            <p className="font-semibold text-[#2D3142]">
+              คำที่ควรทวนเพิ่ม ({focusPreview.newCount} คำใหม่):
+            </p>
+            <p className="truncate">
+              {focusPreview.learningWords.length > 0
+                ? focusPreview.learningWords.join(', ')
+                : 'พร้อมเก็บคำใหม่ในคลังได้เลย'}
+            </p>
+          </div>
+        </section>
       </div>
 
       {/* 5. ทางลัดไปโหมดหลักและคู่มือ */}
@@ -176,8 +266,8 @@ export function HomeView({
           onClick={() => onNavigate('quiz')}
           className={`p-3 rounded-2xl border text-left transition-colors ${theme.buttonBg} ${theme.accentText}`}
         >
-          <p className="text-sm font-extrabold">เกม</p>
-          <p className="text-[11px] text-gray-600 mt-0.5">ทดสอบความแม่น</p>
+          <p className="text-sm font-extrabold">เกม / แบบทดสอบ</p>
+          <p className="text-[11px] text-gray-600 mt-0.5">Grammar & Listening</p>
         </button>
         <button
           type="button"
