@@ -4,6 +4,9 @@ import { BottomNav } from './components/BottomNav';
 import { useDailyCheckIn } from './src/hooks/useDailyCheckIn';
 import { useStudyLogic } from './hooks/useStudyLogic';
 import { useVocabSearch } from './hooks/useVocabSearch';
+import { useIsLandscape } from './hooks/useIsLandscape';
+import { safeGetStorage, safeSetStorage } from './utils/storage';
+import { renderHighlightedExample } from './utils/highlightExample';
 import { supabase } from './services/supabaseClient';
 import { FloatingNav } from './components/FloatingNav';
 import { SettingsMenu } from './components/Navbar/SettingsMenu';
@@ -30,66 +33,14 @@ interface DiagnosticScores {
   listening?: number;
 }
 
-function useIsLandscape(): boolean {
-  const [isLandscape, setIsLandscape] = useState<boolean>(() => {
-    if (typeof window === 'undefined' || !window.matchMedia) return false;
-    return window.matchMedia('(orientation: landscape)').matches;
-  });
-
-  useEffect(() => {
-    if (typeof window === 'undefined' || !window.matchMedia) return;
-    const mediaQuery = window.matchMedia('(orientation: landscape)');
-    const handleChange = () => setIsLandscape(mediaQuery.matches);
-
-    handleChange();
-    mediaQuery.addEventListener('change', handleChange);
-    return () => mediaQuery.removeEventListener('change', handleChange);
-  }, []);
-
-  return isLandscape;
-}
-
-function safeGetStorage(key: string): string | null {
-  try {
-    return window.localStorage.getItem(key);
-  } catch {
-    return null;
-  }
-}
-
-function safeSetStorage(key: string, value: string): void {
-  try {
-    window.localStorage.setItem(key, value);
-  } catch {
-    // ignore storage errors
-  }
-}
-
-function renderHighlightedExample(example: string, targetWord: string) {
-  const clean = targetWord.trim();
-  if (!clean) return example;
-  const escaped = clean.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  const regex = new RegExp(`(\\b${escaped}\\w*\\b)`, 'gi');
-  const parts = example.split(regex);
-
-  return parts.map((part, idx) =>
-    idx % 2 === 1 ? (
-      <strong key={idx} className="font-extrabold text-[#2D3142] not-italic">
-        {part}
-      </strong>
-    ) : (
-      <React.Fragment key={idx}>{part}</React.Fragment>
-    )
-  );
-}
-
 const FONT_SIZE_CLASS: Record<FontSize, string> = {
   sm: 'text-[14px]',
   md: 'text-[16px]',
   lg: 'text-[18px]',
 };
 
-const BOTTOM_BAR_HIDDEN_SCREENS: ScreenMode[] = ['flashcard', 'quiz', 'spelling'];
+// เอา 'flashcard' ออก เพื่อให้ Bottom Bar แสดงปกติในแนวตั้งเหมือนหน้าโฮม
+const BOTTOM_BAR_HIDDEN_SCREENS: ScreenMode[] = ['quiz', 'spelling'];
 
 export function App() {
   const [activeScreen, setActiveScreen] = useState<ScreenMode>('home');
@@ -105,6 +56,9 @@ export function App() {
 
   const [username, setUsername] = useState<string>(() => {
     return safeGetStorage('me-mates-username') || 'ผู้เรียน';
+  });
+  const [cachedFixId, setCachedFixId] = useState<string | null>(() => {
+    return safeGetStorage('me-mates-fix-id');
   });
   const [profileOpen, setProfileOpen] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
@@ -184,6 +138,16 @@ export function App() {
 
   const checkIn = useDailyCheckIn(username);
 
+  // ซิงก์ fixId จาก useDailyCheckIn ลง localStorage และใช้เป็น fallback เสมอ
+  const effectiveFixId = checkIn.fixId || cachedFixId;
+
+  useEffect(() => {
+    if (checkIn.fixId) {
+      setCachedFixId(checkIn.fixId);
+      safeSetStorage('me-mates-fix-id', checkIn.fixId);
+    }
+  }, [checkIn.fixId]);
+
   const {
     searchQuery,
     setSearchQuery,
@@ -207,7 +171,7 @@ export function App() {
   const showBottomBar =
     !BOTTOM_BAR_HIDDEN_SCREENS.includes(activeScreen) && !isLandscape;
   const showTopNav = !showBottomBar || isLandscape;
-  const hasProfile = Boolean(isRegistered || checkIn.fixId);
+  const hasProfile = Boolean(isRegistered || effectiveFixId);
 
   const stats = useMemo(() => {
     const mastered = words.filter((w) => w.status === 'mastered').length;
@@ -265,7 +229,7 @@ export function App() {
     avatarId: string;
   }) => {
     const prevName = username;
-    const currentFixId = checkIn.fixId;
+    const currentFixId = effectiveFixId;
 
     setUsername(newName);
     setAvatarId(newAvatar);
@@ -286,15 +250,23 @@ export function App() {
       return;
     }
 
-    const { error } = await supabase
+    const { data, error } = await supabase
       .from('user_profiles')
       .upsert(
         { username: newName, theme_id: themeId },
-        { onConflict: 'username', ignoreDuplicates: true }
-      );
+        { onConflict: 'username', ignoreDuplicates: false }
+      )
+      .select('fix_id')
+      .maybeSingle();
 
     if (error) {
       console.error('Failed to sync profile to Supabase:', error);
+      return;
+    }
+
+    if (data?.fix_id) {
+      setCachedFixId(data.fix_id);
+      safeSetStorage('me-mates-fix-id', data.fix_id);
     }
   };
 
@@ -318,6 +290,11 @@ export function App() {
     setIsRegistered(true);
     safeSetStorage('me-mates-registered', 'true');
     safeSetStorage('me-mates-username', data.username);
+
+    if (data.fix_id) {
+      setCachedFixId(data.fix_id);
+      safeSetStorage('me-mates-fix-id', data.fix_id);
+    }
 
     if (data.theme_id && THEMES.some((t) => t.id === data.theme_id)) {
       setThemeId(data.theme_id as ThemeId);
@@ -490,7 +467,7 @@ export function App() {
               onUsernameChange={(name) => handleSaveProfile({ username: name, avatarId })}
               avatarId={avatarId}
               onAvatarChange={(nextAvatar) => handleSaveProfile({ username, avatarId: nextAvatar })}
-              fixId={checkIn.fixId}
+              fixId={effectiveFixId}
               selectedVoice={selectedVoice}
               onVoiceChange={handleVoiceChange}
               themes={THEMES}
@@ -522,7 +499,7 @@ export function App() {
         isRegistered={isRegistered}
         streak={checkIn.currentStreak}
         pixieDust={checkIn.pixieDust}
-        fixId={checkIn.fixId}
+        fixId={effectiveFixId}
         onSave={handleSaveProfile}
         onRestoreByFixId={handleRestoreByFixId}
         onClose={() => setProfileOpen(false)}
