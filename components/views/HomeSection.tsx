@@ -8,6 +8,11 @@ export interface DiagnosticConfig {
   mascotId: string;
 }
 
+export interface DiagnosticScores {
+  grammar?: number;
+  listening?: number;
+}
+
 interface HomeSectionProps {
   username: string;
   words: any[];
@@ -19,6 +24,7 @@ interface HomeSectionProps {
   onNavigate: (screen: any) => void;
   isProfileReady?: boolean;
   diagnosticConfig?: DiagnosticConfig;
+  diagnosticScores?: DiagnosticScores;
   onOpenProfile?: () => void;
 }
 
@@ -28,11 +34,12 @@ export function HomeSection({
   stats,
   streak,
   pixieDust,
-  darkMode,
+  darkMode = false,
   theme,
   onNavigate,
   isProfileReady = false,
   diagnosticConfig,
+  diagnosticScores,
   onOpenProfile,
 }: HomeSectionProps) {
   return (
@@ -47,6 +54,7 @@ export function HomeSection({
       onNavigate={onNavigate}
       isProfileReady={isProfileReady}
       diagnosticConfig={diagnosticConfig}
+      diagnosticScores={diagnosticScores}
       onOpenProfile={onOpenProfile}
     />
   );
