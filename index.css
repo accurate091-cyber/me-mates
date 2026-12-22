@@ -1,8 +1,19 @@
+
 @import "tailwindcss";
 
 @layer base {
+  html,
   body {
+    margin: 0;
+    padding: 0;
+    min-height: 100dvh;
     font-family: 'Nunito', 'Noto Sans Thai', sans-serif;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background-color: #f7f3eb;
+    color: #2b211b;
   }
 }
 
@@ -28,5 +39,61 @@
   .dark-soft .border-gray-100,
   .dark-soft .border-gray-200 {
     border-color: #e3d7be !important;
+  }
+
+  /* กรอบแอปหลัก: เต็มจอบนมือถือ/แท็บเล็ต และบีบสัดส่วนมือถือบนคอมพิวเตอร์ */
+  .app-shell {
+    width: 100%;
+    min-height: 100dvh;
+    margin: 0 auto;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+  }
+
+  /* แถบนำทางด้านบน: ซ่อนเป็นค่าเริ่มต้น ยกเว้นตอน .is-visible หรือแนวนอน */
+  .top-nav {
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    padding-top: max(0.5rem, env(safe-area-inset-top));
+  }
+
+  .top-nav.is-visible {
+    display: flex;
+  }
+
+  .bottom-nav {
+    padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+  }
+}
+
+@media (orientation: landscape) {
+  .top-nav {
+    display: flex;
+  }
+}
+
+@media (min-width: 768px) {
+  body {
+    background: #181412;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+  }
+
+  .app-shell {
+    width: min(430px, 100vw);
+    height: min(932px, 100dvh);
+    max-height: 100dvh;
+    aspect-ratio: 9 / 19.5;
+    overflow-y: auto;
+    border-radius: 28px;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5);
   }
 }
