@@ -39,9 +39,6 @@ const FONT_SIZE_CLASS: Record<FontSize, string> = {
   lg: 'text-[18px]',
 };
 
-const BOTTOM_BAR_HIDDEN_SCREENS: ScreenMode[] = ['quiz', 'spelling'];
-const TOP_NAV_PORTRAIT_SCREENS: ScreenMode[] = ['flashcard'];
-
 export function App() {
   const [activeScreen, setActiveScreen] = useState<ScreenMode>('home');
   const [quizMode, setQuizMode] = useState<QuizSectionMode>('mastered');
@@ -157,10 +154,9 @@ export function App() {
   const theme = getThemeById(themeId);
   const darkMode = isDarkTheme(themeId);
 
-  const showBottomBar =
-    !BOTTOM_BAR_HIDDEN_SCREENS.includes(activeScreen) && !isLandscape;
-  const showTopNav =
-    isLandscape || TOP_NAV_PORTRAIT_SCREENS.includes(activeScreen);
+  // แนวตั้ง: โชว์ Bottom Bar ทุกหน้า และซ่อน Navbar เต็ม (เหลือแค่ Header เล็กด้านบน)
+  const showBottomBar = !isLandscape;
+  const showFullTopNav = isLandscape;
 
   const stats = useMemo(() => {
     const mastered = words.filter((w) => w.status === 'mastered').length;
@@ -222,22 +218,42 @@ export function App() {
         darkMode ? 'dark-soft' : ''
       }`}
     >
-      <div className={`top-nav w-full ${showTopNav ? 'is-visible' : ''}`}>
-        <Navbar
-          activeScreen={activeScreen}
-          onScreenChange={handleNavigate}
-          themes={THEMES}
-          themeId={themeId}
-          onThemeChange={setThemeId}
-          username={username}
-          onUsernameChange={setUsername}
-          avatarId={avatarId}
-          stats={stats}
-          onOpenProfile={() => setProfileOpen(true)}
-        />
-      </div>
+      {showFullTopNav ? (
+        <div className="top-nav w-full is-visible">
+          <Navbar
+            activeScreen={activeScreen}
+            onScreenChange={handleNavigate}
+            themes={THEMES}
+            themeId={themeId}
+            onThemeChange={setThemeId}
+            username={username}
+            onUsernameChange={setUsername}
+            avatarId={avatarId}
+            stats={stats}
+            onOpenProfile={() => setProfileOpen(true)}
+          />
+        </div>
+      ) : (
+        <header className="sticky top-0 z-30 flex items-center justify-between border-b border-black/10 bg-white/85 px-4 py-2.5 backdrop-blur-md">
+          <button
+            type="button"
+            onClick={() => handleNavigate('home')}
+            className="text-sm font-extrabold tracking-tight text-[#2D3142] cursor-pointer"
+          >
+            Vocab Studio
+          </button>
 
-      <main className={`flex-1 py-4 ${showBottomBar ? 'pb-20' : 'pb-6'}`}>
+          <button
+            type="button"
+            onClick={() => setProfileOpen(true)}
+            className="flex items-center gap-1.5 rounded-full border border-black/10 bg-white px-3 py-1 text-xs font-semibold text-[#2D3142] shadow-xs cursor-pointer"
+          >
+            <span>{username}</span>
+          </button>
+        </header>
+      )}
+
+      <main className={`flex-1 py-4 ${showBottomBar ? 'pb-24' : 'pb-6'}`}>
         {activeScreen === 'home' && (
           <HomeSection
             username={username}
