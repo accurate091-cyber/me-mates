@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useMemo } from 'react';
-import { Navbar, type ScreenMode } from './components/Navbar';
+import { type ScreenMode } from './components/Navbar';
+import { AppHeader } from './components/AppHeader';
 import { BottomNav } from './components/BottomNav';
 import { useDailyCheckIn } from './src/hooks/useDailyCheckIn';
 import { useStudyLogic } from './hooks/useStudyLogic';
@@ -154,9 +155,7 @@ export function App() {
   const theme = getThemeById(themeId);
   const darkMode = isDarkTheme(themeId);
 
-  // แนวตั้ง: โชว์ Bottom Bar ทุกหน้า และซ่อน Navbar เต็ม (เหลือแค่ Header เล็กด้านบน)
   const showBottomBar = !isLandscape;
-  const showFullTopNav = isLandscape;
 
   const stats = useMemo(() => {
     const mastered = words.filter((w) => w.status === 'mastered').length;
@@ -218,40 +217,22 @@ export function App() {
         darkMode ? 'dark-soft' : ''
       }`}
     >
-      {showFullTopNav ? (
-        <div className="top-nav w-full is-visible">
-          <Navbar
-            activeScreen={activeScreen}
-            onScreenChange={handleNavigate}
-            themes={THEMES}
-            themeId={themeId}
-            onThemeChange={setThemeId}
-            username={username}
-            onUsernameChange={setUsername}
-            avatarId={avatarId}
-            stats={stats}
-            onOpenProfile={() => setProfileOpen(true)}
-          />
-        </div>
-      ) : (
-        <header className="sticky top-0 z-30 flex items-center justify-between border-b border-black/10 bg-white/85 px-4 py-2.5 backdrop-blur-md">
-          <button
-            type="button"
-            onClick={() => handleNavigate('home')}
-            className="text-sm font-extrabold tracking-tight text-[#2D3142] cursor-pointer"
-          >
-            Vocab Studio
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setProfileOpen(true)}
-            className="flex items-center gap-1.5 rounded-full border border-black/10 bg-white px-3 py-1 text-xs font-semibold text-[#2D3142] shadow-xs cursor-pointer"
-          >
-            <span>{username}</span>
-          </button>
-        </header>
-      )}
+      <AppHeader
+        isLandscape={isLandscape}
+        username={username}
+        avatarId={avatarId}
+        streak={checkIn.currentStreak}
+        pixieDust={checkIn.pixieDust}
+        stats={stats}
+        darkMode={darkMode}
+        activeScreen={activeScreen}
+        themes={THEMES}
+        themeId={themeId}
+        onThemeChange={setThemeId}
+        onUsernameChange={setUsername}
+        onNavigate={handleNavigate}
+        onOpenProfile={() => setProfileOpen(true)}
+      />
 
       <main className={`flex-1 py-4 ${showBottomBar ? 'pb-24' : 'pb-6'}`}>
         {activeScreen === 'home' && (
