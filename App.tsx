@@ -39,8 +39,8 @@ const FONT_SIZE_CLASS: Record<FontSize, string> = {
   lg: 'text-[18px]',
 };
 
-// เอา 'flashcard' ออก เพื่อให้ Bottom Bar แสดงปกติในแนวตั้งเหมือนหน้าโฮม
 const BOTTOM_BAR_HIDDEN_SCREENS: ScreenMode[] = ['quiz', 'spelling'];
+const TOP_NAV_PORTRAIT_SCREENS: ScreenMode[] = ['flashcard'];
 
 export function App() {
   const [activeScreen, setActiveScreen] = useState<ScreenMode>('home');
@@ -79,7 +79,6 @@ export function App() {
     }
   });
 
-  // ดึง username เบื้องต้นมาให้ useDailyCheckIn ก่อน แล้วค่อยส่ง fixId เข้า useProfileSync
   const initialUsername = useMemo(
     () => safeGetStorage('me-mates-username') || 'ผู้เรียน',
     []
@@ -160,7 +159,8 @@ export function App() {
 
   const showBottomBar =
     !BOTTOM_BAR_HIDDEN_SCREENS.includes(activeScreen) && !isLandscape;
-  const showTopNav = !showBottomBar || isLandscape;
+  const showTopNav =
+    isLandscape || TOP_NAV_PORTRAIT_SCREENS.includes(activeScreen);
 
   const stats = useMemo(() => {
     const mastered = words.filter((w) => w.status === 'mastered').length;
