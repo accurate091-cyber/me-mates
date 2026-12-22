@@ -1,4 +1,3 @@
-
 export type AudioMode = 'auto' | 'azure' | 'browser';
 export type VoiceGender = 'female' | 'male';
 export type VoiceId = 'mabel' | 'abel' | 'giselle' | 'gael';
@@ -27,7 +26,7 @@ const SUPABASE_SPEAK_ENDPOINT =
 
 // Fallback anon key เผื่อ build บน GitHub Pages ไม่ได้ใส่ VITE_SUPABASE_ANON_KEY
 const FALLBACK_SUPABASE_ANON_KEY =
-  'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFhdmZwdHF0YW5kZHduY3RveGd3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjY0ODgxNTAsImV4cCI6MjA4MjA2NDE1MH0.placeholder'; // แทนที่ด้วย anon key จริงถ้าต้องใช้ fallback
+  'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFhdmZwdHF0YW5kZHduY3RveGd3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjY0ODgxNTAsImV4cCI6MjA4MjA2NDE1MH0.placeholder';
 
 export const VOICE_OPTIONS: Record<VoiceId, VoiceOption> = {
   mabel: {
@@ -35,34 +34,47 @@ export const VOICE_OPTIONS: Record<VoiceId, VoiceOption> = {
     label: 'Mabel',
     locale: 'en-GB',
     gender: 'female',
-    azureVoice: 'en-GB-AdaNeural',
+    azureVoice: 'en-GB-SoniaNeural',
   },
   abel: {
     id: 'abel',
     label: 'Abel',
     locale: 'en-GB',
     gender: 'male',
-    azureVoice: 'en-GB-OllieNeural',
+    azureVoice: 'en-GB-RyanNeural',
   },
   giselle: {
     id: 'giselle',
     label: 'Giselle',
     locale: 'en-US',
     gender: 'female',
-    azureVoice: 'en-US-AvaMultilingualNeural',
+    azureVoice: 'en-US-JennyNeural',
   },
   gael: {
     id: 'gael',
     label: 'Gael',
     locale: 'en-US',
     gender: 'male',
-    azureVoice: 'en-US-AndrewMultilingualNeural',
+    azureVoice: 'en-US-GuyNeural',
   },
 };
 
 export const VOICE_LIST: VoiceOption[] = Object.values(VOICE_OPTIONS);
 
 const DEFAULT_VOICE_ID: VoiceId = 'mabel';
+
+const LEGACY_VOICE_FALLBACK_MAP: Record<string, string> = {
+  'en-gb-adaneural': 'en-GB-SoniaNeural',
+  'en-gb-ollieneural': 'en-GB-RyanNeural',
+  'en-us-avamultilingualneural': 'en-US-JennyNeural',
+  'en-us-andrewmultilingualneural': 'en-US-GuyNeural',
+};
+
+function normalizeAzureVoice(voiceName: string): string {
+  const trimmed = voiceName.trim();
+  const mapped = LEGACY_VOICE_FALLBACK_MAP[trimmed.toLowerCase()];
+  return mapped ?? trimmed;
+}
 
 function isVoiceId(value: string): value is VoiceId {
   return value === 'mabel' || value === 'abel' || value === 'giselle' || value === 'gael';
@@ -73,11 +85,7 @@ function resolveSpeakEndpoint(): string {
     typeof import.meta !== 'undefined' && import.meta.env?.VITE_SPEAK_ENDPOINT
       ? String(import.meta.env.VITE_SPEAK_ENDPOINT).trim()
       : '';
-  if (envEndpoint) {
-    return envEndpoint;
-  }
-
-  return SUPABASE_SPEAK_ENDPOINT;
+  return envEndpoint || SUPABASE_SPEAK_ENDPOINT;
 }
 
 function resolveSupabaseAnonKey(): string {
@@ -148,8 +156,9 @@ class AudioService {
       if (isVoiceId(normalized)) {
         return VOICE_OPTIONS[normalized];
       }
+      const mappedAzure = normalizeAzureVoice(normalized).toLowerCase();
       const matchedByAzure = VOICE_LIST.find(
-        (opt) => opt.azureVoice.toLowerCase() === normalized
+        (opt) => opt.azureVoice.toLowerCase() === mappedAzure
       );
       if (matchedByAzure) {
         return matchedByAzure;
@@ -278,7 +287,7 @@ class AudioService {
     let audioUrl: string | null = null;
 
     try {
-      let azureVoiceToUse = voiceOption.azureVoice;
+      let azureVoiceToUse = normalizeAzureVoice(voiceOption.azureVoice);
       if (lang.toLowerCase().includes('th')) {
         azureVoiceToUse = gender === 'male' ? 'th-TH-NiwatNeural' : 'th-TH-PremwadeeNeural';
       }
@@ -305,7 +314,21 @@ class AudioService {
       });
 
       if (!response.ok) {
-        throw new Error(`HTTP ${response.status} from ${endpoint}`);
+        const rawErr = await response.text().catch(() => '');
+        let detail = '';
+        if (rawErr) {
+          try {
+            const parsed = JSON.parse(rawErr) as { detail?: string; error?: string };
+            detail = parsed.detail || parsed.error || rawErr.slice(0, 160);
+          } catch {
+            detail = rawErr.slice(0, 160);
+          }
+        }
+        throw new Error(
+          detail
+            ? `HTTP ${response.status} from ${endpoint} (${detail})`
+            : `HTTP ${response.status} from ${endpoint}`
+        );
       }
 
       const contentType = response.headers.get('content-type') || '';
