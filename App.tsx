@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { audioService } from '../services/audioService';
+import { audioService, type VoiceId } from './services/audioService';
 import type {
   DiagnosticScoreSummary,
   QuizSectionMode,
