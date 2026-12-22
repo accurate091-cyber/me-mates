@@ -468,3 +468,4 @@ export function QuizView({
     </div>
   );
 }
+export default App;
