@@ -9,7 +9,7 @@ import { safeGetStorage, safeSetStorage } from './utils/storage';
 import { renderHighlightedExample } from './utils/highlightExample';
 import { supabase } from './services/supabaseClient';
 import { FloatingNav } from './components/FloatingNav';
-import { SettingsMenu } from './components/Navbar/SettingsMenu';
+import { SettingsModal } from './components/SettingsModal';
 import { audioService, type VoiceId } from './services/audioService';
 import {
   THEMES,
@@ -439,48 +439,26 @@ export function App() {
         </div>
       )}
 
-      {settingsOpen && (
-        <div
-          className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/45 p-3 backdrop-blur-[2px]"
-          onClick={() => setSettingsOpen(false)}
-        >
-          <div
-            className="w-full max-w-md max-h-[85vh] overflow-y-auto rounded-3xl bg-[#F7F3EA] p-4 shadow-2xl"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="mb-2 flex items-center justify-between px-1">
-              <h2 className="text-base font-extrabold text-[#2D3142]">ตั้งค่า</h2>
-              <button
-                type="button"
-                onClick={() => {
-                  setSettingsOpen(false);
-                  setProfileOpen(true);
-                }}
-                className="rounded-full border border-black/10 bg-white px-3 py-1 text-xs font-semibold text-[#2D3142]"
-              >
-                ซิงก์ / กู้คืน Fix ID
-              </button>
-            </div>
-
-            <SettingsMenu
-              username={username}
-              onUsernameChange={(name) => handleSaveProfile({ username: name, avatarId })}
-              avatarId={avatarId}
-              onAvatarChange={(nextAvatar) => handleSaveProfile({ username, avatarId: nextAvatar })}
-              fixId={effectiveFixId}
-              selectedVoice={selectedVoice}
-              onVoiceChange={handleVoiceChange}
-              themes={THEMES}
-              themeId={themeId}
-              onThemeChange={setThemeId}
-              fontSize={fontSize}
-              onFontSizeChange={setFontSize}
-              isDarkMode={darkMode}
-              onClose={() => setSettingsOpen(false)}
-            />
-          </div>
-        </div>
-      )}
+      <SettingsModal
+        isOpen={settingsOpen}
+        username={username}
+        avatarId={avatarId}
+        fixId={effectiveFixId}
+        selectedVoice={selectedVoice}
+        themes={THEMES}
+        themeId={themeId}
+        fontSize={fontSize}
+        isDarkMode={darkMode}
+        onUsernameChange={(name) => handleSaveProfile({ username: name, avatarId })}
+        onAvatarChange={(nextAvatar) =>
+          handleSaveProfile({ username, avatarId: nextAvatar })
+        }
+        onVoiceChange={handleVoiceChange}
+        onThemeChange={setThemeId}
+        onFontSizeChange={setFontSize}
+        onOpenProfile={() => setProfileOpen(true)}
+        onClose={() => setSettingsOpen(false)}
+      />
 
       <DailyCheckInModal
         isOpen={checkIn.isOpen}
