@@ -15,7 +15,7 @@ import {
   type ThemeId,
 } from './themes';
 import { VocabView as VocabSection } from './components/views/VocabView';
-import { QuizSection } from './components/views/QuizSection';
+import { QuizSection, type QuizSectionMode } from './components/views/QuizSection';
 import { FlashcardSection } from './components/views/FlashcardSection';
 import { GuideSection } from './components/views/GuideSection';
 import { HomeSection } from './components/views/HomeSection';
@@ -24,6 +24,11 @@ import { DailyCheckInModal } from './src/components/DailyCheckInModal';
 import { ProfileModal } from './components/ProfileModal';
 
 type FontSize = 'sm' | 'md' | 'lg';
+
+interface DiagnosticScores {
+  grammar?: number;
+  listening?: number;
+}
 
 function useIsLandscape(): boolean {
   const [isLandscape, setIsLandscape] = useState<boolean>(() => {
@@ -88,7 +93,9 @@ const BOTTOM_BAR_HIDDEN_SCREENS: ScreenMode[] = ['flashcard', 'quiz', 'spelling'
 
 export function App() {
   const [activeScreen, setActiveScreen] = useState<ScreenMode>('home');
+  const [quizMode, setQuizMode] = useState<QuizSectionMode>('mastered');
   const isLandscape = useIsLandscape();
+
   const [themeId, setThemeId] = useState<ThemeId>(() => {
     const saved = safeGetStorage('me-mates-theme') as ThemeId | null;
     return THEMES.some((t) => t.id === saved)
@@ -116,6 +123,20 @@ export function App() {
   });
   const [audioError, setAudioError] = useState<string | null>(null);
 
+  const [diagnosticScores, setDiagnosticScores] = useState<DiagnosticScores>(() => {
+    const saved = safeGetStorage('me-mates-diagnostic-scores');
+    if (!saved) return {};
+    try {
+      const parsed = JSON.parse(saved) as DiagnosticScores;
+      return {
+        grammar: typeof parsed.grammar === 'number' ? parsed.grammar : undefined,
+        listening: typeof parsed.listening === 'number' ? parsed.listening : undefined,
+      };
+    } catch {
+      return {};
+    }
+  });
+
   useEffect(() => {
     safeSetStorage('me-mates-username', username);
   }, [username]);
@@ -131,6 +152,10 @@ export function App() {
   useEffect(() => {
     safeSetStorage('me-mates-font-size', fontSize);
   }, [fontSize]);
+
+  useEffect(() => {
+    safeSetStorage('me-mates-diagnostic-scores', JSON.stringify(diagnosticScores));
+  }, [diagnosticScores]);
 
   useEffect(() => {
     audioService.setVoice(selectedVoice);
@@ -205,6 +230,15 @@ export function App() {
       return inWord || inMeaning || inIpa || inPos || inFamily;
     });
   }, [words, searchQuery]);
+
+  const handleNavigate = (screen: ScreenMode) => {
+    if (screen === 'quiz') {
+      setQuizMode('diagnostic');
+    } else if (screen === 'flashcard') {
+      setQuizMode('mastered');
+    }
+    setActiveScreen(screen);
+  };
 
   const handleSaveAiResult = () => {
     if (!aiResult) return;
@@ -307,7 +341,7 @@ export function App() {
       <div className={`top-nav w-full ${showTopNav ? 'is-visible' : ''}`}>
         <Navbar
           activeScreen={activeScreen}
-          onScreenChange={setActiveScreen}
+          onScreenChange={handleNavigate}
           themes={THEMES}
           themeId={themeId}
           onThemeChange={setThemeId}
@@ -329,7 +363,7 @@ export function App() {
             pixieDust={checkIn.pixieDust}
             darkMode={darkMode}
             theme={theme}
-            onNavigate={(screen) => setActiveScreen(screen)}
+            onNavigate={handleNavigate}
             isProfileReady={hasProfile}
             diagnosticConfig={{
               grammarQuestions: 10,
@@ -337,6 +371,7 @@ export function App() {
               preferHumanAudio: true,
               mascotId: 'earth-wichianmaat',
             }}
+            diagnosticScores={diagnosticScores}
             onOpenProfile={() => setProfileOpen(true)}
           />
         )}
@@ -374,8 +409,16 @@ export function App() {
         {activeScreen === 'quiz' && (
           <QuizSection
             questions={masteredWords}
-            onGoFlashcard={() => setActiveScreen('flashcard')}
+            onGoFlashcard={() => handleNavigate('flashcard')}
             darkMode={darkMode}
+            mode={quizMode}
+            preferHumanAudio={true}
+            onCompleteDiagnostic={(summary) => {
+              setDiagnosticScores({
+                grammar: summary.grammar,
+                listening: summary.listening,
+              });
+            }}
           />
         )}
 
@@ -392,7 +435,7 @@ export function App() {
             activeScreen={activeScreen}
             theme={theme}
             darkMode={darkMode}
-            onNavigate={setActiveScreen}
+            onNavigate={handleNavigate}
           />
         )}
       </main>
@@ -407,13 +450,13 @@ export function App() {
         </div>
       )}
 
-      <FloatingNav onSelect={(view) => setActiveScreen(view)} />
+      <FloatingNav onSelect={handleNavigate} />
 
       {showBottomBar && (
         <div className="bottom-nav">
           <BottomNav
             activeScreen={activeScreen}
-            onScreenChange={setActiveScreen}
+            onScreenChange={handleNavigate}
             onOpenSettings={() => setSettingsOpen(true)}
           />
         </div>
