@@ -23,11 +23,16 @@ export function BottomNav({
 
   return (
     <div
-      className={`pointer-events-none fixed inset-x-0 bottom-0 z-40 pb-[env(safe-area-inset-bottom)] ${className}`}
+      className={`pointer-events-none fixed inset-x-0 bottom-0 z-40 px-3 pb-[calc(env(safe-area-inset-bottom)+8px)] ${className}`}
     >
       <nav
         aria-label="Bottom Navigation"
-        className="pointer-events-auto mx-auto w-full max-w-3xl border-t border-black/10 bg-[#F7F3EA]/95 backdrop-blur"
+        style={{
+          width: 'min(100%, 672px)',
+          marginInline: 'auto',
+          maxWidth: '672px',
+        }}
+        className="pointer-events-auto rounded-2xl border border-black/10 bg-[#F7F3EA]/95 shadow-lg backdrop-blur"
       >
         <div className="grid h-16 grid-cols-5 px-1">
           {navItems.map((item) => {
