@@ -241,7 +241,6 @@ export function QuizView({
   onGoFlashcard,
   darkMode = false,
   mode = 'mastered',
-  preferHumanAudio = true,
   onCompleteDiagnostic,
 }: QuizViewProps) {
   const isDiagnostic = mode === 'diagnostic';
@@ -258,16 +257,15 @@ export function QuizView({
 
   const current = activeQuestions[currentIndex];
 
-  const handlePlayAudio = (text?: string) => {
+  const handlePlayAudio = async (text?: string) => {
     if (!text) return;
-    const svc = audioService as unknown as {
-      play?: (t: string, opts?: { preferHumanAudio?: boolean }) => void;
-      speak?: (t: string) => void;
-    };
-    if (typeof svc.play === 'function') {
-      svc.play(text, { preferHumanAudio });
-    } else if (typeof svc.speak === 'function') {
-      svc.speak(text);
+    try {
+      audioService.unlock();
+      await audioService.speakWord(text, {
+        lang: 'en-US',
+      });
+    } catch {
+      // ให้ App.tsx แจ้งเตือนผ่าน audioService.setOnError
     }
   };
 
@@ -408,8 +406,7 @@ export function QuizView({
           const isPicked = selectedIndex === idx;
           const isRight = idx === current.correctIndex;
 
-          let styleClass =
-            'border-black/10 hover:bg-black/[0.03]';
+          let styleClass = 'border-black/10 hover:bg-black/[0.03]';
           if (selectedIndex !== null) {
             if (isRight) {
               styleClass = 'border-emerald-500 bg-emerald-500/15 font-bold';
