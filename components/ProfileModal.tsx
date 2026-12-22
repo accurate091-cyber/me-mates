@@ -116,11 +116,21 @@ export function ProfileModal({
           <span>✨ Pixie Dust: <strong>{pixieDust}</strong></span>
         </div>
 
-        {fixId && (
-          <div className="mb-4">
+        {/* แสดง Fix ID เสมอ เพื่อให้เช็กได้ง่าย */}
+        <div className="mb-4">
+          {fixId ? (
             <FixIdBadge fixId={fixId} />
-          </div>
-        )}
+          ) : (
+            <div className="rounded-xl border border-dashed border-gray-300 bg-gray-50 px-3 py-2.5 text-center">
+              <p className="text-[11px] font-semibold text-gray-500">Fix ID ของคุณ</p>
+              <p className="text-xs text-gray-400 mt-0.5">
+                {isRegistered
+                  ? 'ไม่พบ Fix ID (กรุณาเช็กการส่งค่าจาก App.tsx)'
+                  : 'กรุณากด "สมัครและบันทึก" เพื่อรับ Fix ID'}
+              </p>
+            </div>
+          )}
+        </div>
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
