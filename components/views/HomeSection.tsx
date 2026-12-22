@@ -1,6 +1,13 @@
 import React from 'react';
 import { HomeView } from '../HomeView';
 
+export interface DiagnosticConfig {
+  grammarQuestions: number;
+  listeningQuestions: number;
+  preferHumanAudio: boolean;
+  mascotId: string;
+}
+
 interface HomeSectionProps {
   username: string;
   words: any[];
@@ -10,6 +17,9 @@ interface HomeSectionProps {
   darkMode?: boolean;
   theme: any;
   onNavigate: (screen: any) => void;
+  isProfileReady?: boolean;
+  diagnosticConfig?: DiagnosticConfig;
+  onOpenProfile?: () => void;
 }
 
 export function HomeSection({
@@ -21,6 +31,9 @@ export function HomeSection({
   darkMode,
   theme,
   onNavigate,
+  isProfileReady = false,
+  diagnosticConfig,
+  onOpenProfile,
 }: HomeSectionProps) {
   return (
     <HomeView
@@ -32,6 +45,9 @@ export function HomeSection({
       darkMode={darkMode}
       theme={theme}
       onNavigate={onNavigate}
+      isProfileReady={isProfileReady}
+      diagnosticConfig={diagnosticConfig}
+      onOpenProfile={onOpenProfile}
     />
   );
 }
