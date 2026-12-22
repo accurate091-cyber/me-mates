@@ -1,6 +1,7 @@
 // components/home/WordOfDayCard.tsx
 import React, { useMemo, useState } from 'react';
 import type { ThemeConfig } from '../../themes';
+import { audioService } from '../../services/audioService';
 
 export interface HomeWordItem {
   id: string;
@@ -44,6 +45,22 @@ const FALLBACK_WORDS: HomeWordItem[] = [
     meaning: 'กำหนดส่ง, เส้นตาย',
     example: 'We must submit the proposal before the Friday deadline.',
   },
+  {
+    id: 'fallback-feasible',
+    word: 'feasible',
+    partOfSpeech: 'adj.',
+    ipa: '/ˈfiː.zə.bəl/',
+    meaning: 'เป็นไปได้ในทางปฏิบัติ',
+    example: 'We need to confirm whether the new schedule is feasible.',
+  },
+  {
+    id: 'fallback-compliance',
+    word: 'compliance',
+    partOfSpeech: 'n.',
+    ipa: '/kəmˈplaɪ.əns/',
+    meaning: 'การปฏิบัติตามมาตรฐานหรือข้อกำหนด',
+    example: 'All batches passed safety and environmental compliance checks.',
+  },
 ];
 
 function getDailyIndex(length: number): number {
@@ -60,6 +77,13 @@ function getDailyIndex(length: number): number {
   return hash % length;
 }
 
+function getStatusBadge(status?: HomeWordItem['status'], inDeck?: boolean): string {
+  if (!inDeck) return 'คำแนะนำสำรอง';
+  if (status === 'mastered') return 'จำได้แล้ว';
+  if (status === 'learning') return 'กำลังฝึก';
+  return 'มีในคลังแล้ว';
+}
+
 export function WordOfDayCard({
   words,
   darkMode,
@@ -69,6 +93,7 @@ export function WordOfDayCard({
   const pool = words.length > 0 ? words : FALLBACK_WORDS;
   const dailyIndex = useMemo(() => getDailyIndex(pool.length), [pool.length]);
   const [manualIndex, setManualIndex] = useState<number | null>(null);
+  const [isSpeaking, setIsSpeaking] = useState(false);
 
   const activeIndex =
     manualIndex !== null && manualIndex < pool.length
@@ -86,9 +111,21 @@ export function WordOfDayCard({
     setManualIndex(next);
   };
 
-  const isInDeck = words.some(
+  const handleSpeak = async (text: string, rate: number = 1.0) => {
+    if (!text.trim() || isSpeaking) return;
+    setIsSpeaking(true);
+    try {
+      await audioService.speakWord(text, { rate });
+    } finally {
+      setIsSpeaking(false);
+    }
+  };
+
+  const matchedWord = words.find(
     (w) => w.word.toLowerCase() === currentWord.word.toLowerCase()
   );
+  const isInDeck = Boolean(matchedWord);
+  const statusLabel = getStatusBadge(matchedWord?.status ?? currentWord.status, isInDeck);
 
   const surface = darkMode
     ? 'bg-[#FBF7EE]/95 border-[#E3D7BE] text-[#2D2A24]'
@@ -107,9 +144,7 @@ export function WordOfDayCard({
           >
             Word of the Day
           </span>
-          <span className="text-[11px] text-gray-500">
-            {isInDeck ? 'มีในคลังแล้ว' : 'คำแนะนำสำรอง'}
-          </span>
+          <span className="text-[11px] text-gray-500">{statusLabel}</span>
         </div>
 
         <button
@@ -153,6 +188,25 @@ export function WordOfDayCard({
             “{currentWord.example}”
           </p>
         )}
+
+        <div className="pt-2 flex items-center justify-center gap-2 flex-wrap">
+          <button
+            type="button"
+            disabled={isSpeaking}
+            onClick={() => handleSpeak(currentWord.word, 1.0)}
+            className="px-3 py-1 rounded-xl border border-black/10 bg-white text-xs font-bold text-[#2D3142] disabled:opacity-50"
+          >
+            {isSpeaking ? 'กำลังเล่น...' : '🔊 ฟังเสียง'}
+          </button>
+          <button
+            type="button"
+            disabled={isSpeaking}
+            onClick={() => handleSpeak(currentWord.word, 0.6)}
+            className="px-3 py-1 rounded-xl border border-black/10 bg-white text-xs font-semibold text-gray-600 disabled:opacity-50"
+          >
+            🐢 0.6x
+          </button>
+        </div>
       </div>
 
       <div className="flex items-center justify-between gap-2 flex-wrap">
