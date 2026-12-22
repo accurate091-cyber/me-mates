@@ -1,4 +1,3 @@
-
 import React from 'react';
 import type { ScreenMode } from './Navbar';
 
@@ -23,41 +22,44 @@ export function BottomNav({
   ];
 
   return (
-    <nav
-      aria-label="Bottom Navigation"
-      className={`fixed inset-x-0 bottom-0 z-40 border-t border-black/10 bg-[#F7F3EA]/95 pb-[env(safe-area-inset-bottom)] backdrop-blur ${className}`}
+    <div
+      className={`pointer-events-none fixed inset-x-0 bottom-0 z-40 pb-[env(safe-area-inset-bottom)] ${className}`}
     >
-      <div className="mx-auto grid h-16 w-full max-w-3xl grid-cols-5 px-1">
-        {navItems.map((item) => {
-          const isActive = activeScreen === item.id;
-          return (
-            <button
-              key={item.id}
-              type="button"
-              onClick={() => onScreenChange(item.id)}
-              aria-current={isActive ? 'page' : undefined}
-              className={`flex min-w-0 flex-col items-center justify-center gap-0.5 rounded-xl px-1 text-[11px] font-semibold transition-colors cursor-pointer ${
-                isActive
-                  ? 'bg-black/5 text-[#2D3142]'
-                  : 'text-[#2D3142]/55 hover:bg-black/[0.03] hover:text-[#2D3142]'
-              }`}
-            >
-              <span className="text-lg leading-none">{item.icon}</span>
-              <span className="w-full truncate text-center">{item.label}</span>
-            </button>
-          );
-        })}
+      <nav
+        aria-label="Bottom Navigation"
+        className="pointer-events-auto mx-auto w-full max-w-3xl border-t border-black/10 bg-[#F7F3EA]/95 backdrop-blur"
+      >
+        <div className="grid h-16 grid-cols-5 px-1">
+          {navItems.map((item) => {
+            const isActive = activeScreen === item.id;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => onScreenChange(item.id)}
+                aria-current={isActive ? 'page' : undefined}
+                className={`flex min-w-0 flex-col items-center justify-center gap-0.5 rounded-xl px-1 text-[11px] font-semibold transition-colors cursor-pointer ${
+                  isActive
+                    ? 'bg-black/5 text-[#2D3142]'
+                    : 'text-[#2D3142]/55 hover:bg-black/[0.03] hover:text-[#2D3142]'
+                }`}
+              >
+                <span className="text-lg leading-none">{item.icon}</span>
+                <span className="w-full truncate text-center">{item.label}</span>
+              </button>
+            );
+          })}
 
-        {/* ปุ่มที่ 5: ตั้งค่า (รวม โปรไฟล์ / ธีม / เสียง / ขนาดตัวอักษร) */}
-        <button
-          type="button"
-          onClick={onOpenSettings}
-          className="flex min-w-0 flex-col items-center justify-center gap-0.5 rounded-xl px-1 text-[11px] font-semibold text-[#2D3142]/55 transition-colors hover:bg-black/[0.03] hover:text-[#2D3142] cursor-pointer"
-        >
-          <span className="text-lg leading-none">⚙️</span>
-          <span className="w-full truncate text-center">ตั้งค่า</span>
-        </button>
-      </div>
-    </nav>
+          <button
+            type="button"
+            onClick={onOpenSettings}
+            className="flex min-w-0 flex-col items-center justify-center gap-0.5 rounded-xl px-1 text-[11px] font-semibold text-[#2D3142]/55 transition-colors hover:bg-black/[0.03] hover:text-[#2D3142] cursor-pointer"
+          >
+            <span className="text-lg leading-none">⚙️</span>
+            <span className="w-full truncate text-center">ตั้งค่า</span>
+          </button>
+        </div>
+      </nav>
+    </div>
   );
 }
