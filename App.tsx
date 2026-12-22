@@ -5,9 +5,9 @@ import { useDailyCheckIn } from './src/hooks/useDailyCheckIn';
 import { useStudyLogic } from './hooks/useStudyLogic';
 import { useVocabSearch } from './hooks/useVocabSearch';
 import { useIsLandscape } from './hooks/useIsLandscape';
+import { useProfileSync } from './hooks/useProfileSync';
 import { safeGetStorage, safeSetStorage } from './utils/storage';
 import { renderHighlightedExample } from './utils/highlightExample';
-import { supabase } from './services/supabaseClient';
 import { FloatingNav } from './components/FloatingNav';
 import { SettingsModal } from './components/SettingsModal';
 import { audioService, type VoiceId } from './services/audioService';
@@ -54,20 +54,8 @@ export function App() {
       : 'celestial-prism';
   });
 
-  const [username, setUsername] = useState<string>(() => {
-    return safeGetStorage('me-mates-username') || 'ผู้เรียน';
-  });
-  const [cachedFixId, setCachedFixId] = useState<string | null>(() => {
-    return safeGetStorage('me-mates-fix-id');
-  });
   const [profileOpen, setProfileOpen] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
-  const [avatarId, setAvatarId] = useState<string>(
-    () => safeGetStorage('me-mates-avatar') || 'cat'
-  );
-  const [isRegistered, setIsRegistered] = useState<boolean>(
-    () => safeGetStorage('me-mates-registered') === 'true'
-  );
   const [fontSize, setFontSize] = useState<FontSize>(() => {
     const saved = safeGetStorage('me-mates-font-size') as FontSize | null;
     return saved === 'sm' || saved === 'md' || saved === 'lg' ? saved : 'md';
@@ -91,17 +79,51 @@ export function App() {
     }
   });
 
-  useEffect(() => {
-    safeSetStorage('me-mates-username', username);
-  }, [username]);
+  // ดึง username เบื้องต้นมาให้ useDailyCheckIn ก่อน แล้วค่อยส่ง fixId เข้า useProfileSync
+  const initialUsername = useMemo(
+    () => safeGetStorage('me-mates-username') || 'ผู้เรียน',
+    []
+  );
+  const checkIn = useDailyCheckIn(initialUsername);
+
+  const {
+    username,
+    setUsername,
+    avatarId,
+    isRegistered,
+    effectiveFixId,
+    hasProfile,
+    handleSaveProfile,
+    handleRestoreByFixId,
+  } = useProfileSync({
+    themeId,
+    setThemeId,
+    checkInFixId: checkIn.fixId,
+  });
+
+  const {
+    words,
+    markMastered,
+    markLearning,
+    addCustomWord,
+    deleteCustomWord,
+  } = useStudyLogic(username);
+
+  const {
+    searchQuery,
+    setSearchQuery,
+    aiSearching,
+    aiError,
+    aiResult,
+    handleAiLookup,
+    clearSearch,
+  } = useVocabSearch();
+
+  const [aiSavedNotice, setAiSavedNotice] = useState('');
 
   useEffect(() => {
     safeSetStorage('me-mates-theme', themeId);
   }, [themeId]);
-
-  useEffect(() => {
-    safeSetStorage('me-mates-avatar', avatarId);
-  }, [avatarId]);
 
   useEffect(() => {
     safeSetStorage('me-mates-font-size', fontSize);
@@ -128,38 +150,6 @@ export function App() {
     };
   }, []);
 
-  const {
-    words,
-    markMastered,
-    markLearning,
-    addCustomWord,
-    deleteCustomWord,
-  } = useStudyLogic(username);
-
-  const checkIn = useDailyCheckIn(username);
-
-  // ซิงก์ fixId จาก useDailyCheckIn ลง localStorage และใช้เป็น fallback เสมอ
-  const effectiveFixId = checkIn.fixId || cachedFixId;
-
-  useEffect(() => {
-    if (checkIn.fixId) {
-      setCachedFixId(checkIn.fixId);
-      safeSetStorage('me-mates-fix-id', checkIn.fixId);
-    }
-  }, [checkIn.fixId]);
-
-  const {
-    searchQuery,
-    setSearchQuery,
-    aiSearching,
-    aiError,
-    aiResult,
-    handleAiLookup,
-    clearSearch,
-  } = useVocabSearch();
-
-  const [aiSavedNotice, setAiSavedNotice] = useState('');
-
   const masteredWords = useMemo(
     () => words.filter((w) => w.status === 'mastered'),
     [words]
@@ -171,7 +161,6 @@ export function App() {
   const showBottomBar =
     !BOTTOM_BAR_HIDDEN_SCREENS.includes(activeScreen) && !isLandscape;
   const showTopNav = !showBottomBar || isLandscape;
-  const hasProfile = Boolean(isRegistered || effectiveFixId);
 
   const stats = useMemo(() => {
     const mastered = words.filter((w) => w.status === 'mastered').length;
@@ -220,88 +209,6 @@ export function App() {
   const isAlreadyInDeck = aiResult
     ? words.some((w) => w.word.toLowerCase() === aiResult.word.toLowerCase())
     : false;
-
-  const handleSaveProfile = async ({
-    username: newName,
-    avatarId: newAvatar,
-  }: {
-    username: string;
-    avatarId: string;
-  }) => {
-    const prevName = username;
-    const currentFixId = effectiveFixId;
-
-    setUsername(newName);
-    setAvatarId(newAvatar);
-    setIsRegistered(true);
-    safeSetStorage('me-mates-avatar', newAvatar);
-    safeSetStorage('me-mates-registered', 'true');
-
-    if (currentFixId) {
-      const { error } = await supabase
-        .from('user_profiles')
-        .update({ username: newName, theme_id: themeId })
-        .eq('fix_id', currentFixId);
-
-      if (error) {
-        console.error('Failed to rename profile by fix_id:', error);
-        setUsername(prevName);
-      }
-      return;
-    }
-
-    const { data, error } = await supabase
-      .from('user_profiles')
-      .upsert(
-        { username: newName, theme_id: themeId },
-        { onConflict: 'username', ignoreDuplicates: false }
-      )
-      .select('fix_id')
-      .maybeSingle();
-
-    if (error) {
-      console.error('Failed to sync profile to Supabase:', error);
-      return;
-    }
-
-    if (data?.fix_id) {
-      setCachedFixId(data.fix_id);
-      safeSetStorage('me-mates-fix-id', data.fix_id);
-    }
-  };
-
-  const handleRestoreByFixId = async (fixIdInput: string) => {
-    const { data, error } = await supabase
-      .from('user_profiles')
-      .select('username, theme_id, fix_id')
-      .eq('fix_id', fixIdInput)
-      .maybeSingle();
-
-    if (error) {
-      console.error('Failed to restore profile by fix_id:', error);
-      return { ok: false, message: 'เกิดข้อผิดพลาดในการเชื่อมต่อ กรุณาลองใหม่' };
-    }
-
-    if (!data) {
-      return { ok: false, message: 'ไม่พบโปรไฟล์ที่ใช้ Fix ID นี้' };
-    }
-
-    setUsername(data.username);
-    setIsRegistered(true);
-    safeSetStorage('me-mates-registered', 'true');
-    safeSetStorage('me-mates-username', data.username);
-
-    if (data.fix_id) {
-      setCachedFixId(data.fix_id);
-      safeSetStorage('me-mates-fix-id', data.fix_id);
-    }
-
-    if (data.theme_id && THEMES.some((t) => t.id === data.theme_id)) {
-      setThemeId(data.theme_id as ThemeId);
-    }
-
-    return { ok: true, message: `กู้คืนโปรไฟล์ "${data.username}" สำเร็จแล้ว!` };
-  };
 
   const handleVoiceChange = (voice: VoiceId) => {
     setSelectedVoice(voice);
