@@ -1,3 +1,4 @@
+
 import React from 'react';
 import type { ScreenMode } from './Navbar';
 
@@ -5,12 +6,14 @@ interface BottomNavProps {
   activeScreen: ScreenMode;
   onScreenChange: (screen: ScreenMode) => void;
   onOpenSettings: () => void;
+  className?: string;
 }
 
 export function BottomNav({
   activeScreen,
   onScreenChange,
   onOpenSettings,
+  className = '',
 }: BottomNavProps) {
   const navItems: Array<{ id: ScreenMode; label: string; icon: string }> = [
     { id: 'home', label: 'หน้าหลัก', icon: '🏠' },
@@ -20,8 +23,11 @@ export function BottomNav({
   ];
 
   return (
-    <nav className="lg:hidden fixed bottom-0 left-0 right-0 z-40 border-t border-black/10 bg-[#F7F3EA]/95 pb-[env(safe-area-inset-bottom)] backdrop-blur">
-      <div className="grid grid-cols-5 h-16">
+    <nav
+      aria-label="Bottom Navigation"
+      className={`fixed inset-x-0 bottom-0 z-40 border-t border-black/10 bg-[#F7F3EA]/95 pb-[env(safe-area-inset-bottom)] backdrop-blur ${className}`}
+    >
+      <div className="mx-auto grid h-16 w-full max-w-3xl grid-cols-5 px-1">
         {navItems.map((item) => {
           const isActive = activeScreen === item.id;
           return (
@@ -29,12 +35,15 @@ export function BottomNav({
               key={item.id}
               type="button"
               onClick={() => onScreenChange(item.id)}
-              className={`flex flex-col items-center justify-center gap-0.5 text-[11px] font-semibold cursor-pointer ${
-                isActive ? 'text-[#2D3142]' : 'text-[#2D3142]/50'
+              aria-current={isActive ? 'page' : undefined}
+              className={`flex min-w-0 flex-col items-center justify-center gap-0.5 rounded-xl px-1 text-[11px] font-semibold transition-colors cursor-pointer ${
+                isActive
+                  ? 'bg-black/5 text-[#2D3142]'
+                  : 'text-[#2D3142]/55 hover:bg-black/[0.03] hover:text-[#2D3142]'
               }`}
             >
               <span className="text-lg leading-none">{item.icon}</span>
-              <span>{item.label}</span>
+              <span className="w-full truncate text-center">{item.label}</span>
             </button>
           );
         })}
@@ -43,10 +52,10 @@ export function BottomNav({
         <button
           type="button"
           onClick={onOpenSettings}
-          className="flex flex-col items-center justify-center gap-0.5 text-[11px] font-semibold text-[#2D3142]/50 hover:text-[#2D3142] cursor-pointer"
+          className="flex min-w-0 flex-col items-center justify-center gap-0.5 rounded-xl px-1 text-[11px] font-semibold text-[#2D3142]/55 transition-colors hover:bg-black/[0.03] hover:text-[#2D3142] cursor-pointer"
         >
           <span className="text-lg leading-none">⚙️</span>
-          <span>ตั้งค่า</span>
+          <span className="w-full truncate text-center">ตั้งค่า</span>
         </button>
       </div>
     </nav>
