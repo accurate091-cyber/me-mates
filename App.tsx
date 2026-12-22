@@ -234,7 +234,11 @@ export function App() {
         onOpenProfile={() => setProfileOpen(true)}
       />
 
-      <main className={`flex-1 py-4 ${showBottomBar ? 'pb-24' : 'pb-6'}`}>
+      <main
+        className={`mx-auto w-full max-w-3xl flex-1 px-3 py-4 ${
+          showBottomBar ? 'pb-24' : 'pb-6'
+        }`}
+      >
         {activeScreen === 'home' && (
           <HomeSection
             username={username}
@@ -331,16 +335,20 @@ export function App() {
         </div>
       )}
 
-      <FloatingNav onSelect={handleNavigate} />
+      <div
+        className={`fixed right-4 z-40 ${
+          showBottomBar ? 'bottom-20' : 'bottom-5'
+        }`}
+      >
+        <FloatingNav onSelect={handleNavigate} />
+      </div>
 
       {showBottomBar && (
-        <div className="bottom-nav">
-          <BottomNav
-            activeScreen={activeScreen}
-            onScreenChange={handleNavigate}
-            onOpenSettings={() => setSettingsOpen(true)}
-          />
-        </div>
+        <BottomNav
+          activeScreen={activeScreen}
+          onScreenChange={handleNavigate}
+          onOpenSettings={() => setSettingsOpen(true)}
+        />
       )}
 
       <SettingsModal
