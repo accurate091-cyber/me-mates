@@ -25,6 +25,25 @@ import { ProfileModal } from './components/ProfileModal';
 
 type FontSize = 'sm' | 'md' | 'lg';
 
+function useIsLandscape(): boolean {
+  const [isLandscape, setIsLandscape] = useState<boolean>(() => {
+    if (typeof window === 'undefined' || !window.matchMedia) return false;
+    return window.matchMedia('(orientation: landscape)').matches;
+  });
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || !window.matchMedia) return;
+    const mediaQuery = window.matchMedia('(orientation: landscape)');
+    const handleChange = () => setIsLandscape(mediaQuery.matches);
+
+    handleChange();
+    mediaQuery.addEventListener('change', handleChange);
+    return () => mediaQuery.removeEventListener('change', handleChange);
+  }, []);
+
+  return isLandscape;
+}
+
 function safeGetStorage(key: string): string | null {
   try {
     return window.localStorage.getItem(key);
@@ -65,8 +84,11 @@ const FONT_SIZE_CLASS: Record<FontSize, string> = {
   lg: 'text-[18px]',
 };
 
+const BOTTOM_BAR_HIDDEN_SCREENS: ScreenMode[] = ['flashcard', 'quiz', 'spelling'];
+
 export function App() {
   const [activeScreen, setActiveScreen] = useState<ScreenMode>('home');
+  const isLandscape = useIsLandscape();
   const [themeId, setThemeId] = useState<ThemeId>(() => {
     const saved = safeGetStorage('me-mates-theme') as ThemeId | null;
     return THEMES.some((t) => t.id === saved)
@@ -156,6 +178,11 @@ export function App() {
 
   const theme = getThemeById(themeId);
   const darkMode = isDarkTheme(themeId);
+
+  const showBottomBar =
+    !BOTTOM_BAR_HIDDEN_SCREENS.includes(activeScreen) && !isLandscape;
+  const showTopNav = !showBottomBar || isLandscape;
+  const hasProfile = Boolean(isRegistered || checkIn.fixId);
 
   const stats = useMemo(() => {
     const mastered = words.filter((w) => w.status === 'mastered').length;
@@ -273,24 +300,26 @@ export function App() {
   return (
     <div
       data-font-size={fontSize}
-      className={`min-h-screen w-full overflow-x-hidden transition-all duration-300 text-[#2D3142] ${FONT_SIZE_CLASS[fontSize]} ${theme.bg} ${
+      className={`app-shell w-full overflow-x-hidden transition-all duration-300 text-[#2D3142] ${FONT_SIZE_CLASS[fontSize]} ${theme.bg} ${
         darkMode ? 'dark-soft' : ''
       }`}
     >
-      <Navbar
-        activeScreen={activeScreen}
-        onScreenChange={setActiveScreen}
-        themes={THEMES}
-        themeId={themeId}
-        onThemeChange={setThemeId}
-        username={username}
-        onUsernameChange={setUsername}
-        avatarId={avatarId}
-        stats={stats}
-        onOpenProfile={() => setProfileOpen(true)}
-      />
+      <div className={`top-nav w-full ${showTopNav ? 'is-visible' : ''}`}>
+        <Navbar
+          activeScreen={activeScreen}
+          onScreenChange={setActiveScreen}
+          themes={THEMES}
+          themeId={themeId}
+          onThemeChange={setThemeId}
+          username={username}
+          onUsernameChange={setUsername}
+          avatarId={avatarId}
+          stats={stats}
+          onOpenProfile={() => setProfileOpen(true)}
+        />
+      </div>
 
-      <main className="py-4 pb-20">
+      <main className={`flex-1 py-4 ${showBottomBar ? 'pb-20' : 'pb-6'}`}>
         {activeScreen === 'home' && (
           <HomeSection
             username={username}
@@ -301,6 +330,14 @@ export function App() {
             darkMode={darkMode}
             theme={theme}
             onNavigate={(screen) => setActiveScreen(screen)}
+            isProfileReady={hasProfile}
+            diagnosticConfig={{
+              grammarQuestions: 10,
+              listeningQuestions: 10,
+              preferHumanAudio: true,
+              mascotId: 'earth-wichianmaat',
+            }}
+            onOpenProfile={() => setProfileOpen(true)}
           />
         )}
 
@@ -361,18 +398,26 @@ export function App() {
       </main>
 
       {audioError && (
-        <div className="fixed bottom-20 left-1/2 z-50 -translate-x-1/2 rounded-full bg-rose-600 px-4 py-1.5 text-xs font-semibold text-white shadow-lg">
+        <div
+          className={`fixed left-1/2 z-50 -translate-x-1/2 rounded-full bg-rose-600 px-4 py-1.5 text-xs font-semibold text-white shadow-lg ${
+            showBottomBar ? 'bottom-20' : 'bottom-5'
+          }`}
+        >
           เล่นเสียง Azure ไม่สำเร็จ: {audioError}
         </div>
       )}
 
       <FloatingNav onSelect={(view) => setActiveScreen(view)} />
 
-      <BottomNav
-        activeScreen={activeScreen}
-        onScreenChange={setActiveScreen}
-        onOpenSettings={() => setSettingsOpen(true)}
-      />
+      {showBottomBar && (
+        <div className="bottom-nav">
+          <BottomNav
+            activeScreen={activeScreen}
+            onScreenChange={setActiveScreen}
+            onOpenSettings={() => setSettingsOpen(true)}
+          />
+        </div>
+      )}
 
       {settingsOpen && (
         <div
