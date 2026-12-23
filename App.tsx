@@ -25,6 +25,8 @@ import { GuideSection } from './components/views/GuideSection';
 import { HomeSection } from './components/views/HomeSection';
 import { SpellingStudioView } from './components/views/SpellingStudioView';
 import { PracticeHub, type PracticeTrack } from './components/PracticeHub';
+import { FeatherLinkGame } from './components/games/FeatherLinkGame';
+import type { QuizQuestionItem } from './types/game';
 import { DailyCheckInModal } from './src/components/DailyCheckInModal';
 import { ProfileModal } from './components/ProfileModal';
 
@@ -163,6 +165,16 @@ export function App() {
     () => words.filter((w) => w.status === 'mastered'),
     [words]
   );
+
+  const gameQuestions = useMemo<QuizQuestionItem[]>(() => {
+    const source = masteredWords.length >= 2 ? masteredWords : words;
+    return source.map((w, idx) => ({
+      id: (w as { id?: string }).id ?? `${w.word}-${idx}`,
+      word: w.word,
+      meaning: w.meaning,
+      partOfSpeech: w.partOfSpeech,
+    }));
+  }, [masteredWords, words]);
 
   const theme = getThemeById(themeId);
   const darkMode = isDarkTheme(themeId);
@@ -322,6 +334,23 @@ export function App() {
           />
         )}
 
+        {activeScreen === 'practice' && practiceTrack === 'game' && (
+          <div className="space-y-4">
+            <button
+              type="button"
+              onClick={() => setPracticeTrack(null)}
+              className="cursor-pointer rounded-full border border-black/10 bg-white/80 px-3 py-1 text-xs font-semibold"
+            >
+              ← เลือกโหมดฝึกฝน
+            </button>
+            <FeatherLinkGame
+              questions={gameQuestions}
+              onGoFlashcard={() => handleNavigate('flashcard')}
+              onBackHub={() => setPracticeTrack(null)}
+            />
+          </div>
+        )}
+
         {activeScreen === 'practice' && practiceTrack === 'spelling' && (
           <div className="space-y-4">
             <button
@@ -340,9 +369,7 @@ export function App() {
         )}
 
         {activeScreen === 'practice' &&
-          (practiceTrack === 'game' ||
-            practiceTrack === 'grammar' ||
-            practiceTrack === 'listening') && (
+          (practiceTrack === 'grammar' || practiceTrack === 'listening') && (
             <div className="space-y-4">
               <button
                 type="button"
@@ -355,13 +382,7 @@ export function App() {
                 questions={masteredWords}
                 onGoFlashcard={() => handleNavigate('flashcard')}
                 darkMode={darkMode}
-                mode={
-                  practiceTrack === 'game'
-                    ? 'mastered'
-                    : practiceTrack === 'listening'
-                    ? 'listening'
-                    : 'diagnostic'
-                }
+                mode={practiceTrack === 'listening' ? 'listening' : 'diagnostic'}
                 preferHumanAudio={true}
                 onCompleteDiagnostic={(summary) => {
                   setDiagnosticScores({
