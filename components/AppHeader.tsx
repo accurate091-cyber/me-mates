@@ -41,13 +41,20 @@ const AVATAR_GLYPHS: Record<string, string> = {
   star: '⭐',
 };
 
+const NAV_ITEMS: { id: ScreenMode; label: string }[] = [
+  { id: 'home', label: 'หน้าแรก' },
+  { id: 'study', label: 'เรียน' },
+  { id: 'quiz', label: 'สอบ' },
+  { id: 'vocab', label: 'คลังคำศัพท์' },
+];
+
 export function AppHeader({
-  isLandscape,
   username,
   avatarId,
   streak,
   pixieDust,
   darkMode,
+  activeScreen,
   onNavigate,
   onOpenProfile,
   onOpenStreak,
@@ -57,13 +64,13 @@ export function AppHeader({
 
   return (
     <header
-      className={`top-nav ${isLandscape ? 'is-visible' : ''} w-full border-b backdrop-blur-md ${
+      className={`top-nav is-visible sticky top-0 z-40 w-full border-b backdrop-blur-md ${
         darkMode
-          ? 'border-white/10 bg-[#1e1a17]/85 text-white'
-          : 'border-black/10 bg-[#f7f3eb]/90 text-[#2D3142]'
+          ? 'border-white/10 bg-[#1e1a17]/90 text-white'
+          : 'border-black/10 bg-[#f7f3eb]/95 text-[#2D3142]'
       }`}
     >
-      <div className="mx-auto flex w-full max-w-5xl items-center justify-between gap-2 px-3 py-2">
+      <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-2 px-3 py-2">
         <button
           type="button"
           onClick={() => onNavigate('home')}
@@ -72,7 +79,34 @@ export function AppHeader({
           Vocab Studio
         </button>
 
-        <div className="flex items-center gap-1.5 overflow-x-auto sm:gap-2">
+        <nav
+          aria-label="Primary navigation"
+          className="flex min-w-0 items-center gap-1 overflow-x-auto"
+        >
+          {NAV_ITEMS.map((item) => {
+            const isActive = activeScreen === item.id;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => onNavigate(item.id)}
+                className={`shrink-0 cursor-pointer whitespace-nowrap rounded-full px-3 py-1 text-xs font-semibold transition-colors ${
+                  isActive
+                    ? darkMode
+                      ? 'bg-white text-[#1e1a17]'
+                      : 'bg-[#2D3142] text-white'
+                    : darkMode
+                    ? 'text-white/75 hover:bg-white/10'
+                    : 'text-[#2D3142]/75 hover:bg-black/5'
+                }`}
+              >
+                {item.label}
+              </button>
+            );
+          })}
+        </nav>
+
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
           <button
             type="button"
             onClick={() => onOpenStreak?.()}
