@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { type ScreenMode } from './components/Navbar';
-import { AppHeader } from './components/AppHeader';
+import { AppHeader, type HeaderScreenMode } from './components/AppHeader';
 import { BottomNav } from './components/BottomNav';
 import { useDailyCheckIn } from './src/hooks/useDailyCheckIn';
 import { useStudyLogic } from './hooks/useStudyLogic';
@@ -24,6 +24,7 @@ import { FlashcardSection } from './components/views/FlashcardSection';
 import { GuideSection } from './components/views/GuideSection';
 import { HomeSection } from './components/views/HomeSection';
 import { SpellingStudioView } from './components/views/SpellingStudioView';
+import { PracticeHub, type PracticeTrack } from './components/PracticeHub';
 import { DailyCheckInModal } from './src/components/DailyCheckInModal';
 import { ProfileModal } from './components/ProfileModal';
 
@@ -41,8 +42,9 @@ const FONT_SIZE_CLASS: Record<FontSize, string> = {
 };
 
 export function App() {
-  const [activeScreen, setActiveScreen] = useState<ScreenMode>('home');
+  const [activeScreen, setActiveScreen] = useState<HeaderScreenMode>('home');
   const [quizMode, setQuizMode] = useState<QuizSectionMode>('mastered');
+  const [practiceTrack, setPracticeTrack] = useState<PracticeTrack | null>(null);
   const isLandscape = useIsLandscape();
 
   const [themeId, setThemeId] = useState<ThemeId>(() => {
@@ -189,8 +191,18 @@ export function App() {
     });
   }, [words, searchQuery]);
 
-  const handleNavigate = (screen: ScreenMode) => {
+  const handleNavigate = (screen: HeaderScreenMode) => {
     audioService.stop();
+    if (screen === 'profile') {
+      setProfileOpen(true);
+      return;
+    }
+    if (screen === 'practice') {
+      setPracticeTrack(null);
+      setActiveScreen('practice');
+      return;
+    }
+    setPracticeTrack(null);
     if (screen === 'quiz') {
       setQuizMode('diagnostic');
     } else if (screen === 'flashcard') {
@@ -302,6 +314,53 @@ export function App() {
           />
         )}
 
+        {activeScreen === 'practice' && practiceTrack === null && (
+          <PracticeHub
+            darkMode={darkMode}
+            onBackHome={() => handleNavigate('home')}
+            onSelectTrack={(track) => setPracticeTrack(track)}
+          />
+        )}
+
+        {activeScreen === 'practice' && practiceTrack === 'game' && (
+          <div className="space-y-4">
+            <button
+              type="button"
+              onClick={() => setPracticeTrack(null)}
+              className="cursor-pointer rounded-full border border-black/10 bg-white/80 px-3 py-1 text-xs font-semibold"
+            >
+              ← เลือกโหมดฝึกฝน
+            </button>
+            <SpellingStudioView words={words} isDarkMode={darkMode} theme={theme} />
+          </div>
+        )}
+
+        {activeScreen === 'practice' &&
+          (practiceTrack === 'grammar' || practiceTrack === 'listening') && (
+            <div className="space-y-4">
+              <button
+                type="button"
+                onClick={() => setPracticeTrack(null)}
+                className="cursor-pointer rounded-full border border-black/10 bg-white/80 px-3 py-1 text-xs font-semibold"
+              >
+                ← เลือกโหมดฝึกฝน
+              </button>
+              <QuizSection
+                questions={masteredWords}
+                onGoFlashcard={() => handleNavigate('flashcard')}
+                darkMode={darkMode}
+                mode={practiceTrack === 'listening' ? 'listening' : 'diagnostic'}
+                preferHumanAudio={true}
+                onCompleteDiagnostic={(summary) => {
+                  setDiagnosticScores({
+                    grammar: summary.grammar,
+                    listening: summary.listening,
+                  });
+                }}
+              />
+            </div>
+          )}
+
         {activeScreen === 'quiz' && (
           <QuizSection
             questions={masteredWords}
@@ -356,7 +415,7 @@ export function App() {
 
       {showBottomBar && (
         <BottomNav
-          activeScreen={activeScreen}
+          activeScreen={activeScreen as ScreenMode}
           onScreenChange={handleNavigate}
           onOpenSettings={() => setSettingsOpen(true)}
         />
