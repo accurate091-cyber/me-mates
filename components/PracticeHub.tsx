@@ -1,0 +1,97 @@
+import React from 'react';
+
+export type PracticeTrack = 'listening' | 'grammar' | 'game';
+
+interface PracticeHubProps {
+  darkMode?: boolean;
+  onSelectTrack: (track: PracticeTrack) => void;
+}
+
+const TRACKS: Array<{
+  id: PracticeTrack;
+  icon: string;
+  title: string;
+  subtitle: string;
+  badge: string;
+}> = [
+  {
+    id: 'listening',
+    icon: '🎧',
+    title: 'การฟัง (Listening)',
+    subtitle: 'ฝึกฟังคำศัพท์ ประโยคตัวอย่าง และจับใจความ TOEIC',
+    badge: 'Audio + Dictation',
+  },
+  {
+    id: 'grammar',
+    icon: '📐',
+    title: 'แกรมมาร์ (Grammar)',
+    subtitle: 'ทบทวน Tense, Part of Speech และโจทย์ Diagnostic',
+    badge: 'TOEIC Grammar',
+  },
+  {
+    id: 'game',
+    icon: '🎮',
+    title: 'เล่นเกม (Game)',
+    subtitle: 'ควิซตัวลวงชวนสับสนและสะกดคำเก็บแต้มแบบไม่เครียด',
+    badge: 'Quiz & Spelling',
+  },
+];
+
+export function PracticeHub({ darkMode = false, onSelectTrack }: PracticeHubProps) {
+  return (
+    <section className="mx-auto w-full max-w-5xl px-4 py-6">
+      <div className="mb-5">
+        <h2
+          className={`text-xl font-extrabold tracking-tight ${
+            darkMode ? 'text-white' : 'text-[#2D3142]'
+          }`}
+        >
+          เลือกโหมดฝึกฝน
+        </h2>
+        <p
+          className={`mt-1 text-sm ${
+            darkMode ? 'text-white/70' : 'text-[#2D3142]/70'
+          }`}
+        >
+          เลือกทักษะที่อยากโฟกัสวันนี้ได้เลย
+        </p>
+      </div>
+
+      <div className="grid gap-4 sm:grid-cols-3">
+        {TRACKS.map((track) => (
+          <button
+            key={track.id}
+            type="button"
+            onClick={() => onSelectTrack(track.id)}
+            className={`group flex cursor-pointer flex-col items-start rounded-2xl border p-5 text-left transition-all hover:-translate-y-0.5 ${
+              darkMode
+                ? 'border-white/10 bg-[#25201c] text-white hover:border-white/25'
+                : 'border-black/10 bg-white text-[#2D3142] shadow-sm hover:shadow-md'
+            }`}
+          >
+            <div className="mb-3 flex w-full items-center justify-between">
+              <span className="text-2xl">{track.icon}</span>
+              <span
+                className="rounded-full px-2.5 py-0.5 text-[11px] font-semibold"
+                style={{
+                  backgroundColor: 'var(--accent-soft, rgba(194, 130, 79, 0.14))',
+                  color: 'var(--accent, #c2824f)',
+                }}
+              >
+                {track.badge}
+              </span>
+            </div>
+            <div className="text-base font-bold">{track.title}</div>
+            <p
+              className={`mt-1.5 text-xs leading-relaxed ${
+                darkMode ? 'text-white/65' : 'text-[#2D3142]/70'
+              }`}
+            >
+              {track.subtitle}
+            </p>
+          </button>
+        ))}
+      </div>
+    </section>
+  );
+}
