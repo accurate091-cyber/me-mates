@@ -43,5 +43,1805 @@
     "meaning": "สรุปความ, ย่อใจความสำคัญ",
     "example": "The manager asked me to summarize the key points of the report.",
     "wordFamily": ["summary (n.)"]
+  },
+  {
+    "id": "706",
+    "word": "abate",
+    "partOfSpeech": "v.",
+    "ipa": "/əˈbeɪt/",
+    "meaning": "ลดลง, บรรเทาความรุนแรง",
+    "example": "Supply bottlenecks began to abate after the port reopened.",
+    "wordFamily": ["abatement (n.)"]
+  },
+  {
+    "id": "707",
+    "word": "aberration",
+    "partOfSpeech": "n.",
+    "ipa": "/ˌæb.ərˈeɪ.ʃən/",
+    "meaning": "ความคลาดเคลื่อนจากปกติ, สิ่งผิดแผก",
+    "example": "That single failed batch was an aberration in our yearly record.",
+    "wordFamily": ["aberrant (adj.)"]
+  },
+  {
+    "id": "708",
+    "word": "abridge",
+    "partOfSpeech": "v.",
+    "ipa": "/əˈbrɪdʒ/",
+    "meaning": "ย่อให้สั้นลง, ตัดทอน",
+    "example": "We prepared an abridged guide for quick shift handovers.",
+    "wordFamily": ["abridgment (n.)"]
+  },
+  {
+    "id": "709",
+    "word": "absolve",
+    "partOfSpeech": "v.",
+    "ipa": "/əbˈzɒlv/",
+    "meaning": "ปลดเปลื้องความรับผิดชอบ, ยกเว้นโทษ",
+    "example": "A signed waiver does not absolve vendors from safety laws.",
+    "wordFamily": ["absolution (n.)"]
+  },
+  {
+    "id": "710",
+    "word": "accrue",
+    "partOfSpeech": "v.",
+    "ipa": "/əˈkruː/",
+    "meaning": "สะสมพอกพูนขึ้น (ดอกเบี้ย/ค่าใช้จ่ายค้าง)",
+    "example": "Late fees accrue automatically after the thirty-day grace period.",
+    "wordFamily": ["accrual (n.)"]
+  },
+  {
+    "id": "711",
+    "word": "acumen",
+    "partOfSpeech": "n.",
+    "ipa": "/ˈæk.jʊ.men/",
+    "meaning": "ไหวพริบเฉียบคม, ความเข้าใจลึกซึ้งทางธุรกิจ",
+    "example": "Strong commercial acumen helped her negotiate better freight rates.",
+    "wordFamily": []
+  },
+  {
+    "id": "712",
+    "word": "admonish",
+    "partOfSpeech": "v.",
+    "ipa": "/ədˈmɒn.ɪʃ/",
+    "meaning": "ตักเตือน, แนะนำอย่างจริงจัง",
+    "example": "Supervisors admonished crews to log calibration times immediately.",
+    "wordFamily": ["admonition (n.)"]
+  },
+  {
+    "id": "713",
+    "word": "adroit",
+    "partOfSpeech": "adj.",
+    "ipa": "/əˈdrɔɪt/",
+    "meaning": "คล่องแคล่ว, มีทักษะการแก้ปัญหาเก่ง",
+    "example": "An adroit coordinator rerouted the shipment around road closures.",
+    "wordFamily": ["adroitly (adv.)"]
+  },
+  {
+    "id": "714",
+    "word": "aesthetic",
+    "partOfSpeech": "adj.",
+    "ipa": "/iːsˈθet.ɪk/",
+    "meaning": "ด้านสุนทรียะ, สวยงามน่ามอง",
+    "example": "Matte finishes balance aesthetic appeal with easy wall cleaning.",
+    "wordFamily": ["aesthetics (n.)", "aesthetically (adv.)"]
+  },
+  {
+    "id": "715",
+    "word": "affluent",
+    "partOfSpeech": "adj.",
+    "ipa": "/ˈæf.lu.ənt/",
+    "meaning": "มั่งคั่ง, มีกำลังซื้อสูง",
+    "example": "Premium coating lines target affluent urban renovation buyers.",
+    "wordFamily": ["affluence (n.)"]
+  },
+  {
+    "id": "716",
+    "word": "agility",
+    "partOfSpeech": "n.",
+    "ipa": "/əˈdʒɪl.ə.ti/",
+    "meaning": "ความคล่องตัว, ปรับตัวได้ไว",
+    "example": "Operational agility lets small plants pivot batch sizes quickly.",
+    "wordFamily": ["agile (adj.)"]
+  },
+  {
+    "id": "717",
+    "word": "alienate",
+    "partOfSpeech": "v.",
+    "ipa": "/ˈeɪ.li.ə.neɪt/",
+    "meaning": "ทำให้ห่างเหิน, ทำให้ไม่พอใจจนตีตัวออกห่าง",
+    "example": "Unclear return rules can alienate first-time wholesale clients.",
+    "wordFamily": ["alienation (n.)"]
+  },
+  {
+    "id": "718",
+    "word": "aloof",
+    "partOfSpeech": "adj.",
+    "ipa": "/əˈluːf/",
+    "meaning": "วางตัวห่างเหิน, ไม่สุงสิง",
+    "example": "Avoid sounding aloof when replying to urgent dealer complaints.",
+    "wordFamily": ["aloofness (n.)"]
+  },
+  {
+    "id": "719",
+    "word": "altruistic",
+    "partOfSpeech": "adj.",
+    "ipa": "/ˌæl.truˈɪs.tɪk/",
+    "meaning": "เห็นแก่ประโยชน์ส่วนรวม, เอื้ออาทร",
+    "example": "The firm runs an altruistic program donating leftover brushes.",
+    "wordFamily": ["altruism (n.)"]
+  },
+  {
+    "id": "720",
+    "word": "amalgamate",
+    "partOfSpeech": "v.",
+    "ipa": "/əˈmæl.ɡə.meɪt/",
+    "meaning": "ผสานรวมกิจการเข้าด้วยกัน",
+    "example": "Two regional labs plan to amalgamate testing equipment next year.",
+    "wordFamily": ["amalgamation (n.)"]
+  },
+  {
+    "id": "721",
+    "word": "amass",
+    "partOfSpeech": "v.",
+    "ipa": "/əˈmæs/",
+    "meaning": "รวบรวมสะสมเป็นจำนวนมาก",
+    "example": "QC has amassed five years of accelerated stability records.",
+    "wordFamily": []
+  },
+  {
+    "id": "722",
+    "word": "amiable",
+    "partOfSpeech": "adj.",
+    "ipa": "/ˈeɪ.mi.ə.bəl/",
+    "meaning": "เป็นมิตร, อัธยาศัยดี",
+    "example": "An amiable account manager kept contract talks constructive.",
+    "wordFamily": ["amiably (adv.)"]
+  },
+  {
+    "id": "723",
+    "word": "analogy",
+    "partOfSpeech": "n.",
+    "ipa": "/əˈnæl.ə.dʒi/",
+    "meaning": "การเปรียบเทียบเชิงอุปมา",
+    "example": "The trainer used a simple analogy to explain viscosity curves.",
+    "wordFamily": ["analogous (adj.)"]
+  },
+  {
+    "id": "724",
+    "word": "anecdote",
+    "partOfSpeech": "n.",
+    "ipa": "/ˈæn.ɪk.dəʊt/",
+    "meaning": "เรื่องเล่าสั้นประกอบการอธิบาย",
+    "example": "Opening the seminar with a brief anecdote eased tension.",
+    "wordFamily": ["anecdotal (adj.)"]
+  },
+  {
+    "id": "725",
+    "word": "antagonist",
+    "partOfSpeech": "n.",
+    "ipa": "/ænˈtæɡ.ən.ɪst/",
+    "meaning": "คู่แข่งที่ขัดแย้งโดยตรง, ฝ่ายตรงข้าม",
+    "example": "Price wars rarely help either competitor in a niche market.",
+    "wordFamily": ["antagonistic (adj.)"]
+  },
+  {
+    "id": "726",
+    "word": "antiquated",
+    "partOfSpeech": "adj.",
+    "ipa": "/ˈæn.tɪ.kweɪ.tɪd/",
+    "meaning": "เก่าคร่ำคร่า, ล้าสมัยมาก",
+    "example": "We retired the antiquated filing cabinet after migrating to cloud sheets.",
+    "wordFamily": []
+  },
+  {
+    "id": "727",
+    "word": "apathy",
+    "partOfSpeech": "n.",
+    "ipa": "/ˈæp.ə.θi/",
+    "meaning": "ความเฉยเมย, ขาดความกระตือรือร้น",
+    "example": "Clear incentives help counter apathy during routine audits.",
+    "wordFamily": ["apathetic (adj.)"]
+  },
+  {
+    "id": "728",
+    "word": "appease",
+    "partOfSpeech": "v.",
+    "ipa": "/əˈpiːz/",
+    "meaning": "ทำให้สงบลง, ผ่อนคลายความไม่พอใจ",
+    "example": "Priority replacements helped appease clients after the transit delay.",
+    "wordFamily": ["appeasement (n.)"]
+  },
+  {
+    "id": "729",
+    "word": "arbitrary",
+    "partOfSpeech": "adj.",
+    "ipa": "/ˈɑː.bɪ.trər.i/",
+    "meaning": "ตามอำเภอใจ, ไม่มีเกณฑ์ชัดเจน",
+    "example": "Rejecting lots without test data would appear arbitrary.",
+    "wordFamily": ["arbitrarily (adv.)"]
+  },
+  {
+    "id": "730",
+    "word": "archaic",
+    "partOfSpeech": "adj.",
+    "ipa": "/ɑːˈkeɪ.ɪk/",
+    "meaning": "โบราณ, หมดยุคใช้ในงานปัจจุบัน",
+    "example": "Legal counsel updated archaic clauses in the vendor contract.",
+    "wordFamily": []
+  },
+  {
+    "id": "731",
+    "word": "ardor",
+    "partOfSpeech": "n.",
+    "ipa": "/ˈɑː.dər/",
+    "meaning": "ความกระตือรือร้นอย่างแรงกล้า",
+    "example": "Her ardor for continuous improvement lifted the entire lab team.",
+    "wordFamily": ["ardent (adj.)"]
+  },
+  {
+    "id": "732",
+    "word": "array",
+    "partOfSpeech": "v.",
+    "ipa": "/əˈreɪ/",
+    "meaning": "จัดเรียงอย่างเป็นระเบียบ",
+    "example": "Sample panels were arrayed under daylight lamps for inspection.",
+    "wordFamily": ["array (n.)"]
+  },
+  {
+    "id": "733",
+    "word": "articulate",
+    "partOfSpeech": "adj.",
+    "ipa": "/ɑːˈtɪk.jʊ.lət/",
+    "meaning": "พูดจาชัดเจน, ถ่ายทอดเก่ง",
+    "example": "An articulate presenter summarized test metrics in five minutes.",
+    "wordFamily": ["articulately (adv.)"]
+  },
+  {
+    "id": "734",
+    "word": "ascend",
+    "partOfSpeech": "v.",
+    "ipa": "/əˈsend/",
+    "meaning": "ไต่ระดับขึ้น, ก้าวขึ้นสู่ตำแหน่ง",
+    "example": "She ascended to senior QA lead after four years of strong reviews.",
+    "wordFamily": ["ascent (n.)"]
+  },
+  {
+    "id": "735",
+    "word": "asperity",
+    "partOfSpeech": "n.",
+    "ipa": "/əˈsper.ə.ti/",
+    "meaning": "ความหยาบกระด้าง, น้ำเสียงแข็งกร้าว",
+    "example": "Keep escalation emails factual and free of asperity.",
+    "wordFamily": []
+  },
+  {
+    "id": "736",
+    "word": "assiduous",
+    "partOfSpeech": "adj.",
+    "ipa": "/əˈsɪdʒ.u.əs/",
+    "meaning": "พากเพียร, ใส่ใจรายละเอียดสม่ำเสมอ",
+    "example": "Assiduous record-keeping made the ISO audit stress-free.",
+    "wordFamily": ["assiduously (adv.)"]
+  },
+  {
+    "id": "737",
+    "word": "astute",
+    "partOfSpeech": "adj.",
+    "ipa": "/əˈstjuːt/",
+    "meaning": "หลักแหลม, มองการณ์ไกล",
+    "example": "Astute hedging shielded procurement from sudden resin spikes.",
+    "wordFamily": ["astutely (adv.)"]
+  },
+  {
+    "id": "738",
+    "word": "attenuate",
+    "partOfSpeech": "v.",
+    "ipa": "/əˈten.ju.eɪt/",
+    "meaning": "ทำให้เบาลง, ลดทอนความเข้มข้น",
+    "example": "Foam stabilizers help attenuate bubbles during high-speed mixing.",
+    "wordFamily": ["attenuation (n.)"]
+  },
+  {
+    "id": "739",
+    "word": "audacious",
+    "partOfSpeech": "adj.",
+    "ipa": "/ɔːˈdeɪ.ʃəs/",
+    "meaning": "กล้าได้กล้าเสีย, ท้าทายกรอบเดิม",
+    "example": "Launching a zero-VOC line was an audacious move for the plant.",
+    "wordFamily": ["audacity (n.)"]
+  },
+  {
+    "id": "740",
+    "word": "auspicious",
+    "partOfSpeech": "adj.",
+    "ipa": "/ɔːˈspɪʃ.əs/",
+    "meaning": "เป็นมงคล, มีแนวโน้มที่ดี",
+    "example": "Strong pre-orders gave the new branch an auspicious start.",
+    "wordFamily": ["auspices (n.)"]
+  },
+  {
+    "id": "741",
+    "word": "autonomy",
+    "partOfSpeech": "n.",
+    "ipa": "/ɔːˈtɒn.ə.mi/",
+    "meaning": "ความเป็นอิสระในการตัดสินใจทำงาน",
+    "example": "Giving shift leads autonomy speeds up minor hold resolutions.",
+    "wordFamily": ["autonomous (adj.)"]
+  },
+  {
+    "id": "742",
+    "word": "avarice",
+    "partOfSpeech": "n.",
+    "ipa": "/ˈæv.ər.ɪs/",
+    "meaning": "ความโลภ, ความอยากได้เกินขอบเขต",
+    "example": "Short-term avarice often backfires in long-term supplier ties.",
+    "wordFamily": ["avaricious (adj.)"]
+  },
+  {
+    "id": "743",
+    "word": "avert",
+    "partOfSpeech": "v.",
+    "ipa": "/əˈvɜːt/",
+    "meaning": "ป้องกันไม่ให้เกิดขึ้น, หลีกเลี่ยง",
+    "example": "Early viscosity checks averted a costly rework batch.",
+    "wordFamily": ["aversion (n.)"]
+  },
+  {
+    "id": "744",
+    "word": "axiom",
+    "partOfSpeech": "n.",
+    "ipa": "/ˈæk.si.əm/",
+    "meaning": "สัจพจน์, หลักการที่ยอมรับกันทั่วไป",
+    "example": "Garbage in, garbage out remains a core axiom in data cleanup.",
+    "wordFamily": ["axiomatic (adj.)"]
+  },
+  {
+    "id": "745",
+    "word": "balk",
+    "partOfSpeech": "v.",
+    "ipa": "/bɔːk/",
+    "meaning": "ชะงัก, ไม่ยอมรับเงื่อนไข",
+    "example": "Some buyers balked at the minimum order quantity on custom shades.",
+    "wordFamily": []
+  },
+  {
+    "id": "746",
+    "word": "banal",
+    "partOfSpeech": "adj.",
+    "ipa": "/bəˈnɑːl/",
+    "meaning": "ซ้ำซากจำเจ, ไม่มีอะไรแปลกใหม่",
+    "example": "Replace banal slogans with concrete durability metrics.",
+    "wordFamily": ["banality (n.)"]
+  },
+  {
+    "id": "747",
+    "word": "bane",
+    "partOfSpeech": "n.",
+    "ipa": "/beɪn/",
+    "meaning": "สาเหตุของความยุ่งยาก/ความเสียหาย",
+    "example": "Unlabeled drums have long been the bane of warehouse audits.",
+    "wordFamily": []
+  },
+  {
+    "id": "748",
+    "word": "bastion",
+    "partOfSpeech": "n.",
+    "ipa": "/ˈbæs.ti.ən/",
+    "meaning": "ป้อมปราการ, แหล่งยึดมั่นสุดท้าย",
+    "example": "The testing lab remains a bastion of strict quality discipline.",
+    "wordFamily": []
+  },
+  {
+    "id": "749",
+    "word": "belie",
+    "partOfSpeech": "v.",
+    "ipa": "/bɪˈlaɪ/",
+    "meaning": "ขัดแย้งกับความจริง, ทำให้ดูผิดไป",
+    "example": "Calm sales numbers belied the heavy overtime behind the scenes.",
+    "wordFamily": []
+  },
+  {
+    "id": "750",
+    "word": "belligerent",
+    "partOfSpeech": "adj.",
+    "ipa": "/bəˈlɪdʒ.ər.ənt/",
+    "meaning": "ก้าวร้าว, พร้อมปะทะ",
+    "example": "De-escalate belligerent calls by sticking to written policy.",
+    "wordFamily": ["belligerence (n.)"]
+  },
+  {
+    "id": "751",
+    "word": "benevolent",
+    "partOfSpeech": "adj.",
+    "ipa": "/bəˈnev.əl.ənt/",
+    "meaning": "มีเมตตา, หวังดี",
+    "example": "A benevolent grant funded safety gear for local workshops.",
+    "wordFamily": ["benevolence (n.)"]
+  },
+  {
+    "id": "752",
+    "word": "benign",
+    "partOfSpeech": "adj.",
+    "ipa": "/bɪˈnaɪn/",
+    "meaning": "ไม่เป็นอันตราย, อ่อนโยน",
+    "example": "The slight pH drift proved benign after re-testing.",
+    "wordFamily": ["benignly (adv.)"]
+  },
+  {
+    "id": "753",
+    "word": "berate",
+    "partOfSpeech": "v.",
+    "ipa": "/bɪˈreɪt/",
+    "meaning": "ตำหนิอย่างรุนแรง",
+    "example": "Constructive root-cause reviews work better than berating staff.",
+    "wordFamily": []
+  },
+  {
+    "id": "754",
+    "word": "bereft",
+    "partOfSpeech": "adj.",
+    "ipa": "/bɪˈreft/",
+    "meaning": "ขาดแคลน, สูญเสียไป",
+    "example": "The draft report was bereft of supporting lab charts.",
+    "wordFamily": []
+  },
+  {
+    "id": "755",
+    "word": "bequeath",
+    "partOfSpeech": "v.",
+    "ipa": "/bɪˈkwiːθ/",
+    "meaning": "ส่งต่อมรดก/องค์ความรู้ให้รุ่นถัดไป",
+    "example": "Senior chemists bequeathed clean SOP notes before retiring.",
+    "wordFamily": ["bequest (n.)"]
+  },
+  {
+    "id": "756",
+    "word": "bemoan",
+    "partOfSpeech": "v.",
+    "ipa": "/bɪˈməʊn/",
+    "meaning": "บ่นตัดพ้อ, แสดงความเสียดาย",
+    "example": "Sales leads bemoaned the lack of timely stock updates.",
+    "wordFamily": []
+  },
+  {
+    "id": "757",
+    "word": "benign",
+    "partOfSpeech": "adj.",
+    "ipa": "/bɪˈnaɪn/",
+    "meaning": "ไม่เป็นอันตราย, เอื้ออำนวย",
+    "example": "The minor temperature swing had a benign effect on the resin.",
+    "wordFamily": ["benignly (adv.)"]
+  },
+  {
+    "id": "758",
+    "word": "blatant",
+    "partOfSpeech": "adj.",
+    "ipa": "/ˈbleɪ.tənt/",
+    "meaning": "โจ่งแจ้ง, ชัดเจนจนปฏิเสธไม่ได้",
+    "example": "Missing signatures represented a blatant breach of policy.",
+    "wordFamily": ["blatantly (adv.)"]
+  },
+  {
+    "id": "759",
+    "word": "blight",
+    "partOfSpeech": "v.",
+    "ipa": "/blaɪt/",
+    "meaning": "ทำลาย, ส่งผลเสียอย่างหนัก",
+    "example": "Frequent port strikes threatened to blight quarterly exports.",
+    "wordFamily": ["blight (n.)"]
+  },
+  {
+    "id": "760",
+    "word": "bombastic",
+    "partOfSpeech": "adj.",
+    "ipa": "/bɒmˈbæs.tɪk/",
+    "meaning": "โอ้อวดเกินจริง, ใช้คำหรูหราเกินความจริง",
+    "example": "Avoid bombastic claims in technical product datasheets.",
+    "wordFamily": []
+  },
+  {
+    "id": "761",
+    "word": "boon",
+    "partOfSpeech": "n.",
+    "ipa": "/buːn/",
+    "meaning": "สิ่งที่เป็นประโยชน์อย่างมาก, โชคดี",
+    "example": "Automated invoicing proved a boon for the accounting team.",
+    "wordFamily": []
+  },
+  {
+    "id": "762",
+    "word": "brevity",
+    "partOfSpeech": "n.",
+    "ipa": "/ˈbrev.ə.ti/",
+    "meaning": "ความกระชับ, สั้นได้ใจความ",
+    "example": "Executives appreciated the brevity of the one-page briefing.",
+    "wordFamily": []
+  },
+  {
+    "id": "763",
+    "word": "brisk",
+    "partOfSpeech": "adj.",
+    "ipa": "/brɪsk/",
+    "meaning": "คึกคัก, รวดเร็วกระฉับกระเฉง",
+    "example": "Brisk holiday demand cleared all seasonal packaging stock.",
+    "wordFamily": ["briskly (adv.)"]
+  },
+  {
+    "id": "764",
+    "word": "broach",
+    "partOfSpeech": "v.",
+    "ipa": "/brəʊtʃ/",
+    "meaning": "เกริ่นนำ, หยิบยกประเด็นขึ้นมาพูด",
+    "example": "She decided to broach the overtime budget during Friday's sync.",
+    "wordFamily": []
+  },
+  {
+    "id": "765",
+    "word": "bulwark",
+    "partOfSpeech": "n.",
+    "ipa": "/ˈbʊl.wək/",
+    "meaning": "เกราะป้องกัน, ที่พึ่งสำคัญ",
+    "example": "Backup generators act as a bulwark against grid outages.",
+    "wordFamily": []
+  },
+  {
+    "id": "766",
+    "word": "burgeon",
+    "partOfSpeech": "v.",
+    "ipa": "/ˈbɜː.dʒən/",
+    "meaning": "เติบโตขยายตัวอย่างรวดเร็ว",
+    "example": "Online hardware retail continues to burgeon across the region.",
+    "wordFamily": ["burgeoning (adj.)"]
+  },
+  {
+    "id": "767",
+    "word": "buttress",
+    "partOfSpeech": "v.",
+    "ipa": "/ˈbʌt.rəs/",
+    "meaning": "ค้ำจุน, เสริมน้ำหนักให้หลักฐาน",
+    "example": "Lab stability graphs buttress our request for better drums.",
+    "wordFamily": []
+  },
+  {
+    "id": "768",
+    "word": "cacophony",
+    "partOfSpeech": "n.",
+    "ipa": "/kəˈkɒf.ə.ni/",
+    "meaning": "เสียงที่ดังระงมไม่เป็นระเบียบ",
+    "example": "Ear protection is required amid the cacophony of milling lines.",
+    "wordFamily": []
+  },
+  {
+    "id": "769",
+    "word": "cajole",
+    "partOfSpeech": "v.",
+    "ipa": "/kəˈdʒəʊl/",
+    "meaning": "เกลี้ยกล่อม, หว่านล้อม",
+    "example": "Sales tried to cajole the dealer into an early bulk order.",
+    "wordFamily": []
+  },
+  {
+    "id": "770",
+    "word": "calamity",
+    "partOfSpeech": "n.",
+    "ipa": "/kəˈlæm.ə.ti/",
+    "meaning": "หายนะ, เหตุการณ์ร้ายแรง",
+    "example": "Fire suppression systems help prevent a minor spark from becoming a calamity.",
+    "wordFamily": ["calamitous (adj.)"]
+  },
+  {
+    "id": "771",
+    "word": "callous",
+    "partOfSpeech": "adj.",
+    "ipa": "/ˈkæl.əs/",
+    "meaning": "เย็นชา, ไม่ใส่ใจความรู้สึกผู้อื่น",
+    "example": "Ignoring repeated safety complaints appears callous.",
+    "wordFamily": ["callously (adv.)"]
+  },
+  {
+    "id": "772",
+    "word": "candor",
+    "partOfSpeech": "n.",
+    "ipa": "/ˈkæn.dər/",
+    "meaning": "ความตรงไปตรงมา, ความจริงใจ",
+    "example": "Management valued the candor shown in the anonymous survey.",
+    "wordFamily": ["candid (adj.)"]
+  },
+  {
+    "id": "773",
+    "word": "capricious",
+    "partOfSpeech": "adj.",
+    "ipa": "/kəˈprɪʃ.əs/",
+    "meaning": "แปรปรวนง่าย, คาดเดาไม่ได้",
+    "example": "Capricious weather delayed outdoor drying tests all week.",
+    "wordFamily": ["capriciously (adv.)"]
+  },
+  {
+    "id": "774",
+    "word": "castigate",
+    "partOfSpeech": "v.",
+    "ipa": "/ˈkæs.tɪ.ɡeɪt/",
+    "meaning": "ตำหนิอย่างรุนแรง",
+    "example": "The report castigated the vendor for repeated late filings.",
+    "wordFamily": []
+  },
+  {
+    "id": "775",
+    "word": "caustic",
+    "partOfSpeech": "adj.",
+    "ipa": "/ˈkɔː.stɪk/",
+    "meaning": "กัดกร่อน (สารเคมี), เสียดสีรุนแรง",
+    "example": "Wear chemical-resistant gloves when handling caustic cleaners.",
+    "wordFamily": []
+  },
+  {
+    "id": "776",
+    "word": "censure",
+    "partOfSpeech": "v.",
+    "ipa": "/ˈsen.ʃər/",
+    "meaning": "ตำหนิอย่างเป็นทางการ",
+    "example": "The board voted to censure the unauthorized expenditure.",
+    "wordFamily": ["censure (n.)"]
+  },
+  {
+    "id": "777",
+    "word": "chicanery",
+    "partOfSpeech": "n.",
+    "ipa": "/ʃɪˈkeɪ.nər.i/",
+    "meaning": "กลอุบายหลอกลวง, การเล่นไม่ซื่อ",
+    "example": "Transparent bidding rules eliminate procurement chicanery.",
+    "wordFamily": []
+  },
+  {
+    "id": "778",
+    "word": "chronicle",
+    "partOfSpeech": "v.",
+    "ipa": "/ˈkrɒn.ɪ.kəl/",
+    "meaning": "บันทึกเหตุการณ์ตามลำดับเวลา",
+    "example": "Maintenance logs chronicle every filter swap during the year.",
+    "wordFamily": ["chronicle (n.)"]
+  },
+  {
+    "id": "779",
+    "word": "circuitous",
+    "partOfSpeech": "adj.",
+    "ipa": "/səˈkjuː.ɪ.təs/",
+    "meaning": "อ้อมค้อม, ไม่ตรงไปตรงมา",
+    "example": "Direct forms replaced the circuitous approval email chain.",
+    "wordFamily": []
+  },
+  {
+    "id": "780",
+    "word": "circumspect",
+    "partOfSpeech": "adj.",
+    "ipa": "/ˈsɜː.kəm.spekt/",
+    "meaning": "รอบคอบ, ระมัดระวังก่อนตัดสินใจ",
+    "example": "Be circumspect when quoting lead times during peak season.",
+    "wordFamily": ["circumspection (n.)"]
+  },
+  {
+    "id": "781",
+    "word": "clamor",
+    "partOfSpeech": "n.",
+    "ipa": "/ˈklæm.ər/",
+    "meaning": "เสียงเรียกร้องอย่างดัง, เสียงอื้ออึง",
+    "example": "Growing clamor for eco-labels accelerated our low-VOC launch.",
+    "wordFamily": ["clamorous (adj.)"]
+  },
+  {
+    "id": "782",
+    "word": "clandestine",
+    "partOfSpeech": "adj.",
+    "ipa": "/klænˈdes.tɪn/",
+    "meaning": "ลับ, ปกปิดไม่ให้รู้",
+    "example": "Policy forbids clandestine changes to approved batch sheets.",
+    "wordFamily": []
+  },
+  {
+    "id": "783",
+    "word": "clemency",
+    "partOfSpeech": "n.",
+    "ipa": "/ˈklem.ən.si/",
+    "meaning": "ความปรานี, การผ่อนผันโทษ",
+    "example": "First-time late filers received clemency after submitting proofs.",
+    "wordFamily": []
+  },
+  {
+    "id": "784",
+    "word": "coalesce",
+    "partOfSpeech": "v.",
+    "ipa": "/ˌkəʊ.əˈles/",
+    "meaning": "รวมตัวเข้าเป็นหนึ่งเดียว",
+    "example": "Regional teams coalesced around a single safety KPI.",
+    "wordFamily": ["coalescence (n.)"]
+  },
+  {
+    "id": "785",
+    "word": "coerce",
+    "partOfSpeech": "v.",
+    "ipa": "/kəʊˈɜːs/",
+    "meaning": "บังคับข่มขู่ให้ทำตาม",
+    "example": "Ethics rules forbid trying to coerce suppliers on rebates.",
+    "wordFamily": ["coercion (n.)"]
+  },
+  {
+    "id": "786",
+    "word": "cogent",
+    "partOfSpeech": "adj.",
+    "ipa": "/ˈkəʊ.dʒənt/",
+    "meaning": "มีเหตุผลหนักแน่น, ชัดเจนน่าเชื่อถือ",
+    "example": "She presented a cogent case for upgrading the viscometer.",
+    "wordFamily": ["cogently (adv.)"]
+  },
+  {
+    "id": "787",
+    "word": "coherent",
+    "partOfSpeech": "adj.",
+    "ipa": "/kəʊˈhɪə.rənt/",
+    "meaning": "สอดคล้องเชื่อมโยงกันอย่างมีระบบ",
+    "example": "Turn raw shift notes into a coherent handover summary.",
+    "wordFamily": ["coherence (n.)", "coherently (adv.)"]
+  },
+  {
+    "id": "788",
+    "word": "collude",
+    "partOfSpeech": "v.",
+    "ipa": "/kəˈluːd/",
+    "meaning": "สมรู้ร่วมคิด, ฮั้วกัน",
+    "example": "Antitrust laws prohibit vendors from colluding on bid prices.",
+    "wordFamily": ["collusion (n.)"]
+  },
+  {
+    "id": "789",
+    "word": "comely",
+    "partOfSpeech": "adj.",
+    "ipa": "/ˈkʌm.li/",
+    "meaning": "น่ามอง, เรียบร้อยสวยงาม",
+    "example": "Clean typography gives the label a comely retail look.",
+    "wordFamily": []
+  },
+  {
+    "id": "790",
+    "word": "commemorate",
+    "partOfSpeech": "v.",
+    "ipa": "/kəˈmem.ə.reɪt/",
+    "meaning": "รำลึก, จัดงานฉลองโอกาสสำคัญ",
+    "example": "The plant held a dinner to commemorate ten accident-free years.",
+    "wordFamily": ["commemoration (n.)"]
+  },
+  {
+    "id": "791",
+    "word": "commodious",
+    "partOfSpeech": "adj.",
+    "ipa": "/kəˈməʊ.di.əs/",
+    "meaning": "กว้างขวาง, จุของได้มาก",
+    "example": "The new annex offers commodious racks for finished goods.",
+    "wordFamily": []
+  },
+  {
+    "id": "792",
+    "word": "complacent",
+    "partOfSpeech": "adj.",
+    "ipa": "/kəmˈpleɪ.sənt/",
+    "meaning": "ชะล่าใจ, พึงพอใจกับเดิมจนประมาท",
+    "example": "Never grow complacent after a single clean quality audit.",
+    "wordFamily": ["complacency (n.)"]
+  },
+  {
+    "id": "793",
+    "word": "complicit",
+    "partOfSpeech": "adj.",
+    "ipa": "/kəmˈplɪs.ɪt/",
+    "meaning": "มีส่วนรู้เห็นในความผิด",
+    "example": "Signing unverified sheets makes reviewers complicit in errors.",
+    "wordFamily": ["complicity (n.)"]
+  },
+  {
+    "id": "794",
+    "word": "conciliatory",
+    "partOfSpeech": "adj.",
+    "ipa": "/kənˈsɪl.i.ə.tər.i/",
+    "meaning": "ประนีประนอม, ลดความขัดแย้ง",
+    "example": "A conciliatory tone helped restore smooth vendor talks.",
+    "wordFamily": ["conciliate (v.)"]
+  },
+  {
+    "id": "795",
+    "word": "concomitant",
+    "partOfSpeech": "adj.",
+    "ipa": "/kənˈkɒm.ɪ.tənt/",
+    "meaning": "ที่เกิดขึ้นควบคู่กันไป",
+    "example": "Higher output brings concomitant increases in waste checks.",
+    "wordFamily": []
+  },
+  {
+    "id": "796",
+    "word": "condone",
+    "partOfSpeech": "v.",
+    "ipa": "/kənˈdəʊn/",
+    "meaning": "เพิกเฉยยอมรับ (การกระทำผิด)",
+    "example": "Company policy does not condone skipping safety goggles.",
+    "wordFamily": []
+  },
+  {
+    "id": "797",
+    "word": "conduit",
+    "partOfSpeech": "n.",
+    "ipa": "/ˈkɒn.djʊ.ɪt/",
+    "meaning": "ช่องทางสื่อสาร/ส่งผ่าน, ท่อร้อยสาย",
+    "example": "Branch leads act as a conduit between sales and R&D.",
+    "wordFamily": []
+  },
+  {
+    "id": "798",
+    "word": "conflagration",
+    "partOfSpeech": "n.",
+    "ipa": "/ˌkɒn.fləˈɡreɪ.ʃən/",
+    "meaning": "เพลิงไหม้ครั้งใหญ่, ความขัดแย้งรุนแรง",
+    "example": "Proper grounding prevents sparks from causing a conflagration.",
+    "wordFamily": []
+  },
+  {
+    "id": "799",
+    "word": "conjecture",
+    "partOfSpeech": "n.",
+    "ipa": "/kənˈdʒek.tʃər/",
+    "meaning": "การคาดเดาโดยยังไม่มีหลักฐานยืนยัน",
+    "example": "Stick to measured batch data rather than conjecture.",
+    "wordFamily": ["conjecture (v.)"]
+  },
+  {
+    "id": "800",
+    "word": "connoisseur",
+    "partOfSpeech": "n.",
+    "ipa": "/ˌkɒn.əˈsɜːr/",
+    "meaning": "ผู้เชี่ยวชาญที่มีรสนิยมลึกซึ้ง",
+    "example": "Interior designers act as connoisseurs of subtle matte tones.",
+    "wordFamily": []
+  },
+  {
+    "id": "801",
+    "word": "conscientious",
+    "partOfSpeech": "adj.",
+    "ipa": "/ˌkɒn.ʃiˈen.ʃəs/",
+    "meaning": "มีมโนธรรม, ใส่ใจรับผิดชอบงานอย่างละเอียด",
+    "example": "Conscientious operators catch drum leaks before sealing.",
+    "wordFamily": ["conscientiously (adv.)"]
+  },
+  {
+    "id": "802",
+    "word": "consecrate",
+    "partOfSpeech": "v.",
+    "ipa": "/ˈkɒn.sɪ.kreɪt/",
+    "meaning": "อุทิศให้เป็นสิ่งสำคัญอย่างเป็นทางการ",
+    "example": "The lab consecrated its new wing to eco-friendly testing.",
+    "wordFamily": []
+  },
+  {
+    "id": "803",
+    "word": "conspicuous",
+    "partOfSpeech": "adj.",
+    "ipa": "/kənˈspɪk.ju.əs/",
+    "meaning": "โดดเด่นสะดุดตา, เห็นได้ชัดเจน",
+    "example": "Hazard symbols must remain conspicuous on every container.",
+    "wordFamily": ["conspicuously (adv.)"]
+  },
+  {
+    "id": "804",
+    "word": "consternation",
+    "partOfSpeech": "n.",
+    "ipa": "/ˌkɒn.stəˈneɪ.ʃən/",
+    "meaning": "ความตกใจงุนงง, ความกังวลใจ",
+    "example": "Unexpected tariff hikes caused consternation among exporters.",
+    "wordFamily": []
+  },
+  {
+    "id": "805",
+    "word": "construe",
+    "partOfSpeech": "v.",
+    "ipa": "/kənˈstruː/",
+    "meaning": "ตีความหมาย",
+    "example": "Do not construe a silence reply as formal order approval.",
+    "wordFamily": []
+  },
+  {
+    "id": "806",
+    "word": "contentious",
+    "partOfSpeech": "adj.",
+    "ipa": "/kənˈten.ʃəs/",
+    "meaning": "ที่เป็นประเด็นโต้แย้ง, ชวนให้ถกเถียง",
+    "example": "Overtime compensation remained a contentious topic during talks.",
+    "wordFamily": ["contention (n.)"]
+  },
+  {
+    "id": "807",
+    "word": "contingent",
+    "partOfSpeech": "adj.",
+    "ipa": "/kənˈtɪn.dʒənt/",
+    "meaning": "ขึ้นอยู่กับเงื่อนไข (contingent on)",
+    "example": "Final approval is contingent on passing the humidity test.",
+    "wordFamily": ["contingency (n.)"]
+  },
+  {
+    "id": "808",
+    "word": "contrite",
+    "partOfSpeech": "adj.",
+    "ipa": "/ˈkɒn.traɪt/",
+    "meaning": "สำนึกผิด, รู้สึกเสียใจอย่างจริงใจ",
+    "example": "The vendor was contrite about the mislabeled pallet shipment.",
+    "wordFamily": ["contrition (n.)"]
+  },
+  {
+    "id": "809",
+    "word": "conundrum",
+    "partOfSpeech": "n.",
+    "ipa": "/kəˈnʌn.drəm/",
+    "meaning": "ปัญหาชวนปวดหัว, ปริศนาที่แก้ยาก",
+    "example": "Balancing low unit cost with fast delivery is a classic conundrum.",
+    "wordFamily": []
+  },
+  {
+    "id": "810",
+    "word": "convivial",
+    "partOfSpeech": "adj.",
+    "ipa": "/kənˈvɪv.i.əl/",
+    "meaning": "ครึกครื้น, เป็นกันเองและสนุกสนาน",
+    "example": "The year-end dinner had a warm, convivial atmosphere.",
+    "wordFamily": []
+  },
+  {
+    "id": "811",
+    "word": "copious",
+    "partOfSpeech": "adj.",
+    "ipa": "/ˈkəʊ.pi.əs/",
+    "meaning": "มากมายมหาศาล, ล้นเหลือ",
+    "example": "Technicians recorded copious notes during the pilot batch run.",
+    "wordFamily": ["copiously (adv.)"]
+  },
+  {
+    "id": "812",
+    "word": "cordial",
+    "partOfSpeech": "adj.",
+    "ipa": "/ˈkɔː.di.əl/",
+    "meaning": "เป็นมิตร, อบอุ่นและสุภาพ",
+    "example": "We maintained cordial ties with regional hardware distributors.",
+    "wordFamily": ["cordially (adv.)"]
+  },
+  {
+    "id": "813",
+    "word": "corollary",
+    "partOfSpeech": "n.",
+    "ipa": "/kəˈrɒl.ər.i/",
+    "meaning": "ผลที่ตามมาโดยธรรมชาติ",
+    "example": "Shorter lead times are a direct corollary of better stock planning.",
+    "wordFamily": []
+  },
+  {
+    "id": "814",
+    "word": "corrugated",
+    "partOfSpeech": "adj.",
+    "ipa": "/ˈkɒr.ə.ɡeɪ.tɪd/",
+    "meaning": "เป็นลูกฟูก (เช่น กล่องกระดาษลูกฟูก)",
+    "example": "Pack glass bottles inside double-walled corrugated cartons.",
+    "wordFamily": []
+  },
+  {
+    "id": "815",
+    "word": "countermand",
+    "partOfSpeech": "v.",
+    "ipa": "/ˌkaʊn.təˈmɑːnd/",
+    "meaning": "สั่งยกเลิกคำสั่งเดิม",
+    "example": "Only the director can countermand an approved batch hold.",
+    "wordFamily": []
+  },
+  {
+    "id": "816",
+    "word": "credence",
+    "partOfSpeech": "n.",
+    "ipa": "/ˈkriː.dəns/",
+    "meaning": "ความน่าเชื่อถือ, การยอมรับว่าเป็นจริง",
+    "example": "Independent test certificates lend credence to our claims.",
+    "wordFamily": []
+  },
+  {
+    "id": "817",
+    "word": "credulous",
+    "partOfSpeech": "adj.",
+    "ipa": "/ˈkredʒ.ʊ.ləs/",
+    "meaning": "เชื่อคนง่ายเกินไป",
+    "example": "Avoid being credulous about unverified supplier discounts.",
+    "wordFamily": []
+  },
+  {
+    "id": "818",
+    "word": "crux",
+    "partOfSpeech": "n.",
+    "ipa": "/krʌks/",
+    "meaning": "แก่นสำคัญ, หัวใจหลักของปัญหา",
+    "example": "Late raw material intake is the crux of our scheduling issue.",
+    "wordFamily": []
+  },
+  {
+    "id": "819",
+    "word": "cryptic",
+    "partOfSpeech": "adj.",
+    "ipa": "/ˈkrɪp.tɪk/",
+    "meaning": "คลุมเครือ, เข้าใจยากเหมือนรหัสลับ",
+    "example": "Replace cryptic lot abbreviations with readable date stamps.",
+    "wordFamily": []
+  },
+  {
+    "id": "820",
+    "word": "culpable",
+    "partOfSpeech": "adj.",
+    "ipa": "/ˈkʌl.pə.bəl/",
+    "meaning": "มีความผิด, ต้องรับผิดชอบต่อข้อผิดพลาด",
+    "example": "Skip the blame game and fix the process rather than labeling staff culpable.",
+    "wordFamily": ["culpability (n.)"]
+  },
+  {
+    "id": "821",
+    "word": "cursory",
+    "partOfSpeech": "adj.",
+    "ipa": "/ˈkɜː.sər.i/",
+    "meaning": "ผิวเผิน, ตรวจแบบลวก ๆ รีบ ๆ",
+    "example": "A cursory glance missed the hairline crack on the lid seal.",
+    "wordFamily": ["cursorily (adv.)"]
+  },
+  {
+    "id": "822",
+    "word": "daunting",
+    "partOfSpeech": "adj.",
+    "ipa": "/ˈdɔːn.tɪŋ/",
+    "meaning": "น่าหวั่นใจ, ดูยากจนท้อ",
+    "example": "Cleaning five years of legacy spreadsheets felt daunting at first.",
+    "wordFamily": []
+  },
+  {
+    "id": "823",
+    "word": "dearth",
+    "partOfSpeech": "n.",
+    "ipa": "/dɜːθ/",
+    "meaning": "ความขาดแคลน, มีน้อยเกินไป",
+    "example": "A dearth of skilled welders slowed the tank fabrication line.",
+    "wordFamily": []
+  },
+  {
+    "id": "824",
+    "word": "debacle",
+    "partOfSpeech": "n.",
+    "ipa": "/deɪˈbɑː.kəl/",
+    "meaning": "ความล้มเหลวอย่างย่อยยับ",
+    "example": "Rehearsals prevented the live launch from turning into a debacle.",
+    "wordFamily": []
+  },
+  {
+    "id": "825",
+    "word": "debilitate",
+    "partOfSpeech": "v.",
+    "ipa": "/dɪˈbɪl.ɪ.teɪt/",
+    "meaning": "ทำให้อ่อนแอลง, บั่นทอนประสิทธิภาพ",
+    "example": "Chronic server downtime can debilitate daily warehouse tracking.",
+    "wordFamily": ["debilitating (adj.)"]
+  },
+  {
+    "id": "826",
+    "word": "debunk",
+    "partOfSpeech": "v.",
+    "ipa": "/ˌdiːˈbʌŋk/",
+    "meaning": "หักล้าง, พิสูจน์ว่าความเชื่อนั้นไม่จริง",
+    "example": "Accelerated heat tests helped debunk the myth about shelf life.",
+    "wordFamily": []
+  },
+  {
+    "id": "827",
+    "word": "decipher",
+    "partOfSpeech": "v.",
+    "ipa": "/dɪˈsaɪ.fər/",
+    "meaning": "ถอดรหัส, อ่านให้ออก/ตีความให้เข้าใจ",
+    "example": "QC learned to decipher the vendor's molded date-grid markings.",
+    "wordFamily": []
+  },
+  {
+    "id": "828",
+    "word": "decorum",
+    "partOfSpeech": "n.",
+    "ipa": "/dɪˈkɔː.rəm/",
+    "meaning": "มารยาทอันเหมาะสม, ความสำรวม",
+    "example": "Maintain professional decorum during tough supplier negotiations.",
+    "wordFamily": []
+  },
+  {
+    "id": "829",
+    "word": "defunct",
+    "partOfSpeech": "adj.",
+    "ipa": "/dɪˈfʌŋkt/",
+    "meaning": "เลิกกิจการแล้ว, ใช้งานไม่ได้แล้ว",
+    "example": "Remove defunct vendor emails from the automated PO list.",
+    "wordFamily": []
+  },
+  {
+    "id": "830",
+    "word": "deft",
+    "partOfSpeech": "adj.",
+    "ipa": "/deft/",
+    "meaning": "คล่องแคล่ว, ชำนาญมาก",
+    "example": "Her deft handling of the spreadsheet saved hours of rework.",
+    "wordFamily": ["deftly (adv.)"]
+  },
+  {
+    "id": "831",
+    "word": "degrade",
+    "partOfSpeech": "v.",
+    "ipa": "/dɪˈɡreɪd/",
+    "meaning": "เสื่อมสภาพลง, ลดคุณภาพลง",
+    "example": "Direct sunlight can degrade emulsion viscosity over time.",
+    "wordFamily": ["degradation (n.)"]
+  },
+  {
+    "id": "832",
+    "word": "deleterious",
+    "partOfSpeech": "adj.",
+    "ipa": "/ˌdel.ɪˈtɪə.ri.əs/",
+    "meaning": "เป็นอันตราย, ส่งผลเสียต่อสุขภาพ/ระบบ",
+    "example": "Poor ventilation has a deleterious effect on shop-floor air quality.",
+    "wordFamily": []
+  },
+  {
+    "id": "833",
+    "word": "delineate",
+    "partOfSpeech": "v.",
+    "ipa": "/dɪˈlɪn.i.eɪt/",
+    "meaning": "ขีดเส้นแบ่ง, อธิบายขอบเขตอย่างชัดเจน",
+    "example": "The RACI chart delineates who approves each batch release.",
+    "wordFamily": ["delineation (n.)"]
+  },
+  {
+    "id": "834",
+    "word": "demarcate",
+    "partOfSpeech": "v.",
+    "ipa": "/ˈdiː.mɑː.keɪt/",
+    "meaning": "กำหนดเขตแดน, แบ่งพื้นที่ชัดเจน",
+    "example": "Yellow floor tape demarcates the forklift travel lanes.",
+    "wordFamily": ["demarcation (n.)"]
+  },
+  {
+    "id": "835",
+    "word": "demur",
+    "partOfSpeech": "v.",
+    "ipa": "/dɪˈmɜːr/",
+    "meaning": "คัดค้านอย่างสุภาพ, ลังเลไม่เห็นด้วย",
+    "example": "Accounting demurred at paying before goods cleared customs.",
+    "wordFamily": []
+  },
+  {
+    "id": "836",
+    "word": "denote",
+    "partOfSpeech": "v.",
+    "ipa": "/dɪˈnəʊt/",
+    "meaning": "บ่งบอก, เป็นสัญลักษณ์แทน",
+    "example": "Small dots inside the molded grid denote the production month.",
+    "wordFamily": ["denotation (n.)"]
+  },
+  {
+    "id": "837",
+    "word": "deplete",
+    "partOfSpeech": "v.",
+    "ipa": "/dɪˈpliːt/",
+    "meaning": "ใช้จนหมดไป, ทำให้ร่อยหรอ",
+    "example": "Unexpected rush orders quickly depleted our carton reserve.",
+    "wordFamily": ["depletion (n.)"]
+  },
+  {
+    "id": "838",
+    "word": "deplore",
+    "partOfSpeech": "v.",
+    "ipa": "/dɪˈplɔːr/",
+    "meaning": "แสดงความไม่พอใจอย่างยิ่ง, ประณาม",
+    "example": "Managers deplored the lack of timely incident reporting.",
+    "wordFamily": ["deplorable (adj.)"]
+  },
+  {
+    "id": "839",
+    "word": "deride",
+    "partOfSpeech": "v.",
+    "ipa": "/dɪˈraɪd/",
+    "meaning": "เยาะเย้ย, ดูถูก",
+    "example": "Never deride junior staff for asking clarifying safety questions.",
+    "wordFamily": ["derision (n.)"]
+  },
+  {
+    "id": "840",
+    "word": "desiccate",
+    "partOfSpeech": "v.",
+    "ipa": "/ˈdes.ɪ.keɪt/",
+    "meaning": "ทำให้แห้งสนิท, ดูดความชื้นออก",
+    "example": "Desiccant packs keep powdered additives from clumping in storage.",
+    "wordFamily": ["desiccant (n.)"]
+  },
+  {
+    "id": "841",
+    "word": "desist",
+    "partOfSpeech": "v.",
+    "ipa": "/dɪˈzɪst/",
+    "meaning": "หยุดกระทำ, เลิกรา (มักใช้ในกฎหมาย)",
+    "example": "The notice asked unauthorized sellers to desist from using the logo.",
+    "wordFamily": []
+  },
+  {
+    "id": "842",
+    "word": "destitute",
+    "partOfSpeech": "adj.",
+    "ipa": "/ˈdes.tɪ.tjuːt/",
+    "meaning": "ขาดแคลนอย่างหนัก, ยากไร้",
+    "example": "The old archive room was destitute of proper climate control.",
+    "wordFamily": []
+  },
+  {
+    "id": "843",
+    "word": "deter",
+    "partOfSpeech": "v.",
+    "ipa": "/dɪˈtɜːr/",
+    "meaning": "ยับยั้ง, ป้องปรามไม่ให้ทำ",
+    "example": "Mandatory PIN profiles deter accidental edits to study logs.",
+    "wordFamily": ["deterrent (n.)", "deterrence (n.)"]
+  },
+  {
+    "id": "844",
+    "word": "detriment",
+    "partOfSpeech": "n.",
+    "ipa": "/ˈdet.rɪ.mənt/",
+    "meaning": "ผลเสีย, ความเสียหาย",
+    "example": "Cutting mixing time saved minutes to the detriment of gloss.",
+    "wordFamily": ["detrimental (adj.)"]
+  },
+  {
+    "id": "845",
+    "word": "deviate",
+    "partOfSpeech": "v.",
+    "ipa": "/ˈdiː.vi.eɪt/",
+    "meaning": "เบี่ยงเบนไปจากเกณฑ์/แผนที่วางไว้",
+    "example": "Do not deviate from the approved batch sequence without sign-off.",
+    "wordFamily": ["deviation (n.)"]
+  },
+  {
+    "id": "846",
+    "word": "devoid",
+    "partOfSpeech": "adj.",
+    "ipa": "/dɪˈvɔɪd/",
+    "meaning": "ปราศจาก, ไม่มีอยู่เลย (devoid of)",
+    "example": "The shipment arrived devoid of any accompanying COA sheet.",
+    "wordFamily": []
+  },
+  {
+    "id": "847",
+    "word": "dichotomy",
+    "partOfSpeech": "n.",
+    "ipa": "/daɪˈkɒt.ə.mi/",
+    "meaning": "การแบ่งออกเป็นสองขั้วที่ต่างกันชัด",
+    "example": "There is no dichotomy between high quality and fast output.",
+    "wordFamily": []
+  },
+  {
+    "id": "848",
+    "word": "didactic",
+    "partOfSpeech": "adj.",
+    "ipa": "/daɪˈdæk.tɪk/",
+    "meaning": "เชิงสั่งสอน, มุ่งให้ความรู้",
+    "example": "Interactive quizzes feel less didactic than long lecture slides.",
+    "wordFamily": []
+  },
+  {
+    "id": "849",
+    "word": "diffident",
+    "partOfSpeech": "adj.",
+    "ipa": "/ˈdɪf.ɪ.dənt/",
+    "meaning": "ขี้อาย, ไม่ค่อยมั่นใจในตัวเอง",
+    "example": "Anonymous forms help diffident team members share honest ideas.",
+    "wordFamily": ["diffidence (n.)"]
+  },
+  {
+    "id": "850",
+    "word": "diffuse",
+    "partOfSpeech": "v.",
+    "ipa": "/dɪˈfjuːz/",
+    "meaning": "แพร่กระจาย, ทำให้ความตึงเครียดคลี่คลาย",
+    "example": "Clear timelines helped diffuse tension during the busy launch.",
+    "wordFamily": ["diffusion (n.)"]
+  },
+  {
+    "id": "851",
+    "word": "digress",
+    "partOfSpeech": "v.",
+    "ipa": "/daɪˈɡres/",
+    "meaning": "ออกนอกเรื่อง, พูดเฉไฉ",
+    "example": "Keep the daily stand-up brief so discussions do not digress.",
+    "wordFamily": ["digression (n.)"]
+  },
+  {
+    "id": "852",
+    "word": "dilatory",
+    "partOfSpeech": "adj.",
+    "ipa": "/ˈdɪl.ə.tər.i/",
+    "meaning": "ล่าช้า, ชักช้าไม่ทันการณ์",
+    "example": "Dilatory responses from the vendor pushed our trial back a week.",
+    "wordFamily": []
+  },
+  {
+    "id": "853",
+    "word": "disarray",
+    "partOfSpeech": "n.",
+    "ipa": "/ˌdɪs.əˈreɪ/",
+    "meaning": "ความยุ่งเหยิง, ไร้ระเบียบ",
+    "example": "Power loss left the filling schedule in temporary disarray.",
+    "wordFamily": []
+  },
+  {
+    "id": "854",
+    "word": "discern",
+    "partOfSpeech": "v.",
+    "ipa": "/dɪˈsɜːn/",
+    "meaning": "สังเกตเห็นชัดเจน, แยกแยะได้",
+    "example": "Under daylight lamps, inspectors can discern subtle shade shifts.",
+    "wordFamily": ["discernible (adj.)", "discerning (adj.)"]
+  },
+  {
+    "id": "855",
+    "word": "disparate",
+    "partOfSpeech": "adj.",
+    "ipa": "/ˈdɪs.pər.ət/",
+    "meaning": "แตกต่างกันมาก, เข้ากันไม่ได้",
+    "example": "Power Query merges disparate branch spreadsheets into one table.",
+    "wordFamily": ["disparity (n.)"]
+    },
+  {
+    "id": "856",
+    "word": "dispel",
+    "partOfSpeech": "v.",
+    "ipa": "/dɪˈspel/",
+    "meaning": "ขจัดให้หมดไป (ความสงสัย/ความเข้าใจผิด)",
+    "example": "Clear test logs help dispel doubts about batch consistency.",
+    "wordFamily": []
+  },
+  {
+    "id": "857",
+    "word": "dispense",
+    "partOfSpeech": "v.",
+    "ipa": "/dɪˈspens/",
+    "meaning": "จ่ายออก, แจกจ่าย (ปริมาณที่กำหนด)",
+    "example": "Automated valves dispense exact tint volumes into each can.",
+    "wordFamily": ["dispenser (n.)", "dispensable (adj.)"]
+  },
+  {
+    "id": "858",
+    "word": "disseminate",
+    "partOfSpeech": "v.",
+    "ipa": "/dɪˈsem.ɪ.neɪt/",
+    "meaning": "เผยแพร่, กระจายข้อมูลให้ทั่วถึง",
+    "example": "Use internal memos to disseminate updated safety checklists.",
+    "wordFamily": ["dissemination (n.)"]
+  },
+  {
+    "id": "859",
+    "word": "dissent",
+    "partOfSpeech": "n.",
+    "ipa": "/dɪˈsent/",
+    "meaning": "ความเห็นแย้ง, การไม่เห็นด้วย",
+    "example": "The director encouraged healthy dissent before finalizing budgets.",
+    "wordFamily": ["dissenting (adj.)"]
+  },
+  {
+    "id": "860",
+    "word": "dissipate",
+    "partOfSpeech": "v.",
+    "ipa": "/ˈdɪs.ɪ.peɪt/",
+    "meaning": "สลายตัว, จางหายไป",
+    "example": "Solvent odors dissipate rapidly once exhaust fans run.",
+    "wordFamily": ["dissipation (n.)"]
+  },
+  {
+    "id": "861",
+    "word": "distill",
+    "partOfSpeech": "v.",
+    "ipa": "/dɪˈstɪl/",
+    "meaning": "กลั่น, สรุปเอาแต่แก่นสำคัญ",
+    "example": "Distill the ten-page audit into three clear action items.",
+    "wordFamily": ["distillation (n.)"]
+  },
+  {
+    "id": "862",
+    "word": "diverge",
+    "partOfSpeech": "v.",
+    "ipa": "/daɪˈvɜːdʒ/",
+    "meaning": "แยกทางกัน, แตกต่างออกไป",
+    "example": "Actual costs began to diverge from the quarterly forecast.",
+    "wordFamily": ["divergence (n.)", "divergent (adj.)"]
+  },
+  {
+    "id": "863",
+    "word": "divulge",
+    "partOfSpeech": "v.",
+    "ipa": "/daɪˈvʌldʒ/",
+    "meaning": "เปิดเผย (ความลับ/ข้อมูลเฉพาะ)",
+    "example": "Vendors must not divulge proprietary resin formulations.",
+    "wordFamily": []
+  },
+  {
+    "id": "864",
+    "word": "docile",
+    "partOfSpeech": "adj.",
+    "ipa": "/ˈdəʊ.saɪl/",
+    "meaning": "ว่าง่าย, จัดการ/ควบคุมได้ง่าย",
+    "example": "Trained teams stay calm and docile during sudden audit drills.",
+    "wordFamily": []
+  },
+  {
+    "id": "865",
+    "word": "dogmatic",
+    "partOfSpeech": "adj.",
+    "ipa": "/dɒɡˈmæt.ɪk/",
+    "meaning": "ยึดติดความคิดเดิมไม่ยอมรับฟัง",
+    "example": "Avoid a dogmatic approach when testing newer eco-friendly raw materials.",
+    "wordFamily": ["dogma (n.)"]
+  },
+  {
+    "id": "866",
+    "word": "dormant",
+    "partOfSpeech": "adj.",
+    "ipa": "/ˈdɔː.mənt/",
+    "meaning": "หยุดนิ่งชั่วคราว, ไม่เคลื่อนไหว",
+    "example": "Archive dormant customer accounts to keep the dashboard clean.",
+    "wordFamily": ["dormancy (n.)"]
+  },
+  {
+    "id": "867",
+    "word": "dubious",
+    "partOfSpeech": "adj.",
+    "ipa": "/ˈdjuː.bi.əs/",
+    "meaning": "น่าสงสัย, ไม่น่าเชื่อถือ",
+    "example": "Reject dubious certificates that lack an official lab stamp.",
+    "wordFamily": ["dubiously (adv.)"]
+  },
+  {
+    "id": "868",
+    "word": "eclectic",
+    "partOfSpeech": "adj.",
+    "ipa": "/ɪˈklek.tɪk/",
+    "meaning": "ผสมผสานหลากหลายแนว",
+    "example": "The design studio curated an eclectic palette of earthy tones.",
+    "wordFamily": []
+  },
+  {
+    "id": "869",
+    "word": "edify",
+    "partOfSpeech": "v.",
+    "ipa": "/ˈed.ɪ.faɪ/",
+    "meaning": "ให้ความรู้และยกระดับความเข้าใจ",
+    "example": "Short peer workshops help edify junior analysts on QA rules.",
+    "wordFamily": ["edifying (adj.)"]
+  },
+  {
+    "id": "870",
+    "word": "efface",
+    "partOfSpeech": "v.",
+    "ipa": "/ɪˈfeɪs/",
+    "meaning": "ลบเลือน, ทำให้จางหายไป",
+    "example": "Chemical spills can efface printed ink on cheap drum labels.",
+    "wordFamily": []
+  },
+  {
+    "id": "871",
+    "word": "efficacy",
+    "partOfSpeech": "n.",
+    "ipa": "/ˈef.ɪ.kə.si/",
+    "meaning": "ประสิทธิผล, ความสามารถในการให้ผลตามเป้า",
+    "example": "Field trials confirmed the efficacy of the anti-mold primer.",
+    "wordFamily": ["efficacious (adj.)"]
+  },
+  {
+    "id": "872",
+    "word": "egalitarian",
+    "partOfSpeech": "adj.",
+    "ipa": "/ɪˌɡæl.ɪˈteə.ri.ən/",
+    "meaning": "ที่ยึดความเสมอภาคเท่าเทียมกัน",
+    "example": "An egalitarian review panel evaluates every staff suggestion fairly.",
+    "wordFamily": []
+  },
+  {
+    "id": "873",
+    "word": "egregious",
+    "partOfSpeech": "adj.",
+    "ipa": "/ɪˈɡriː.dʒəs/",
+    "meaning": "ร้ายแรงมาก, แย่อย่างเห็นได้ชัด",
+    "example": "Skipping final sealing checks is an egregious safety error.",
+    "wordFamily": ["egregiously (adv.)"]
+  },
+  {
+    "id": "874",
+    "word": "elicit",
+    "partOfSpeech": "v.",
+    "ipa": "/ɪˈlɪs.ɪt/",
+    "meaning": "ดึงออกมา, กระตุ้นให้ได้คำตอบ/ข้อมูล",
+    "example": "Open-ended surveys elicit more useful product feedback.",
+    "wordFamily": []
+  },
+  {
+    "id": "875",
+    "word": "eloquent",
+    "partOfSpeech": "adj.",
+    "ipa": "/ˈel.ə.kwənt/",
+    "meaning": "พูดจาสละสลวยและโน้มน้าวใจเก่ง",
+    "example": "She delivered an eloquent pitch during the regional trade expo.",
+    "wordFamily": ["eloquence (n.)", "eloquently (adv.)"]
+  },
+  {
+    "id": "876",
+    "word": "elucidate",
+    "partOfSpeech": "v.",
+    "ipa": "/ɪˈluː.sɪ.deɪt/",
+    "meaning": "อธิบายให้กระจ่างชัดเจน",
+    "example": "Charts help elucidate why drying times vary in wet seasons.",
+    "wordFamily": ["elucidation (n.)"]
+  },
+  {
+    "id": "877",
+    "word": "emulate",
+    "partOfSpeech": "v.",
+    "ipa": "/ˈem.jʊ.leɪt/",
+    "meaning": "เอาอย่าง, ทำตามแบบอย่างที่ดี",
+    "example": "New branches aim to emulate the flagship plant's defect rate.",
+    "wordFamily": ["emulation (n.)"]
+  },
+  {
+    "id": "878",
+    "word": "encompass",
+    "partOfSpeech": "v.",
+    "ipa": "/ɪnˈkʌm.pəs/",
+    "meaning": "ครอบคลุม, รวมทั้งหมดเข้าไว้ด้วยกัน",
+    "example": "The SLA encompasses delivery, inspection, and claim handling.",
+    "wordFamily": []
+  },
+  {
+    "id": "879",
+    "word": "encroach",
+    "partOfSpeech": "v.",
+    "ipa": "/ɪnˈkrəʊtʃ/",
+    "meaning": "รุกล้ำ (พื้นที่/เวลา/ขอบเขตงาน)",
+    "example": "Unplanned meetings should not encroach on deep testing hours.",
+    "wordFamily": ["encroachment (n.)"]
+  },
+  {
+    "id": "880",
+    "word": "enervate",
+    "partOfSpeech": "v.",
+    "ipa": "/ˈen.ə.veɪt/",
+    "meaning": "ทำให้หมดแรง, บั่นทอนเรี่ยวแรง",
+    "example": "Constant urgent pivots enervate even experienced crews.",
+    "wordFamily": []
+  },
+  {
+    "id": "881",
+    "word": "engender",
+    "partOfSpeech": "v.",
+    "ipa": "/ɪnˈdʒen.dər/",
+    "meaning": "ก่อให้เกิด (ความเชื่อมั่น/ปัญหา)",
+    "example": "Prompt defect replacements engender strong dealer loyalty.",
+    "wordFamily": []
+  },
+  {
+    "id": "882",
+    "word": "enigma",
+    "partOfSpeech": "n.",
+    "ipa": "/ɪˈnɪɡ.mə/",
+    "meaning": "ปริศนา, เรื่องที่อธิบายได้ยาก",
+    "example": "The sudden gloss drop in batch twelve remained an enigma.",
+    "wordFamily": ["enigmatic (adj.)"]
+  },
+  {
+    "id": "883",
+    "word": "enumerate",
+    "partOfSpeech": "v.",
+    "ipa": "/ɪˈnjuː.mə.reɪt/",
+    "meaning": "ไล่เรียงเป็นข้อ ๆ, ระบุรายการทั้งหมด",
+    "example": "Please enumerate all missing drums on the claim form.",
+    "wordFamily": ["enumeration (n.)"]
+  },
+  {
+    "id": "884",
+    "word": "ephemeral",
+    "partOfSpeech": "adj.",
+    "ipa": "/ɪˈfem.ər.əl/",
+    "meaning": "ชั่วคราว, อยู่ได้ไม่นาน",
+    "example": "Flash-sale spikes are often ephemeral rather than steady growth.",
+    "wordFamily": []
+  },
+  {
+    "id": "885",
+    "word": "equitable",
+    "partOfSpeech": "adj.",
+    "ipa": "/ˈek.wɪ.tə.bəl/",
+    "meaning": "ยุติธรรม, เป็นธรรมกับทุกฝ่าย",
+    "example": "Rotate weekend shifts to keep workloads equitable.",
+    "wordFamily": ["equitably (adv.)", "equity (n.)"]
+  },
+  {
+    "id": "886",
+    "word": "equivocal",
+    "partOfSpeech": "adj.",
+    "ipa": "/ɪˈkwɪv.ə.kəl/",
+    "meaning": "คลุมเครือ, ไม่ฟันธงชัดเจน",
+    "example": "We need a clear yes or no rather than an equivocal reply.",
+    "wordFamily": ["equivocally (adv.)"]
+  },
+  {
+    "id": "887",
+    "word": "eradicate",
+    "partOfSpeech": "v.",
+    "ipa": "/ɪˈræd.ɪ.keɪt/",
+    "meaning": "ขจัดให้สิ้นซาก, กำจัดจนหมด",
+    "example": "Sealed hoppers helped eradicate dust contamination in milling.",
+    "wordFamily": ["eradication (n.)"]
+  },
+  {
+    "id": "888",
+    "word": "erratic",
+    "partOfSpeech": "adj.",
+    "ipa": "/ɪˈræt.ɪk/",
+    "meaning": "เอาแน่เอานอนไม่ได้, แกว่งขึ้นลงไม่สม่ำเสมอ",
+    "example": "Erratic mixer speeds caused uneven pigment dispersion.",
+    "wordFamily": ["erratically (adv.)"]
+  },
+  {
+    "id": "889",
+    "word": "erudite",
+    "partOfSpeech": "adj.",
+    "ipa": "/ˈer.ʊ.daɪt/",
+    "meaning": "รอบรู้, เชี่ยวชาญเชิงวิชาการ",
+    "example": "The keynote featured an erudite overview of polymer chemistry.",
+    "wordFamily": []
+  },
+  {
+    "id": "890",
+    "word": "esoteric",
+    "partOfSpeech": "adj.",
+    "ipa": "/ˌiː.səˈter.ɪk/",
+    "meaning": "เฉพาะกลุ่ม, เข้าใจได้เฉพาะผู้เชี่ยวชาญ",
+    "example": "Simplify esoteric lab terms before sharing with retail buyers.",
+    "wordFamily": []
+  },
+  {
+    "id": "891",
+    "word": "espouse",
+    "partOfSpeech": "v.",
+    "ipa": "/ɪˈspaʊz/",
+    "meaning": "ยึดถือ, สนับสนุนแนวคิดอย่างเปิดเผย",
+    "example": "Leadership continues to espouse zero-defect manufacturing.",
+    "wordFamily": []
+  },
+  {
+    "id": "892",
+    "word": "exacerbate",
+    "partOfSpeech": "v.",
+    "ipa": "/ɪɡˈzæs.ə.beɪt/",
+    "meaning": "ทำให้แย่ลงกว่าเดิม",
+    "example": "Delayed notices only exacerbate customer frustration.",
+    "wordFamily": ["exacerbation (n.)"]
+  },
+  {
+    "id": "893",
+    "word": "exacting",
+    "partOfSpeech": "adj.",
+    "ipa": "/ɪɡˈzæk.tɪŋ/",
+    "meaning": "เข้มงวด, ต้องใช้ความละเอียดสูงมาก",
+    "example": "Hospital coatings must meet exacting hygiene specifications.",
+    "wordFamily": []
+  },
+  {
+    "id": "894",
+    "word": "exemplify",
+    "partOfSpeech": "v.",
+    "ipa": "/ɪɡˈzem.plɪ.faɪ/",
+    "meaning": "เป็นตัวอย่างที่ชัดเจนของ",
+    "example": "Her clean handover logs exemplify strong operational discipline.",
+    "wordFamily": ["exemplary (adj.)"]
+  },
+  {
+    "id": "895",
+    "word": "exhaustive",
+    "partOfSpeech": "adj.",
+    "ipa": "/ɪɡˈzɔː.stɪv/",
+    "meaning": "ละเอียดครบถ้วนทุกแง่มุม",
+    "example": "QC performed an exhaustive check across all retained samples.",
+    "wordFamily": ["exhaustively (adv.)"]
+  },
+  {
+    "id": "896",
+    "word": "exhilarate",
+    "partOfSpeech": "v.",
+    "ipa": "/ɪɡˈzɪl.ə.reɪt/",
+    "meaning": "ทำให้ตื่นเต้นกระปรี้กระเปร่า",
+    "example": "Hitting the quarterly target exhilarated the entire branch.",
+    "wordFamily": ["exhilarating (adj.)"]
+  },
+  {
+    "id": "897",
+    "word": "exonerate",
+    "partOfSpeech": "v.",
+    "ipa": "/ɪɡˈzɒn.ər.eɪt/",
+    "meaning": "พิสูจน์ว่าไม่มีความผิด, พ้นข้อกล่าวหา",
+    "example": "Timestamped photos exonerated the warehouse from transit dents.",
+    "wordFamily": ["exoneration (n.)"]
+  },
+  {
+    "id": "898",
+    "word": "exorbitant",
+    "partOfSpeech": "adj.",
+    "ipa": "/ɪɡˈzɔː.bɪ.tənt/",
+    "meaning": "แพงเกินควร, สูงเกินจริง",
+    "example": "We switched carriers to avoid exorbitant peak-season fees.",
+    "wordFamily": ["exorbitantly (adv.)"]
+  },
+  {
+    "id": "899",
+    "word": "expedient",
+    "partOfSpeech": "adj.",
+    "ipa": "/ɪkˈspiː.di.ənt/",
+    "meaning": "เหมาะสมทันการณ์, คล่องตัวในสถานการณ์นั้น",
+    "example": "Air freight was costly but expedient for the urgent sample.",
+    "wordFamily": ["expediency (n.)"]
+  },
+  {
+    "id": "900",
+    "word": "extrapolate",
+    "partOfSpeech": "v.",
+    "ipa": "/ɪkˈstræp.ə.leɪt/",
+    "meaning": "คาดการณ์ต่อยอดจากข้อมูลที่มี",
+    "example": "Use twelve-month trends to extrapolate annual carton demand.",
+    "wordFamily": ["extrapolation (n.)"]
+  },
+  {
+    "id": "901",
+    "word": "facetious",
+    "partOfSpeech": "adj.",
+    "ipa": "/fəˈsiː.ʃəs/",
+    "meaning": "พูดเล่นไม่จริงจังในจังหวะไม่เหมาะ",
+    "example": "Keep incident reports factual rather than facetious.",
+    "wordFamily": []
+  },
+  {
+    "id": "902",
+    "word": "fallacious",
+    "partOfSpeech": "adj.",
+    "ipa": "/fəˈleɪ.ʃəs/",
+    "meaning": "ผิดหลักตรรกะ, เข้าใจผิด",
+    "example": "Assuming cheaper resin always lowers total cost is fallacious.",
+    "wordFamily": ["fallacy (n.)"]
+  },
+  {
+    "id": "903",
+    "word": "fastidious",
+    "partOfSpeech": "adj.",
+    "ipa": "/fæsˈtɪd.i.əs/",
+    "meaning": "พิถีพิถัน, จู้จี้ละเอียดเรื่องคุณภาพ",
+    "example": "Fastidious lab checks catch subtle shade drift early.",
+    "wordFamily": ["fastidiously (adv.)"]
+  },
+  {
+    "id": "904",
+    "word": "fathom",
+    "partOfSpeech": "v.",
+    "ipa": "/ˈfæð.əm/",
+    "meaning": "เข้าใจอย่างถ่องแท้, หยั่งรู้",
+    "example": "Logs helped engineers fathom why the valve jammed overnight.",
+    "wordFamily": []
+  },
+  {
+    "id": "905",
+    "word": "fickle",
+    "partOfSpeech": "adj.",
+    "ipa": "/ˈfɪk.əl/",
+    "meaning": "เปลี่ยนแปลงง่าย, ไม่แน่นอน",
+    "example": "Color trends in retail decor can be surprisingly fickle.",
+    "wordFamily": []
   }
 ]
