@@ -1,9 +1,9 @@
 import React from 'react';
-import type { ScreenMode } from './Navbar';
+import type { HeaderScreenMode } from './AppHeader';
 
 interface BottomNavProps {
-  activeScreen: ScreenMode;
-  onScreenChange: (screen: ScreenMode) => void;
+  activeScreen: HeaderScreenMode;
+  onScreenChange: (screen: HeaderScreenMode) => void;
   onOpenSettings: () => void;
   className?: string;
 }
@@ -14,11 +14,11 @@ export function BottomNav({
   onOpenSettings,
   className = '',
 }: BottomNavProps) {
-  const navItems: Array<{ id: ScreenMode; label: string; icon: string }> = [
+  const navItems: Array<{ id: HeaderScreenMode; label: string; icon: string }> = [
     { id: 'home', label: 'หน้าหลัก', icon: '🏠' },
     { id: 'vocab', label: 'คลังคำ', icon: '📖' },
     { id: 'flashcard', label: 'แฟลชการ์ด', icon: '🗂️' },
-    { id: 'quiz', label: 'ฝึกฝน', icon: '⭐' },
+    { id: 'practice', label: 'ฝึกฝน', icon: '⭐' },
   ];
 
   return (
