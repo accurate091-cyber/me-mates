@@ -5,6 +5,7 @@ export type PracticeTrack = 'listening' | 'grammar' | 'game';
 interface PracticeHubProps {
   darkMode?: boolean;
   onSelectTrack: (track: PracticeTrack) => void;
+  onBackHome: () => void;
 }
 
 const TRACKS: Array<{
@@ -18,52 +19,65 @@ const TRACKS: Array<{
     id: 'listening',
     icon: '🎧',
     title: 'การฟัง (Listening)',
-    subtitle: 'ฝึกฟังคำศัพท์ ประโยคตัวอย่าง และจับใจความ TOEIC',
-    badge: 'Audio + Dictation',
+    subtitle: 'ฝึกฟังเสียงและจับใจความ TOEIC (10 ข้อ)',
+    badge: 'Audio',
   },
   {
     id: 'grammar',
     icon: '📐',
     title: 'แกรมมาร์ (Grammar)',
-    subtitle: 'ทบทวน Tense, Part of Speech และโจทย์ Diagnostic',
-    badge: 'TOEIC Grammar',
+    subtitle: 'แบบทดสอบ TOEIC Diagnostic & โครงสร้างประโยค',
+    badge: 'Diagnostic',
   },
   {
     id: 'game',
     icon: '🎮',
     title: 'เล่นเกม (Game)',
-    subtitle: 'ควิซตัวลวงชวนสับสนและสะกดคำเก็บแต้มแบบไม่เครียด',
+    subtitle: 'ควิซคำศัพท์ตัวลวงชวนสับสนและโหมดสะกดคำ',
     badge: 'Quiz & Spelling',
   },
 ];
 
-export function PracticeHub({ darkMode = false, onSelectTrack }: PracticeHubProps) {
+export function PracticeHub({
+  darkMode = false,
+  onSelectTrack,
+  onBackHome,
+}: PracticeHubProps) {
   return (
-    <section className="mx-auto w-full max-w-5xl px-4 py-6">
-      <div className="mb-5">
-        <h2
-          className={`text-xl font-extrabold tracking-tight ${
-            darkMode ? 'text-white' : 'text-[#2D3142]'
-          }`}
+    <section className="space-y-4">
+      <div className="flex items-center justify-between gap-2">
+        <div>
+          <h2
+            className={`text-xl font-extrabold tracking-tight ${
+              darkMode ? 'text-white' : 'text-[#2D3142]'
+            }`}
+          >
+            เลือกโหมดฝึกฝน
+          </h2>
+          <p
+            className={`text-sm ${
+              darkMode ? 'text-white/70' : 'text-[#2D3142]/70'
+            }`}
+          >
+            เลือกทักษะที่อยากฝึกวันนี้
+          </p>
+        </div>
+        <button
+          type="button"
+          onClick={onBackHome}
+          className="cursor-pointer rounded-full border border-black/10 bg-white/80 px-3 py-1.5 text-xs font-semibold text-[#2D3142]"
         >
-          เลือกโหมดฝึกฝน
-        </h2>
-        <p
-          className={`mt-1 text-sm ${
-            darkMode ? 'text-white/70' : 'text-[#2D3142]/70'
-          }`}
-        >
-          เลือกทักษะที่อยากโฟกัสวันนี้ได้เลย
-        </p>
+          ← หน้าหลัก
+        </button>
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-3">
+      <div className="grid gap-3 sm:grid-cols-3">
         {TRACKS.map((track) => (
           <button
             key={track.id}
             type="button"
             onClick={() => onSelectTrack(track.id)}
-            className={`group flex cursor-pointer flex-col items-start rounded-2xl border p-5 text-left transition-all hover:-translate-y-0.5 ${
+            className={`flex cursor-pointer flex-col items-start rounded-2xl border p-4 text-left transition-all hover:-translate-y-0.5 ${
               darkMode
                 ? 'border-white/10 bg-[#25201c] text-white hover:border-white/25'
                 : 'border-black/10 bg-white text-[#2D3142] shadow-sm hover:shadow-md'
@@ -83,7 +97,7 @@ export function PracticeHub({ darkMode = false, onSelectTrack }: PracticeHubProp
             </div>
             <div className="text-base font-bold">{track.title}</div>
             <p
-              className={`mt-1.5 text-xs leading-relaxed ${
+              className={`mt-1 text-xs leading-relaxed ${
                 darkMode ? 'text-white/65' : 'text-[#2D3142]/70'
               }`}
             >
