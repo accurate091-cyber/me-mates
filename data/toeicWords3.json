@@ -1,50 +1,5 @@
 [
   {
-    "id": "501",
-    "word": "reputation",
-    "partOfSpeech": "n.",
-    "ipa": "/ˌrep.jʊˈteɪ.ʃən/",
-    "meaning": "ชื่อเสียง",
-    "example": "The company has built a strong reputation for reliable customer service.",
-    "wordFamily": ["reputable (adj.)", "reputed (adj.)"]
-  },
-  {
-    "id": "502",
-    "word": "retail",
-    "partOfSpeech": "n.",
-    "ipa": "/ˈriː.teɪl/",
-    "meaning": "การค้าปลีก",
-    "example": "She has over ten years of experience working in the retail industry.",
-    "wordFamily": ["retailer (n.)"]
-  },
-  {
-    "id": "503",
-    "word": "retain",
-    "partOfSpeech": "v.",
-    "ipa": "/rɪˈteɪn/",
-    "meaning": "เก็บรักษาไว้, คงไว้",
-    "example": "Please retain your receipt in case you need to return the item.",
-    "wordFamily": ["retention (n.)", "retained (adj.)"]
-  },
-  {
-    "id": "504",
-    "word": "revise",
-    "partOfSpeech": "v.",
-    "ipa": "/rɪˈvaɪz/",
-    "meaning": "แก้ไขปรับปรุง, ทบทวนใหม่",
-    "example": "We need to revise the budget estimate before sending it to the director.",
-    "wordFamily": ["revision (n.)", "revised (adj.)"]
-  },
-  {
-    "id": "505",
-    "word": "shipment",
-    "partOfSpeech": "n.",
-    "ipa": "/ˈʃɪp.mənt/",
-    "meaning": "การจัดส่งสินค้า, สินค้าที่จัดส่ง",
-    "example": "The latest shipment of raw materials arrived two days ahead of schedule.",
-    "wordFamily": ["ship (v.)", "shipper (n.)"]
-  },
-  {
     "id": "401",
     "word": "immune",
     "partOfSpeech": "adj.",
@@ -493,455 +448,500 @@
     "meaning": "ใบอนุญาตประกอบวิชาชีพ/กิจการ",
     "example": "All drivers must carry a valid commercial license while on duty.",
     "wordFamily": ["licensed (adj.)", "licensing (n.)"]
-  }
-  {
-    "id": "451",
-    "word": "logistics",
-    "partOfSpeech": "n.",
-    "ipa": "/ləˈdʒɪs.tɪks/",
-    "meaning": "การขนส่งและโลจิสติกส์",
-    "example": "Efficient logistics help keep regional distribution costs predictable.",
-    "wordFamily": ["logistical (adj.)"]
   },
   {
-    "id": "452",
-    "word": "magnify",
+    "id": "501",
+    "word": "reputation",
+    "partOfSpeech": "n.",
+    "ipa": "/ˌrep.jʊˈteɪ.ʃən/",
+    "meaning": "ชื่อเสียง",
+    "example": "The company has built a strong reputation for reliable customer service.",
+    "wordFamily": ["reputable (adj.)", "reputed (adj.)"]
+  },
+  {
+    "id": "502",
+    "word": "retail",
+    "partOfSpeech": "n.",
+    "ipa": "/ˈriː.teɪl/",
+    "meaning": "การค้าปลีก",
+    "example": "She has over ten years of experience working in the retail industry.",
+    "wordFamily": ["retailer (n.)"]
+  },
+  {
+    "id": "503",
+    "word": "retain",
     "partOfSpeech": "v.",
-    "ipa": "/ˈmæɡ.nɪ.faɪ/",
-    "meaning": "ขยายให้ใหญ่ขึ้น, ขยายผล",
-    "example": "Small delays in raw material delivery can magnify production bottlenecks.",
-    "wordFamily": ["magnification (n.)"]
+    "ipa": "/rɪˈteɪn/",
+    "meaning": "เก็บรักษาไว้, คงไว้",
+    "example": "Please retain your receipt in case you need to return the item.",
+    "wordFamily": ["retention (n.)", "retained (adj.)"]
   },
   {
-    "id": "453",
-    "word": "margin",
-    "partOfSpeech": "n.",
-    "ipa": "/ˈmɑː.dʒɪn/",
-    "meaning": "ส่วนต่าง, อัตรากำไร",
-    "example": "Rising freight rates squeezed our profit margin this quarter.",
-    "wordFamily": ["marginal (adj.)", "marginally (adv.)"]
-  },
-  {
-    "id": "454",
-    "word": "mediate",
+    "id": "504",
+    "word": "revise",
     "partOfSpeech": "v.",
-    "ipa": "/ˈmiː.di.eɪt/",
-    "meaning": "ไกล่เกลี่ย, เป็นคนกลาง",
-    "example": "HR stepped in to mediate the schedule disagreement between teams.",
-    "wordFamily": ["mediation (n.)", "mediator (n.)"]
+    "ipa": "/rɪˈvaɪz/",
+    "meaning": "แก้ไขปรับปรุง, ทบทวนใหม่",
+    "example": "We need to revise the budget estimate before sending it to the director.",
+    "wordFamily": ["revision (n.)", "revised (adj.)"]
   },
   {
-    "id": "455",
-    "word": "mentor",
+    "id": "505",
+    "word": "shipment",
     "partOfSpeech": "n.",
-    "ipa": "/ˈmen.tɔːr/",
-    "meaning": "พี่เลี้ยง, ผู้ให้คำปรึกษา",
-    "example": "Each new engineer is paired with a senior mentor during onboarding.",
-    "wordFamily": ["mentorship (n.)"]
+    "ipa": "/ˈʃɪp.mənt/",
+    "meaning": "การจัดส่งสินค้า, สินค้าที่จัดส่ง",
+    "example": "The latest shipment of raw materials arrived two days ahead of schedule.",
+    "wordFamily": ["ship (v.)", "shipper (n.)"]
   },
   {
-    "id": "456",
-    "word": "milestone",
-    "partOfSpeech": "n.",
-    "ipa": "/ˈmaɪl.stəʊn/",
-    "meaning": "หมุดหมายสำคัญ, ความคืบหน้าหลัก",
-    "example": "Completing the stability audit was a major project milestone.",
-    "wordFamily": []
-  },
-  {
-    "id": "457",
-    "word": "mitigate",
+    "id": "506",
+    "word": "prosper",
     "partOfSpeech": "v.",
-    "ipa": "/ˈmɪt.ɪ.ɡeɪt/",
-    "meaning": "บรรเทา, ลดความรุนแรง",
-    "example": "Dual sourcing helps mitigate supply chain disruptions.",
-    "wordFamily": ["mitigation (n.)"]
+    "ipa": "/ˈprɒs.pər/",
+    "meaning": "เจริญรุ่งเรือง, ประสบความสำเร็จ",
+    "example": "Small exporters can prosper by entering regional online markets.",
+    "wordFamily": ["prosperity (n.)", "prosperous (adj.)"]
   },
   {
-    "id": "458",
-    "word": "moderate",
-    "partOfSpeech": "adj.",
-    "ipa": "/ˈmɒd.ər.ət/",
-    "meaning": "ปานกลาง, พอเหมาะ",
-    "example": "Demand grew at a moderate pace across the southern provinces.",
-    "wordFamily": ["moderately (adv.)", "moderation (n.)"]
-  },
-  {
-    "id": "459",
-    "word": "morale",
+    "id": "507",
+    "word": "prospect",
     "partOfSpeech": "n.",
-    "ipa": "/məˈrɑːl/",
-    "meaning": "ขวัญและกำลังใจ",
-    "example": "Clear communication boosted team morale during the year-end rush.",
-    "wordFamily": []
+    "ipa": "/ˈprɒs.pekt/",
+    "meaning": "โอกาส, ลูกค้ามุ่งหวัง, แนวโน้ม",
+    "example": "Sales teams follow up promptly with every qualified prospect.",
+    "wordFamily": ["prospective (adj.)"]
   },
   {
-    "id": "460",
-    "word": "navigate",
-    "partOfSpeech": "v.",
-    "ipa": "/ˈnæv.ɪ.ɡeɪt/",
-    "meaning": "ฝ่าฟัน, นำทาง, จัดการ",
-    "example": "Managers must navigate shifting import rules across borders.",
-    "wordFamily": ["navigation (n.)"]
-  },
-  {
-    "id": "461",
-    "word": "negligible",
-    "partOfSpeech": "adj.",
-    "ipa": "/ˈneɡ.lɪ.dʒə.bəl/",
-    "meaning": "เล็กน้อยมากจนไม่สำคัญ",
-    "example": "The variance in batch weight was negligible and passed inspection.",
-    "wordFamily": ["negligibly (adv.)"]
-  },
-  {
-    "id": "462",
-    "word": "neutral",
-    "partOfSpeech": "adj.",
-    "ipa": "/ˈnjuː.trəl/",
-    "meaning": "เป็นกลาง, โทนสีกลาง",
-    "example": "Neutral shades remain the top choice for office interior walls.",
-    "wordFamily": ["neutrality (n.)", "neutralize (v.)"]
-  },
-  {
-    "id": "463",
-    "word": "nominal",
-    "partOfSpeech": "adj.",
-    "ipa": "/ˈnɒm.ɪ.nəl/",
-    "meaning": "เล็กน้อยมาก (เช่น ค่าธรรมเนียมเชิงสัญลักษณ์), ตามชื่อ",
-    "example": "Attendees pay only a nominal fee to cover printed handouts.",
-    "wordFamily": ["nominally (adv.)"]
-  },
-  {
-    "id": "464",
-    "word": "objective",
-    "partOfSpeech": "n.",
-    "ipa": "/əbˈdʒek.tɪv/",
-    "meaning": "วัตถุประสงค์, เป้าหมาย",
-    "example": "Our primary objective is zero defects on customer deliveries.",
-    "wordFamily": ["objectively (adv.)"]
-  },
-  {
-    "id": "465",
-    "word": "oblige",
-    "partOfSpeech": "v.",
-    "ipa": "/əˈblaɪdʒ/",
-    "meaning": "บังคับตามกฎ, อำนวยความสะดวกให้",
-    "example": "Suppliers are obliged to provide safety data sheets with each lot.",
-    "wordFamily": ["obligation (n.)", "obligatory (adj.)"]
-  },
-  {
-    "id": "466",
-    "word": "obscure",
-    "partOfSpeech": "adj.",
-    "ipa": "/əbˈskjʊər/",
-    "meaning": "ไม่ชัดเจน, คลุมเครือ, ไม่ค่อยเป็นที่รู้จัก",
-    "example": "Technical jargon made the memo obscure to non-engineering staff.",
-    "wordFamily": ["obscurity (n.)"]
-  },
-  {
-    "id": "467",
-    "word": "observe",
-    "partOfSpeech": "v.",
-    "ipa": "/əbˈzɜːv/",
-    "meaning": "สังเกตการณ์, ปฏิบัติตาม (กฎ/วันหยุด)",
-    "example": "The factory will observe a holiday schedule on April 14.",
-    "wordFamily": ["observation (n.)", "observance (n.)"]
-  },
-  {
-    "id": "468",
-    "word": "offset",
-    "partOfSpeech": "v.",
-    "ipa": "/ˈɒf.set/",
-    "meaning": "ชดเชย, หักลบกัน",
-    "example": "Bulk discounts helped offset the higher packaging fee.",
-    "wordFamily": []
-  },
-  {
-    "id": "469",
-    "word": "ongoing",
-    "partOfSpeech": "adj.",
-    "ipa": "/ˈɒnˌɡəʊ.ɪŋ/",
-    "meaning": "ที่กำลังดำเนินอยู่",
-    "example": "Staff training remains an ongoing priority for the department.",
-    "wordFamily": []
-  },
-  {
-    "id": "470",
-    "word": "optimal",
-    "partOfSpeech": "adj.",
-    "ipa": "/ˈɒp.tɪ.məl/",
-    "meaning": "เหมาะสมที่สุด, ดีที่สุด",
-    "example": "Store the samples at optimal humidity to prevent clumping.",
-    "wordFamily": ["optimize (v.)", "optimization (n.)"]
-  },
-  {
-    "id": "471",
-    "word": "outage",
-    "partOfSpeech": "n.",
-    "ipa": "/ˈaʊ.tɪdʒ/",
-    "meaning": "ไฟฟ้าดับ, ระบบล่ม",
-    "example": "A brief power outage paused the filling line for twenty minutes.",
-    "wordFamily": []
-  },
-  {
-    "id": "472",
-    "word": "outcome",
-    "partOfSpeech": "n.",
-    "ipa": "/ˈaʊt.kʌm/",
-    "meaning": "ผลลัพธ์",
-    "example": "The final outcome of the trial will be reviewed on Friday.",
-    "wordFamily": []
-  },
-  {
-    "id": "473",
-    "word": "outdated",
-    "partOfSpeech": "adj.",
-    "ipa": "/ˌaʊtˈdeɪ.tɪd/",
-    "meaning": "ล้าสมัย, ไม่เป็นปัจจุบัน",
-    "example": "Replace outdated price lists on the portal before Monday.",
-    "wordFamily": []
-  },
-  {
-    "id": "474",
-    "word": "output",
-    "partOfSpeech": "n.",
-    "ipa": "/ˈaʊt.pʊt/",
-    "meaning": "ผลผลิต, ปริมาณที่ผลิตได้",
-    "example": "Daily output rose after we balanced the shift rotation.",
-    "wordFamily": []
-  },
-  {
-    "id": "475",
-    "word": "overall",
-    "partOfSpeech": "adj.",
-    "ipa": "/ˌəʊ.vərˈɔːl/",
-    "meaning": "โดยรวม, ทั้งหมด",
-    "example": "Overall satisfaction scores improved across every service tier.",
-    "wordFamily": ["overall (adv.)"]
-  },
-  {
-    "id": "476",
-    "word": "override",
-    "partOfSpeech": "v.",
-    "ipa": "/ˌəʊ.vəˈraɪd/",
-    "meaning": "ยกเลิกคำสั่งเดิม, แทนที่ค่าอัตโนมัติ",
-    "example": "Only the plant manager can override an automatic batch hold.",
-    "wordFamily": []
-  },
-  {
-    "id": "477",
-    "word": "pact",
-    "partOfSpeech": "n.",
-    "ipa": "/pækt/",
-    "meaning": "ข้อตกลง, สนธิสัญญา",
-    "example": "The trade pact lowered tariffs on several industrial inputs.",
-    "wordFamily": []
-  },
-  {
-    "id": "478",
-    "word": "parallel",
-    "partOfSpeech": "adj.",
-    "ipa": "/ˈpær.ə.lel/",
-    "meaning": "ขนานกัน, เกิดขึ้นพร้อมกัน",
-    "example": "Two pilot tests ran in parallel to save time.",
-    "wordFamily": ["parallels (n.)"]
-  },
-  {
-    "id": "479",
-    "word": "parameter",
-    "partOfSpeech": "n.",
-    "ipa": "/pəˈræm.ɪ.tər/",
-    "meaning": "ตัวแปร, ขอบเขตเงื่อนไข",
-    "example": "Every batch must stay within strict viscosity parameters.",
-    "wordFamily": ["parametric (adj.)"]
-  },
-  {
-    "id": "480",
-    "word": "partial",
-    "partOfSpeech": "adj.",
-    "ipa": "/ˈpɑː.ʃəl/",
-    "meaning": "บางส่วน, ไม่สมบูรณ์",
-    "example": "We received a partial delivery pending the restock.",
-    "wordFamily": ["partially (adv.)"]
-  },
-  {
-    "id": "481",
-    "word": "penalty",
-    "partOfSpeech": "n.",
-    "ipa": "/ˈpen.əl.ti/",
-    "meaning": "บทลงโทษ, ค่าปรับ",
-    "example": "Late filings may incur an administrative penalty.",
-    "wordFamily": ["penalize (v.)"]
-  },
-  {
-    "id": "482",
-    "word": "perceive",
-    "partOfSpeech": "v.",
-    "ipa": "/pəˈsiːv/",
-    "meaning": "รับรู้, มองเห็นว่า",
-    "example": "Buyers perceive durable packaging as a sign of quality.",
-    "wordFamily": ["perception (n.)", "perceptive (adj.)"]
-  },
-  {
-    "id": "483",
-    "word": "persist",
-    "partOfSpeech": "v.",
-    "ipa": "/pəˈsɪst/",
-    "meaning": "ยังคงอยู่, ดำรงอยู่ต่อไป",
-    "example": "Escalate the ticket if the login error persists.",
-    "wordFamily": ["persistence (n.)", "persistent (adj.)"]
-  },
-  {
-    "id": "484",
-    "word": "pertinent",
-    "partOfSpeech": "adj.",
-    "ipa": "/ˈpɜː.tɪ.nənt/",
-    "meaning": "เกี่ยวข้องโดยตรง, ตรงประเด็น",
-    "example": "Attach only pertinent documents to the compliance form.",
-    "wordFamily": []
-  },
-  {
-    "id": "485",
-    "word": "phase",
-    "partOfSpeech": "n.",
-    "ipa": "/feɪz/",
-    "meaning": "ระยะ, ขั้นตอน",
-    "example": "Phase two of the rollout begins in early spring.",
-    "wordFamily": ["phased (adj.)"]
-  },
-  {
-    "id": "486",
-    "word": "pilot",
-    "partOfSpeech": "n.",
-    "ipa": "/ˈpaɪ.lət/",
-    "meaning": "โครงการนำร่อง, รุ่นทดลอง",
-    "example": "The pilot program tested digital checklists in two sites.",
-    "wordFamily": ["pilot (v.)"]
-  },
-  {
-    "id": "487",
-    "word": "pledge",
-    "partOfSpeech": "v.",
-    "ipa": "/pledʒ/",
-    "meaning": "ให้คำมั่น, สัญญา",
-    "example": "The vendor pledged to cut lead times by ten percent.",
-    "wordFamily": ["pledge (n.)"]
-  },
-  {
-    "id": "488",
-    "word": "portfolio",
-    "partOfSpeech": "n.",
-    "ipa": "/pɔːtˈfəʊ.li.əʊ/",
-    "meaning": "แฟ้มผลงาน, กลุ่มผลิตภัณฑ์/การลงทุน",
-    "example": "Our product portfolio now covers both indoor and outdoor lines.",
-    "wordFamily": []
-  },
-  {
-    "id": "489",
-    "word": "precaution",
-    "partOfSpeech": "n.",
-    "ipa": "/prɪˈkɔː.ʃən/",
-    "meaning": "มาตรการป้องกันล่วงหน้า",
-    "example": "Take extra precaution when handling flammable solvents.",
-    "wordFamily": ["precautionary (adj.)"]
-  },
-  {
-    "id": "490",
-    "word": "predominant",
-    "partOfSpeech": "adj.",
-    "ipa": "/prɪˈdɒm.ɪ.nənt/",
-    "meaning": "เด่นชัดที่สุด, มีอิทธิพลหลัก",
-    "example": "Water-based formulas are now predominant in indoor coatings.",
-    "wordFamily": ["predominantly (adv.)"]
-  },
-  {
-    "id": "491",
-    "word": "premise",
-    "partOfSpeech": "n.",
-    "ipa": "/ˈprem.ɪs/",
-    "meaning": "ข้อสมมติฐาน, สถานที่ (มักใช้พหูพจน์ premises)",
-    "example": "Smoking is prohibited anywhere on company premises.",
-    "wordFamily": []
-  },
-  {
-    "id": "492",
-    "word": "prescribe",
-    "partOfSpeech": "v.",
-    "ipa": "/prɪˈskraɪb/",
-    "meaning": "กำหนดแนวทาง, กำหนดเกณฑ์",
-    "example": "The manual prescribes exact mixing ratios for each resin.",
-    "wordFamily": ["prescription (n.)"]
-  },
-  {
-    "id": "493",
-    "word": "prevail",
-    "partOfSpeech": "v.",
-    "ipa": "/prɪˈveɪl/",
-    "meaning": "มีชัย, เป็นที่ยอมรับในที่สุด",
-    "example": "Practical cost estimates prevailed during the budget review.",
-    "wordFamily": ["prevalent (adj.)"]
-  },
-  {
-    "id": "494",
-    "word": "probing",
-    "partOfSpeech": "adj.",
-    "ipa": "/ˈprəʊ.bɪŋ/",
-    "meaning": "เจาะลึก, ซักถามอย่างละเอียด",
-    "example": "The audit included probing questions about archive retention.",
-    "wordFamily": ["probe (v., n.)"]
-  },
-  {
-    "id": "495",
-    "word": "prohibit",
-    "partOfSpeech": "v.",
-    "ipa": "/prəˈhɪb.ɪt/",
-    "meaning": "ห้าม, สั่งห้าม",
-    "example": "Regulations prohibit discharging untreated rinse water.",
-    "wordFamily": ["prohibition (n.)"]
-  },
-  {
-    "id": "496",
-    "word": "prolong",
-    "partOfSpeech": "v.",
-    "ipa": "/prəˈlɒŋ/",
-    "meaning": "ยืดเวลาออกไป, ยืดเยื้อ",
-    "example": "Proper sealing helps prolong the shelf life of coatings.",
-    "wordFamily": ["prolonged (adj.)"]
-  },
-  {
-    "id": "497",
-    "word": "prominent",
-    "partOfSpeech": "adj.",
-    "ipa": "/ˈprɒm.ɪ.nənt/",
-    "meaning": "โดดเด่น, มีชื่อเสียง",
-    "example": "Warning labels must appear in a prominent spot on the drum.",
-    "wordFamily": ["prominently (adv.)"]
-  },
-  {
-    "id": "498",
+    "id": "508",
     "word": "protocol",
     "partOfSpeech": "n.",
     "ipa": "/ˈprəʊ.tə.kɒl/",
     "meaning": "ระเบียบปฏิบัติ, ขั้นตอนมาตรฐาน",
-    "example": "Follow the calibration protocol before starting shift checks.",
+    "example": "Review the safety protocol before entering the chemical storage bay.",
     "wordFamily": []
   },
   {
-    "id": "499",
-    "word": "provision",
-    "partOfSpeech": "n.",
-    "ipa": "/prəˈvɪʒ.ən/",
-    "meaning": "การจัดเตรียม, ข้อกำหนดในสัญญา",
-    "example": "The contract includes a provision for quarterly price reviews.",
-    "wordFamily": ["provisional (adj.)"]
+    "id": "509",
+    "word": "provoke",
+    "partOfSpeech": "v.",
+    "ipa": "/prəˈvəʊk/",
+    "meaning": "ก่อให้เกิด, ยั่วยุ",
+    "example": "Unexpected fee hikes often provoke complaints from loyal clients.",
+    "wordFamily": ["provocation (n.)", "provocative (adj.)"]
   },
   {
-    "id": "500",
-    "word": "prudent",
+    "id": "510",
+    "word": "punctual",
     "partOfSpeech": "adj.",
-    "ipa": "/ˈpruː.dənt/",
-    "meaning": "รอบคอบ, สุขุม",
-    "example": "It is prudent to keep backup stock during peak months.",
-    "wordFamily": ["prudently (adv.)", "prudence (n.)"]
+    "ipa": "/ˈpʌŋk.tʃu.əl/",
+    "meaning": "ตรงต่อเวลา",
+    "example": "The shuttle service is punctual even during rainy mornings.",
+    "wordFamily": ["punctuality (n.)", "punctually (adv.)"]
+  },
+  {
+    "id": "511",
+    "word": "qualitative",
+    "partOfSpeech": "adj.",
+    "ipa": "/ˈkwɒl.ɪ.tə.tɪv/",
+    "meaning": "เชิงคุณภาพ",
+    "example": "Interviews gave us qualitative insights behind the survey scores.",
+    "wordFamily": ["qualitatively (adv.)"]
+  },
+  {
+    "id": "512",
+    "word": "quantify",
+    "partOfSpeech": "v.",
+    "ipa": "/ˈkwɒn.tɪ.faɪ/",
+    "meaning": "วัดค่าเป็นตัวเลข, แปลงเป็นปริมาณ",
+    "example": "Use baseline metrics to quantify the energy savings achieved.",
+    "wordFamily": ["quantitative (adj.)", "quantifiable (adj.)"]
+  },
+  {
+    "id": "513",
+    "word": "quota",
+    "partOfSpeech": "n.",
+    "ipa": "/ˈkwəʊ.tə/",
+    "meaning": "โควตา, ยอดเป้าหมายที่กำหนด",
+    "example": "Both regional teams exceeded their monthly sales quota.",
+    "wordFamily": []
+  },
+  {
+    "id": "514",
+    "word": "quote",
+    "partOfSpeech": "n.",
+    "ipa": "/kwəʊt/",
+    "meaning": "ใบเสนอราคา",
+    "example": "Procurement requested a written quote from three approved vendors.",
+    "wordFamily": ["quotation (n.)"]
+  },
+  {
+    "id": "515",
+    "word": "rationale",
+    "partOfSpeech": "n.",
+    "ipa": "/ˌræʃ.əˈnɑːl/",
+    "meaning": "เหตุผลหลัก, ตรรกะเบื้องหลัง",
+    "example": "The report explains the rationale behind the packaging redesign.",
+    "wordFamily": ["rational (adj.)"]
+  },
+  {
+    "id": "516",
+    "word": "realize",
+    "partOfSpeech": "v.",
+    "ipa": "/ˈrɪə.laɪz/",
+    "meaning": "ตระหนัก, ทำให้เกิดขึ้นจริง (เป้าหมาย/กำไร)",
+    "example": "Efficiency upgrades helped us realize significant cost reductions.",
+    "wordFamily": ["realization (n.)"]
+  },
+  {
+    "id": "517",
+    "word": "reassure",
+    "partOfSpeech": "v.",
+    "ipa": "/ˌriː.əˈʃʊər/",
+    "meaning": "ทำให้มั่นใจขึ้น, ปลอบให้คลายกังวล",
+    "example": "Customer support reassured buyers that replacement parts are on the way.",
+    "wordFamily": ["reassurance (n.)"]
+  },
+  {
+    "id": "518",
+    "word": "recession",
+    "partOfSpeech": "n.",
+    "ipa": "/rɪˈseʃ.ən/",
+    "meaning": "ภาวะเศรษฐกิจถดถอย",
+    "example": "During a recession, firms often delay non-essential renovations.",
+    "wordFamily": []
+  },
+  {
+    "id": "519",
+    "word": "recipient",
+    "partOfSpeech": "n.",
+    "ipa": "/rɪˈsɪp.i.ənt/",
+    "meaning": "ผู้รับ (เอกสาร/รางวัล/เงิน)",
+    "example": "Confirm the recipient address before booking express courier pickup.",
+    "wordFamily": ["receive (v.)"]
+  },
+  {
+    "id": "520",
+    "word": "reciprocal",
+    "partOfSpeech": "adj.",
+    "ipa": "/rɪˈsɪp.rə.kəl/",
+    "meaning": "ซึ่งกันและกัน, ตอบแทนกัน",
+    "example": "The two distributors maintain a reciprocal referral partnership.",
+    "wordFamily": ["reciprocate (v.)"]
+  },
+  {
+    "id": "521",
+    "word": "rectify",
+    "partOfSpeech": "v.",
+    "ipa": "/ˈrek.tɪ.faɪ/",
+    "meaning": "แก้ไขให้ถูกต้อง",
+    "example": "Technicians worked overnight to rectify the labeling machine fault.",
+    "wordFamily": ["rectification (n.)"]
+  },
+  {
+    "id": "522",
+    "word": "redundant",
+    "partOfSpeech": "adj.",
+    "ipa": "/rɪˈdʌn.dənt/",
+    "meaning": "ซ้ำซ้อน, ไม่จำเป็นแล้ว",
+    "example": "Consolidating spreadsheets removed redundant manual data entry.",
+    "wordFamily": ["redundancy (n.)"]
+  },
+  {
+    "id": "523",
+    "word": "refine",
+    "partOfSpeech": "v.",
+    "ipa": "/rɪˈfaɪn/",
+    "meaning": "ขัดเกลา, ปรับปรุงให้ประณีตขึ้น",
+    "example": "We refined the exterior coating formula to resist UV fading.",
+    "wordFamily": ["refinement (n.)", "refined (adj.)"]
+  },
+  {
+    "id": "524",
+    "word": "reflect",
+    "partOfSpeech": "v.",
+    "ipa": "/rɪˈflekt/",
+    "meaning": "สะท้อนให้เห็น",
+    "example": "Updated pricing reflects higher transport costs this quarter.",
+    "wordFamily": ["reflection (n.)", "reflective (adj.)"]
+  },
+  {
+    "id": "525",
+    "word": "reform",
+    "partOfSpeech": "n.",
+    "ipa": "/rɪˈfɔːm/",
+    "meaning": "การปฏิรูป, การปรับเปลี่ยนระบบ",
+    "example": "Recent customs reform simplified cross-border paperwork.",
+    "wordFamily": ["reform (v.)"]
+  },
+  {
+    "id": "526",
+    "word": "refrigerate",
+    "partOfSpeech": "v.",
+    "ipa": "/rɪˈfrɪdʒ.ər.eɪt/",
+    "meaning": "แช่เย็น, เก็บในตู้เย็น",
+    "example": "Refrigerate the test reagents immediately after opening.",
+    "wordFamily": ["refrigeration (n.)", "refrigerator (n.)"]
+  },
+  {
+    "id": "527",
+    "word": "regulate",
+    "partOfSpeech": "v.",
+    "ipa": "/ˈreɡ.jʊ.leɪt/",
+    "meaning": "ควบคุมดูแลตามกฎระเบียบ",
+    "example": "Strict statutes regulate emissions from industrial plants.",
+    "wordFamily": ["regulation (n.)", "regulatory (adj.)"]
+  },
+  {
+    "id": "528",
+    "word": "reinforce",
+    "partOfSpeech": "v.",
+    "ipa": "/ˌriː.ɪnˈfɔːs/",
+    "meaning": "เสริมความแข็งแกร่ง, ตอกย้ำ",
+    "example": "Quarterly drills reinforce emergency evacuation procedures.",
+    "wordFamily": ["reinforcement (n.)"]
+  },
+  {
+    "id": "529",
+    "word": "reiterate",
+    "partOfSpeech": "v.",
+    "ipa": "/riˈɪt.ər.eɪt/",
+    "meaning": "กล่าวย้ำอีกครั้ง",
+    "example": "Let me reiterate the deadline for submitting travel receipts.",
+    "wordFamily": ["reiteration (n.)"]
+  },
+  {
+    "id": "530",
+    "word": "reluctant",
+    "partOfSpeech": "adj.",
+    "ipa": "/rɪˈlʌk.tənt/",
+    "meaning": "ลังเล, ไม่เต็มใจ",
+    "example": "Some branches were reluctant to drop legacy paper logs.",
+    "wordFamily": ["reluctance (n.)", "reluctantly (adv.)"]
+  },
+  {
+    "id": "531",
+    "word": "remainder",
+    "partOfSpeech": "n.",
+    "ipa": "/rɪˈmeɪn.dər/",
+    "meaning": "ส่วนที่เหลือ",
+    "example": "The remainder of the pallets will ship on Thursday morning.",
+    "wordFamily": ["remain (v.)"]
+  },
+  {
+    "id": "532",
+    "word": "remedy",
+    "partOfSpeech": "n.",
+    "ipa": "/ˈrem.ə.di/",
+    "meaning": "วิธีแก้ไข, ทางออก",
+    "example": "Replacing the gasket was a quick remedy for the minor leak.",
+    "wordFamily": ["remedial (adj.)"]
+  },
+  {
+    "id": "533",
+    "word": "remit",
+    "partOfSpeech": "v.",
+    "ipa": "/rɪˈmɪt/",
+    "meaning": "โอนเงินชำระ, ส่งเงินให้",
+    "example": "Please remit the outstanding balance before the end of the month.",
+    "wordFamily": ["remittance (n.)"]
+  },
+  {
+    "id": "534",
+    "word": "remote",
+    "partOfSpeech": "adj.",
+    "ipa": "/rɪˈməʊt/",
+    "meaning": "ห่างไกล, ที่ทำงานจากระยะไกล",
+    "example": "Analysts can access the dashboard via a secure remote connection.",
+    "wordFamily": ["remotely (adv.)"]
+  },
+  {
+    "id": "535",
+    "word": "renew",
+    "partOfSpeech": "v.",
+    "ipa": "/rɪˈnjuː/",
+    "meaning": "ต่ออายุ (สัญญา/ใบอนุญาต/สมาชิก)",
+    "example": "Remember to renew the annual software license before Friday.",
+    "wordFamily": ["renewal (n.)", "renewable (adj.)"]
+  },
+  {
+    "id": "536",
+    "word": "replenish",
+    "partOfSpeech": "v.",
+    "ipa": "/rɪˈplen.ɪʃ/",
+    "meaning": "เติมให้เต็ม, สั่งซื้อมาเติมสต็อก",
+    "example": "Warehouse staff replenish fast-moving SKUs every Tuesday.",
+    "wordFamily": ["replenishment (n.)"]
+  },
+  {
+    "id": "537",
+    "word": "replicate",
+    "partOfSpeech": "v.",
+    "ipa": "/ˈrep.lɪ.keɪt/",
+    "meaning": "ทำซ้ำ, เลียนแบบให้ได้ผลเหมือนกัน",
+    "example": "We aim to replicate the pilot store's success nationwide.",
+    "wordFamily": ["replication (n.)"]
+  },
+  {
+    "id": "538",
+    "word": "resilient",
+    "partOfSpeech": "adj.",
+    "ipa": "/rɪˈzɪl.jənt/",
+    "meaning": "ยืดหยุ่นและฟื้นตัวได้เร็ว",
+    "example": "A resilient supply network adapts smoothly to unexpected delays.",
+    "wordFamily": ["resilience (n.)"]
+  },
+  {
+    "id": "539",
+    "word": "respective",
+    "partOfSpeech": "adj.",
+    "ipa": "/rɪˈspek.tɪv/",
+    "meaning": "ของแต่ละฝ่ายตามลำดับ",
+    "example": "Department heads returned to their respective offices after the briefing.",
+    "wordFamily": ["respectively (adv.)"]
+  },
+  {
+    "id": "540",
+    "word": "restrict",
+    "partOfSpeech": "v.",
+    "ipa": "/rɪˈstrɪkt/",
+    "meaning": "จำกัด, ควบคุมขอบเขต",
+    "example": "Badges restrict entry to authorized laboratory personnel only.",
+    "wordFamily": ["restriction (n.)", "restrictive (adj.)"]
+  },
+  {
+    "id": "541",
+    "word": "resume",
+    "partOfSpeech": "v.",
+    "ipa": "/rɪˈzjuːm/",
+    "meaning": "กลับมาดำเนินการต่อ",
+    "example": "Production will resume at 8:00 a.m. once maintenance finishes.",
+    "wordFamily": ["resumption (n.)"]
+  },
+  {
+    "id": "542",
+    "word": "retrieve",
+    "partOfSpeech": "v.",
+    "ipa": "/rɪˈtriːv/",
+    "meaning": "ดึงกลับคืนมา, ค้นหาข้อมูลกลับมา",
+    "example": "IT helped retrieve the archived invoice from last year's backup.",
+    "wordFamily": ["retrieval (n.)"]
+  },
+  {
+    "id": "543",
+    "word": "rigorous",
+    "partOfSpeech": "adj.",
+    "ipa": "/ˈrɪɡ.ər.əs/",
+    "meaning": "เข้มงวด, รอบคอบถี่ถ้วนมาก",
+    "example": "Every new batch undergoes rigorous viscosity and gloss checks.",
+    "wordFamily": ["rigor (n.)", "rigorously (adv.)"]
+  },
+  {
+    "id": "544",
+    "word": "robust",
+    "partOfSpeech": "adj.",
+    "ipa": "/rəʊˈbʌst/",
+    "meaning": "แข็งแกร่ง, ทนทาน, มีเสถียรภาพสูง",
+    "example": "Cloud backups provide a robust safeguard against data loss.",
+    "wordFamily": ["robustly (adv.)"]
+  },
+  {
+    "id": "545",
+    "word": "routine",
+    "partOfSpeech": "n.",
+    "ipa": "/ruːˈtiːn/",
+    "meaning": "กิจวัตร, งานประจำ",
+    "example": "Daily calibration is part of our morning quality routine.",
+    "wordFamily": ["routinely (adv.)"]
+  },
+  {
+    "id": "546",
+    "word": "safeguard",
+    "partOfSpeech": "v.",
+    "ipa": "/ˈseɪf.ɡɑːd/",
+    "meaning": "ปกป้อง, รักษาความปลอดภัย",
+    "example": "Strong passwords help safeguard customer account details.",
+    "wordFamily": ["safeguards (n.)"]
+  },
+  {
+    "id": "547",
+    "word": "sanction",
+    "partOfSpeech": "n.",
+    "ipa": "/ˈsæŋk.ʃən/",
+    "meaning": "การลงโทษ/คว่ำบาตร, การอนุมัติอย่างเป็นทางการ",
+    "example": "International sanctions restricted imports of specific chemicals.",
+    "wordFamily": ["sanctioned (adj.)"]
+  },
+  {
+    "id": "548",
+    "word": "saturate",
+    "partOfSpeech": "v.",
+    "ipa": "/ˈsætʃ.ə.reɪt/",
+    "meaning": "ทำให้อิ่มตัว, ล้นตลาด",
+    "example": "Too many low-cost brands have begun to saturate the market.",
+    "wordFamily": ["saturation (n.)", "saturated (adj.)"]
+  },
+  {
+    "id": "549",
+    "word": "scalable",
+    "partOfSpeech": "adj.",
+    "ipa": "/ˈskeɪ.lə.bəl/",
+    "meaning": "ที่ขยายขนาดรองรับการเติบโตได้",
+    "example": "We chose a scalable hosting plan for the vocabulary web app.",
+    "wordFamily": ["scale (v., n.)", "scalability (n.)"]
+  },
+  {
+    "id": "550",
+    "word": "scarce",
+    "partOfSpeech": "adj.",
+    "ipa": "/skeəs/",
+    "meaning": "หายาก, ขาดแคลน",
+    "example": "Skilled technicians remain scarce in the southern industrial zone.",
+    "wordFamily": ["scarcity (n.)", "scarcely (adv.)"]
+  },
+  {
+    "id": "551",
+    "word": "scrutinize",
+    "partOfSpeech": "v.",
+    "ipa": "/ˈskruː.tɪ.naɪz/",
+    "meaning": "ตรวจสอบอย่างละเอียดถี่ถ้วน",
+    "example": "Auditors scrutinize every expense voucher over ten thousand baht.",
+    "wordFamily": ["scrutiny (n.)"]
+  },
+  {
+    "id": "552",
+    "word": "secure",
+    "partOfSpeech": "v.",
+    "ipa": "/sɪˈkjʊər/",
+    "meaning": "คว้ามาได้ (สัญญา/เงินทุน), รักษาความปลอดภัย",
+    "example": "The sales team managed to secure a major hotel supply deal.",
+    "wordFamily": ["security (n.)", "securely (adv.)"]
+  },
+  {
+    "id": "553",
+    "word": "segment",
+    "partOfSpeech": "n.",
+    "ipa": "/ˈseɡ.mənt/",
+    "meaning": "ส่วนแบ่ง, กลุ่มลูกค้า",
+    "example": "Our eco-friendly line targets the residential renovation segment.",
+    "wordFamily": ["segmentation (n.)"]
+  },
+  {
+    "id": "554",
+    "word": "sensitive",
+    "partOfSpeech": "adj.",
+    "ipa": "/ˈsen.sɪ.tɪv/",
+    "meaning": "อ่อนไหว, เป็นความลับที่ต้องระวัง",
+    "example": "Do not share sensitive payroll spreadsheets over public Wi-Fi.",
+    "wordFamily": ["sensitivity (n.)"]
+  },
+  {
+    "id": "555",
+    "word": "sequence",
+    "partOfSpeech": "n.",
+    "ipa": "/ˈsiː.kwəns/",
+    "meaning": "ลำดับขั้นตอน, ความต่อเนื่อง",
+    "example": "Follow the exact mixing sequence printed on the batch sheet.",
+    "wordFamily": ["sequential (adj.)"]
   }
 ]
