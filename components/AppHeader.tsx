@@ -2,6 +2,8 @@ import React from 'react';
 import type { ScreenMode } from './Navbar';
 import type { ThemeId } from '../themes';
 
+export type HeaderScreenMode = ScreenMode | 'practice' | 'profile';
+
 interface ThemeOption {
   id: ThemeId;
   name: string;
@@ -22,12 +24,12 @@ interface AppHeaderProps {
   pixieDust: number;
   stats: StatsSummary;
   darkMode: boolean;
-  activeScreen: ScreenMode;
+  activeScreen: HeaderScreenMode;
   themes: ThemeOption[];
   themeId: ThemeId;
   onThemeChange: (id: ThemeId) => void;
   onUsernameChange: (name: string) => void;
-  onNavigate: (screen: ScreenMode) => void;
+  onNavigate: (screen: HeaderScreenMode) => void;
   onOpenProfile: () => void;
   onOpenStreak?: () => void;
   onOpenPixie?: () => void;
@@ -41,9 +43,9 @@ const AVATAR_GLYPHS: Record<string, string> = {
   star: '⭐',
 };
 
-const NAV_ITEMS: { id: ScreenMode; label: string }[] = [
+const NAV_ITEMS: Array<{ id: HeaderScreenMode; label: string }> = [
   { id: 'vocab', label: 'คลังศัพท์' },
-  { id: 'flashcards', label: 'แฟลชการ์ด' },
+  { id: 'flashcard', label: 'แฟลชการ์ด' },
   { id: 'practice', label: 'ฝึกฝน' },
   { id: 'profile', label: 'โปรไฟล์' },
 ];
