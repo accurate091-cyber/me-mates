@@ -51,6 +51,7 @@ const NAV_ITEMS: Array<{ id: HeaderScreenMode; label: string }> = [
 ];
 
 export function AppHeader({
+  isLandscape,
   username,
   avatarId,
   streak,
@@ -66,7 +67,7 @@ export function AppHeader({
 
   return (
     <header
-      className={`top-nav is-visible sticky top-0 z-40 w-full border-b backdrop-blur-md ${
+      className={`top-nav ${isLandscape ? 'is-visible' : ''} sticky top-0 z-40 w-full border-b backdrop-blur-md ${
         darkMode
           ? 'border-white/10 bg-[#1e1a17]/90 text-white'
           : 'border-black/10 bg-[#f7f3eb]/95 text-[#2D3142]'
@@ -81,9 +82,12 @@ export function AppHeader({
           Vocab Studio
         </button>
 
+        {/* ซ่อน navbar ตรงกลางในโหมดแนวตั้ง / แสดงเฉพาะแนวนอนหรือจอกว้าง */}
         <nav
           aria-label="Primary navigation"
-          className="flex min-w-0 items-center gap-1 overflow-x-auto rounded-full p-0.5"
+          className={`${
+            isLandscape ? 'flex' : 'hidden'
+          } min-w-0 items-center gap-1 overflow-x-auto rounded-full p-0.5 lg:flex`}
           style={{
             backgroundColor: darkMode
               ? 'rgba(255, 255, 255, 0.06)'
@@ -156,7 +160,9 @@ export function AppHeader({
           <button
             type="button"
             onClick={onOpenProfile}
-            className={`flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full border px-2.5 py-1 text-xs font-semibold ${
+            className={`${
+              isLandscape ? 'flex' : 'hidden'
+            } lg:flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full border px-2.5 py-1 text-xs font-semibold ${
               darkMode
                 ? 'border-white/15 bg-white/10 text-white hover:bg-white/15'
                 : 'border-black/10 bg-white text-[#2D3142] hover:bg-slate-50'
