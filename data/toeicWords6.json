@@ -1,0 +1,452 @@
+[
+  {
+    "id": "1050",
+    "word": "berate",
+    "partOfSpeech": "n.",
+    "ipa": "/bɪˈreɪt.ɪŋ/",
+    "meaning": "การตำหนิหรือต่อว่าอย่างรุนแรง",
+    "example": "A calm root-cause review works better than berating staff on the line.",
+    "wordFamily": ["berate (v.)"]
+  },
+  {
+    "id": "1051",
+    "word": "besiege",
+    "partOfSpeech": "v.",
+    "ipa": "/bɪˈsiːdʒ/",
+    "meaning": "รุมเร้าหรือถาโถมเข้าใส่พร้อมกัน",
+    "example": "Dispatch was besieged with urgent inquiries during the holiday rush.",
+    "wordFamily": []
+  },
+  {
+    "id": "1052",
+    "word": "bestow",
+    "partOfSpeech": "v.",
+    "ipa": "/bɪˈstəʊ/",
+    "meaning": "มอบให้หรือให้เกียรติอย่างเป็นทางการ",
+    "example": "The association bestowed a safety award on our Pakse depot.",
+    "wordFamily": ["bestowal (n.)"]
+  },
+  {
+    "id": "1053",
+    "word": "betoken",
+    "partOfSpeech": "v.",
+    "ipa": "/bɪˈtəʊ.kən/",
+    "meaning": "เป็นสัญญาณบ่งชี้ถึง",
+    "example": "Lower scrap rates betoken tighter calibration discipline.",
+    "wordFamily": []
+  },
+  {
+    "id": "1054",
+    "word": "bevel",
+    "partOfSpeech": "n.",
+    "ipa": "/ˈbev.əl/",
+    "meaning": "ขอบบากหรือมุมเอียง",
+    "example": "Check the bevel on aluminum sample plates before coating tests.",
+    "wordFamily": ["beveled (adj.)"]
+  },
+  {
+    "id": "1055",
+    "word": "bide",
+    "partOfSpeech": "v.",
+    "ipa": "/baɪd/",
+    "meaning": "รอจังหวะอย่างอดทน",
+    "example": "Procurement bided its time until resin prices softened.",
+    "wordFamily": []
+  },
+  {
+    "id": "1056",
+    "word": "bifurcate",
+    "partOfSpeech": "v.",
+    "ipa": "/ˈbaɪ.fə.keɪt/",
+    "meaning": "แยกออกเป็นสองทางหรือสองสาย",
+    "example": "We bifurcated export orders from domestic retail packing lists.",
+    "wordFamily": ["bifurcation (n.)"]
+  },
+  {
+    "id": "1057",
+    "word": "bilk",
+    "partOfSpeech": "v.",
+    "ipa": "/bɪlk/",
+    "meaning": "หลอกเอาเงินหรือเบี้ยวหนี้",
+    "example": "Vetting bank references helps protect buyers from being bilked.",
+    "wordFamily": []
+  },
+  {
+    "id": "1058",
+    "word": "blandishment",
+    "partOfSpeech": "n.",
+    "ipa": "/ˈblæn.dɪʃ.mənt/",
+    "meaning": "คำประจบสอพลอหรือการหว่านล้อมให้คล้อยตาม",
+    "example": "Technical buyers rarely fall for blandishments without test data.",
+    "wordFamily": ["blandish (v.)"]
+  },
+  {
+    "id": "1059",
+    "word": "blasé",
+    "partOfSpeech": "adj.",
+    "ipa": "/ˈblɑː.zeɪ/",
+    "meaning": "เฉยชาไม่ตื่นเต้นกับสิ่งที่เคยเจอมาก่อน",
+    "example": "Veteran analysts can sound blasé about routine audit visits.",
+    "wordFamily": []
+  },
+  {
+    "id": "1060",
+    "word": "bleak",
+    "partOfSpeech": "adj.",
+    "ipa": "/bliːk/",
+    "meaning": "มืดมน, แนวโน้มไม่สดใส",
+    "example": "Margin forecasts looked bleak before we renegotiated freight.",
+    "wordFamily": ["bleakly (adv.)"]
+  },
+  {
+    "id": "1061",
+    "word": "blithe",
+    "partOfSpeech": "adj.",
+    "ipa": "/blaɪð/",
+    "meaning": "ร่าเริงไร้กังวลหรือดูไม่เดือดร้อน",
+    "example": "Avoid a blithe attitude toward missing retention samples.",
+    "wordFamily": ["blithely (adv.)"]
+  },
+  {
+    "id": "1062",
+    "word": "bode",
+    "partOfSpeech": "v.",
+    "ipa": "/bəʊd/",
+    "meaning": "เป็นลางบอกแนวโน้ม (bode well / ill)",
+    "example": "Early repeat orders bode well for the new matte line.",
+    "wordFamily": []
+  },
+  {
+    "id": "1063",
+    "word": "bogus",
+    "partOfSpeech": "adj.",
+    "ipa": "/ˈbəʊ.ɡəs/",
+    "meaning": "ปลอม, ไม่เป็นความจริง",
+    "example": "Compliance flagged a bogus compliance certificate from a new broker.",
+    "wordFamily": []
+  },
+  {
+    "id": "1064",
+    "word": "boisterous",
+    "partOfSpeech": "adj.",
+    "ipa": "/ˈbɔɪ.stər.əs/",
+    "meaning": "เอะอะเสียงดังและคึกคักเกินไป",
+    "example": "Keep celebratory calls brief so neighbors are not disturbed.",
+    "wordFamily": []
+  },
+  {
+    "id": "1065",
+    "word": "bolsterer",
+    "partOfSpeech": "n.",
+    "ipa": "/ˈbəʊl.stər.ər/",
+    "meaning": "สิ่งที่ช่วยหนุนหรือเสริมความมั่นคง",
+    "example": "Third-party COAs act as a strong bolsterer for export bids.",
+    "wordFamily": ["bolster (v.)"]
+  },
+  {
+    "id": "1066",
+    "word": "bonanza",
+    "partOfSpeech": "n.",
+    "ipa": "/bəˈnæn.zə/",
+    "meaning": "แหล่งทำกำไรหรือผลตอบแทนมหาศาล",
+    "example": "Renovation grants created a bonanza for exterior coating suppliers.",
+    "wordFamily": []
+  },
+  {
+    "id": "1067",
+    "word": "boorish",
+    "partOfSpeech": "adj.",
+    "ipa": "/ˈbʊər.ɪʃ/",
+    "meaning": "หยาบคาย, ขาดมารยาททางสังคม",
+    "example": "Boorish remarks during vendor calls can derail negotiations.",
+    "wordFamily": []
+  },
+  {
+    "id": "1068",
+    "word": "borrowing",
+    "partOfSpeech": "n.",
+    "ipa": "/ˈbɒr.əʊ.ɪŋ/",
+    "meaning": "การกู้ยืมหรือการนำแนวคิดมาปรับใช้",
+    "example": "Short-term borrowing bridged cash flow during peak raw-material buys.",
+    "wordFamily": ["borrow (v.)"]
+  },
+  {
+    "id": "1069",
+    "word": "bounty",
+    "partOfSpeech": "n.",
+    "ipa": "/ˈbaʊn.ti/",
+    "meaning": "เงินรางวัลหรือผลผลิตอันอุดมสมบูรณ์",
+    "example": "The team offered a small bug bounty for UI errors in the study app.",
+    "wordFamily": ["bountiful (adj.)"]
+  },
+  {
+    "id": "1070",
+    "word": "bowdlerize",
+    "partOfSpeech": "v.",
+    "ipa": "/ˈbəʊd.lə.raɪz/",
+    "meaning": "ตัดทอนหรือปรับเนื้อหาให้ละมุนขึ้นจนเสียอรรถรส",
+    "example": "Do not bowdlerize incident timelines when reporting to directors.",
+    "wordFamily": []
+  },
+  {
+    "id": "1071",
+    "word": "bravado",
+    "partOfSpeech": "n.",
+    "ipa": "/brəˈvɑː.dəʊ/",
+    "meaning": "การทำท่ากล้าหาญหรืออวดดีเกินจริง",
+    "example": "Empty bravado cannot substitute for calibrated lab equipment.",
+    "wordFamily": []
+  },
+  {
+    "id": "1072",
+    "word": "brazen",
+    "partOfSpeech": "adj.",
+    "ipa": "/ˈbreɪ.zən/",
+    "meaning": "หน้าด้าน, ฝ่าฝืนอย่างไม่เกรงกลัว",
+    "example": "Brazen overrides of hold tags triggered an immediate QA review.",
+    "wordFamily": ["brazenly (adv.)"]
+  },
+  {
+    "id": "1073",
+    "word": "brittle",
+    "partOfSpeech": "adj.",
+    "ipa": "/ˈbrɪt.əl/",
+    "meaning": "เปราะ, แตกหักง่าย",
+    "example": "Over-cured films can turn brittle under thermal cycling tests.",
+    "wordFamily": ["brittleness (n.)"]
+  },
+  {
+    "id": "1074",
+    "word": "brocade",
+    "partOfSpeech": "n.",
+    "ipa": "/brəʊˈkeɪd/",
+    "meaning": "ผ้ายกดิ้นหรือลวดลายทอนูนหรูหรา",
+    "example": "Packaging mockups borrowed subtle brocade motifs for gift editions.",
+    "wordFamily": []
+  },
+  {
+    "id": "1075",
+    "word": "bromide",
+    "partOfSpeech": "n.",
+    "ipa": "/ˈbrəʊ.maɪd/",
+    "meaning": "คำปลอบใจหรือคำคมซ้ำซากที่หมดความหมาย",
+    "example": "Replace management bromides with concrete staffing schedules.",
+    "wordFamily": []
+  },
+  {
+    "id": "1076",
+    "word": "brook",
+    "partOfSpeech": "v.",
+    "ipa": "/brʊk/",
+    "meaning": "ยอมรับหรือทนได้ (มักใช้ในรูปปฏิเสธ)",
+    "example": "Quality rules brook no compromise on hazardous-waste labeling.",
+    "wordFamily": []
+  },
+  {
+    "id": "1077",
+    "word": "bruit",
+    "partOfSpeech": "v.",
+    "ipa": "/bruːt/",
+    "meaning": "แพร่ข่าวลือหรือเล่าลือกันไปทั่ว",
+    "example": "Price changes were bruited around the market before formal notice.",
+    "wordFamily": []
+  },
+  {
+    "id": "1078",
+    "word": "bucolic",
+    "partOfSpeech": "adj.",
+    "ipa": "/bjuːˈkɒl.ɪk/",
+    "meaning": "บรรยากาศชนบทอันเงียบสงบ",
+    "example": "The retreat venue offered a bucolic break from factory noise.",
+    "wordFamily": []
+  },
+  {
+    "id": "1079",
+    "word": "buffet",
+    "partOfSpeech": "v.",
+    "ipa": "/ˈbʌf.ɪt/",
+    "meaning": "กระแทกซ้ำ ๆ หรือกระทบอย่างรุนแรง",
+    "example": "Coastal warehouses are buffeted by seasonal storms each autumn.",
+    "wordFamily": []
+  },
+  {
+    "id": "1080",
+    "word": "bullion",
+    "partOfSpeech": "n.",
+    "ipa": "/ˈbʊl.i.ən/",
+    "meaning": "ทองคำหรือโลหะมีค่าแท่ง",
+    "example": "Treasury hedges currency swings rather than trading bullion.",
+    "wordFamily": []
+  },
+  {
+    "id": "1081",
+    "word": "bumptious",
+    "partOfSpeech": "adj.",
+    "ipa": "/ˈbʌmp.ʃəs/",
+    "meaning": "อวดดี, ชอบแสดงอำนาจเกินตัว",
+    "example": "A bumptious tone rarely wins cooperation from lab technicians.",
+    "wordFamily": []
+  },
+  {
+    "id": "1082",
+    "word": "bungle",
+    "partOfSpeech": "v.",
+    "ipa": "/ˈbʌŋ.ɡəl/",
+    "meaning": "ทำงานผิดพลาดเละเทะ",
+    "example": "Someone bungled the customs HS code on the trial shipment.",
+    "wordFamily": []
+  },
+  {
+    "id": "1083",
+    "word": "burdensome",
+    "partOfSpeech": "adj.",
+    "ipa": "/ˈbɜː.dən.səm/",
+    "meaning": "เป็นภาระหนัก, ยุ่งยากเกินจำเป็น",
+    "example": "We trimmed burdensome double-entry forms from daily handovers.",
+    "wordFamily": ["burden (n., v.)"]
+  },
+  {
+    "id": "1084",
+    "word": "burnish",
+    "partOfSpeech": "v.",
+    "ipa": "/ˈbɜː.nɪʃ/",
+    "meaning": "ขัดให้ขึ้นเงาหรือเสริมภาพลักษณ์ให้ดูดีขึ้น",
+    "example": "Consistent on-time delivery burnished our reputation with dealers.",
+    "wordFamily": []
+  },
+  {
+    "id": "1085",
+    "word": "cabal",
+    "partOfSpeech": "n.",
+    "ipa": "/kəˈbæl/",
+    "meaning": "กลุ่มคนลับที่รวมตัวกันวางแผน",
+    "example": "Open procurement boards prevent any small cabal from steering bids.",
+    "wordFamily": []
+  },
+  {
+    "id": "1086",
+    "word": "cachet",
+    "partOfSpeech": "n.",
+    "ipa": "/ˈkæʃ.eɪ/",
+    "meaning": "บารมีหรือภาพลักษณ์ที่ดูมีระดับ",
+    "example": "ISO accreditation adds strong cachet to domestic tenders.",
+    "wordFamily": []
+  },
+  {
+    "id": "1087",
+    "word": "cadence",
+    "partOfSpeech": "n.",
+    "ipa": "/ˈkeɪ.dəns/",
+    "meaning": "จังหวะหรือความสม่ำเสมอของการทำงาน",
+    "example": "A weekly review cadence keeps batch trials moving on time.",
+    "wordFamily": []
+  },
+  {
+    "id": "1088",
+    "word": "caliber",
+    "partOfSpeech": "n.",
+    "ipa": "/ˈkæl.ɪ.bər/",
+    "meaning": "ระดับคุณภาพหรือความสามารถ",
+    "example": "High-caliber documentation speeds up regulatory approvals.",
+    "wordFamily": []
+  },
+  {
+    "id": "1089",
+    "word": "calligraphy",
+    "partOfSpeech": "n.",
+    "ipa": "/kəˈlɪɡ.rə.fi/",
+    "meaning": "ศิลปะการเขียนพู่กันหรือตัวอักษรวิจิตร",
+    "example": "Hand-lettered calligraphy elevated the VIP holiday gift tags.",
+    "wordFamily": []
+  },
+  {
+    "id": "1090",
+    "word": "callousness",
+    "partOfSpeech": "n.",
+    "ipa": "/ˈkæl.əs.nəs/",
+    "meaning": "ความเย็นชาหรือขาดความเห็นอกเห็นใจ",
+    "example": "Dismissing ergonomic complaints shows callousness toward crews.",
+    "wordFamily": ["callous (adj.)"]
+  },
+  {
+    "id": "1091",
+    "word": "calumny",
+    "partOfSpeech": "n.",
+    "ipa": "/ˈkæl.əm.ni/",
+    "meaning": "การใส่ร้ายป้ายสี",
+    "example": "Rely on verified lab logs to refute any calumny about defects.",
+    "wordFamily": []
+  },
+  {
+    "id": "1092",
+    "word": "camaraderie",
+    "partOfSpeech": "n.",
+    "ipa": "/ˌkæm.əˈrɑː.dər.i/",
+    "meaning": "มิตรภาพและความเป็นน้ำหนึ่งใจเดียวกันในทีม",
+    "example": "Shared shift lunches built strong camaraderie across departments.",
+    "wordFamily": []
+  },
+  {
+    "id": "1093",
+    "word": "canard",
+    "partOfSpeech": "n.",
+    "ipa": "/kəˈnɑːd/",
+    "meaning": "ข่าวลือที่กุขึ้นหรือไม่มีมูลความจริง",
+    "example": "Sales quickly corrected the canard that our plant was shutting down.",
+    "wordFamily": []
+  },
+  {
+    "id": "1094",
+    "word": "candorless",
+    "partOfSpeech": "adj.",
+    "ipa": "/ˈkæn.dər.ləs/",
+    "meaning": "ไม่ตรงไปตรงมาหรือปิดบังข้อเท็จจริง",
+    "example": "Candorless status updates hide delays until it is too late to fix.",
+    "wordFamily": ["candor (n.)"]
+  },
+  {
+    "id": "1095",
+    "word": "canny",
+    "partOfSpeech": "adj.",
+    "ipa": "/ˈkæn.i/",
+    "meaning": "ฉลาดหลักแหลมและระวังตัวดีในเรื่องเงิน",
+    "example": "Canny buyers compare landed costs rather than sticker prices alone.",
+    "wordFamily": []
+  },
+  {
+    "id": "1096",
+    "word": "canon",
+    "partOfSpeech": "n.",
+    "ipa": "/ˈkæn.ən/",
+    "meaning": "มาตรฐานหรือหลักเกณฑ์ที่ยอมรับกัน",
+    "example": "Traceability is a core canon of modern quality assurance.",
+    "wordFamily": ["canonical (adj.)"]
+  },
+  {
+    "id": "1097",
+    "word": "cantankerous",
+    "partOfSpeech": "adj.",
+    "ipa": "/kænˈtæŋ.kər.əs/",
+    "meaning": "ขี้หงุดหงิด, ชวนทะเลาะง่าย",
+    "example": "Stick to written specs when dealing with a cantankerous broker.",
+    "wordFamily": []
+  },
+  {
+    "id": "1098",
+    "word": "capacious",
+    "partOfSpeech": "adj.",
+    "ipa": "/kəˈpeɪ.ʃəs/",
+    "meaning": "กว้างขวาง, จุของได้มาก",
+    "example": "The capacious silo stores enough resin for two weeks of runs.",
+    "wordFamily": []
+  },
+  {
+    "id": "1099",
+    "word": "capitulate",
+    "partOfSpeech": "v.",
+    "ipa": "/kəˈpɪtʃ.ʊ.leɪt/",
+    "meaning": "ยอมจำนนหรือยอมรับเงื่อนไขโดยดุษณี",
+    "example": "We refused to capitulate to unsafe shortcuts on the filling line.",
+    "wordFamily": ["capitulation (n.)"]
+  }
+]
