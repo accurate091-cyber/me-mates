@@ -1,17 +1,13 @@
 import React from 'react';
-import { Navbar, type ScreenMode } from './Navbar';
-import { type Theme, type ThemeId } from '../themes';
+import type { ScreenMode } from './Navbar';
+import type { ThemeId } from '../themes';
 
-const AVATAR_GLYPHS: Record<string, string> = {
-  cat: '🐱',
-  sparkle: '✨',
-  moon: '🌙',
-  book: '📘',
-  star: '⭐',
-  sprout: '🌱',
-};
+interface ThemeOption {
+  id: ThemeId;
+  name: string;
+}
 
-interface HeaderStats {
+interface StatsSummary {
   total: number;
   mastered: number;
   learning: number;
@@ -21,19 +17,29 @@ interface HeaderStats {
 interface AppHeaderProps {
   isLandscape: boolean;
   username: string;
-  avatarId: string;
+  avatarId?: string;
   streak: number;
   pixieDust: number;
-  stats: HeaderStats;
+  stats: StatsSummary;
   darkMode: boolean;
   activeScreen: ScreenMode;
-  themes: Theme[];
+  themes: ThemeOption[];
   themeId: ThemeId;
   onThemeChange: (id: ThemeId) => void;
   onUsernameChange: (name: string) => void;
   onNavigate: (screen: ScreenMode) => void;
   onOpenProfile: () => void;
+  onOpenStreak?: () => void;
+  onOpenPixie?: () => void;
 }
+
+const AVATAR_GLYPHS: Record<string, string> = {
+  'earth-wichianmaat': '🐱',
+  cat: '🐱',
+  fox: '🦊',
+  owl: '🦉',
+  star: '⭐',
+};
 
 export function AppHeader({
   isLandscape,
@@ -41,27 +47,23 @@ export function AppHeader({
   avatarId,
   streak,
   pixieDust,
-  stats,
   darkMode,
-  activeScreen,
-  themes,
-  themeId,
-  onThemeChange,
-  onUsernameChange,
   onNavigate,
   onOpenProfile,
+  onOpenStreak,
+  onOpenPixie,
 }: AppHeaderProps) {
-  const glyph = AVATAR_GLYPHS[avatarId] || '🐱';
+  const glyph = (avatarId && AVATAR_GLYPHS[avatarId]) || '⭐';
 
   return (
     <header
-      className={`sticky top-0 z-30 w-full border-b backdrop-blur-md ${
+      className={`top-nav ${isLandscape ? 'is-visible' : ''} w-full border-b backdrop-blur-md ${
         darkMode
-          ? 'border-white/10 bg-[#1B1F2E]/85 text-white'
-          : 'border-black/10 bg-white/85 text-[#2D3142]'
+          ? 'border-white/10 bg-[#1e1a17]/85 text-white'
+          : 'border-black/10 bg-[#f7f3eb]/90 text-[#2D3142]'
       }`}
     >
-  <div className="mx-auto flex max-w-5xl items-center justify-between gap-2 px-3 py-2">
+      <div className="mx-auto flex w-full max-w-5xl items-center justify-between gap-2 px-3 py-2">
         <button
           type="button"
           onClick={() => onNavigate('home')}
@@ -73,7 +75,7 @@ export function AppHeader({
         <div className="flex items-center gap-1.5 overflow-x-auto sm:gap-2">
           <button
             type="button"
-            onClick={onOpenStreak}
+            onClick={() => onOpenStreak?.()}
             className={`flex cursor-pointer items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-1 text-[11px] font-semibold transition-transform hover:scale-105 active:scale-95 ${
               darkMode
                 ? 'bg-orange-400/15 text-orange-200 hover:bg-orange-400/25'
@@ -87,7 +89,7 @@ export function AppHeader({
 
           <button
             type="button"
-            onClick={onOpenPixie}
+            onClick={() => onOpenPixie?.()}
             className={`flex cursor-pointer items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-1 text-[11px] font-semibold transition-transform hover:scale-105 active:scale-95 ${
               darkMode
                 ? 'bg-amber-400/15 text-amber-200 hover:bg-amber-400/25'
@@ -113,29 +115,6 @@ export function AppHeader({
           </button>
         </div>
       </div>
-
-      {isLandscape && (
-        <div
-          className={`top-nav is-visible w-full border-t text-xs ${
-            darkMode ? 'border-white/10 bg-[#151926]/90' : 'border-black/5 bg-[#FAF7F0]/95'
-          }`}
-        >
-          <div className="mx-auto max-w-5xl px-2 py-1 [&_nav]:py-1 [&_button]:text-xs">
-            <Navbar
-              activeScreen={activeScreen}
-              onScreenChange={onNavigate}
-              themes={themes}
-              themeId={themeId}
-              onThemeChange={onThemeChange}
-              username={username}
-              onUsernameChange={onUsernameChange}
-              avatarId={avatarId}
-              stats={stats}
-              onOpenProfile={onOpenProfile}
-            />
-          </div>
-        </div>
-      )}
     </header>
   );
 }
