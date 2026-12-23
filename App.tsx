@@ -247,7 +247,7 @@ export function App() {
 
       <main
         className={`mx-auto w-full max-w-3xl flex-1 px-3 py-4 ${
-          showBottomBar ? 'pb-24' : 'pb-6'
+          showBottomBar ? 'pb-28' : 'pb-6'
         }`}
       >
         {activeScreen === 'home' && (
