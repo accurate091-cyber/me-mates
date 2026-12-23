@@ -147,3 +147,24 @@ export function AppHeader({
             }`}
             title="กดเพื่อดูรายละเอียด Pixie Dust"
           >
+            <span>✨</span>
+            <span>{pixieDust}</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={onOpenProfile}
+            className={`flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full border px-2.5 py-1 text-xs font-semibold ${
+              darkMode
+                ? 'border-white/15 bg-white/10 text-white hover:bg-white/15'
+                : 'border-black/10 bg-white text-[#2D3142] hover:bg-slate-50'
+            }`}
+          >
+            <span className="text-sm leading-none">{glyph}</span>
+            <span className="max-w-[96px] truncate">{username}</span>
+          </button>
+        </div>
+      </div>
+    </header>
+  );
+}
