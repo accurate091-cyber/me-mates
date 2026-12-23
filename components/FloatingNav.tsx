@@ -1,4 +1,3 @@
-
 import React, { useEffect, useRef, useState } from 'react';
 
 interface FloatingNavProps {
@@ -15,21 +14,25 @@ const BUTTON_SIZE = 56; // h-14 w-14
 const MARGIN = 16;
 const DRAG_THRESHOLD = 6;
 
+function getBottomClearance(): number {
+  if (typeof window === 'undefined') return 92;
+  const isLandscape = window.matchMedia('(orientation: landscape)').matches;
+  if (isLandscape) return MARGIN;
+  return window.innerWidth < 1024 ? 92 : MARGIN;
+}
+
 function getDefaultPosition(): Position {
-  if (typeof window === 'undefined') {
-    return { x: 16, y: 104 };
-  }
-  const bottomOffset = window.innerWidth < 1024 ? 104 : 24;
   return {
     x: MARGIN,
-    y: bottomOffset,
+    y: Math.max(MARGIN, getBottomClearance()),
   };
 }
 
 function clampPosition(pos: Position): Position {
   if (typeof window === 'undefined') return pos;
+  const bottomClearance = getBottomClearance();
   const maxX = Math.max(MARGIN, window.innerWidth - BUTTON_SIZE - MARGIN);
-  const minY = window.innerWidth < 1024 ? 84 : MARGIN;
+  const minY = bottomClearance;
   const maxY = Math.max(minY, window.innerHeight - BUTTON_SIZE - MARGIN);
 
   return {
@@ -58,6 +61,7 @@ export function FloatingNav({ onSelect }: FloatingNavProps) {
   const [pos, setPos] = useState<Position>(() => loadSavedPosition());
   const [isDragging, setIsDragging] = useState(false);
 
+  const containerRef = useRef<HTMLDivElement | null>(null);
   const dragStateRef = useRef<{
     pointerId: number | null;
     startX: number;
@@ -81,14 +85,33 @@ export function FloatingNav({ onSelect }: FloatingNavProps) {
     { id: 'quiz' as const, label: 'Quiz' },
   ];
 
-  // กันปุ่มหลุดจอเมื่อหมุนหน้าจอหรือเปลี่ยนขนาด viewport
+  // กันปุ่มหลุดจอหรือทับ BottomNav เมื่อหมุนหน้าจอหรือเปลี่ยนขนาด viewport
   useEffect(() => {
     const handleResize = () => {
       setPos((prev) => clampPosition(prev));
     };
     window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
+    window.addEventListener('orientationchange', handleResize);
+    return () => {
+      window.removeEventListener('resize', handleResize);
+      window.removeEventListener('orientationchange', handleResize);
+    };
   }, []);
+
+  // ปิดเมนูย่อยเมื่อแตะ/คลิกด้านนอก
+  useEffect(() => {
+    if (!isOpen) return;
+    const handleOutsidePointerDown = (e: PointerEvent) => {
+      if (
+        containerRef.current &&
+        !containerRef.current.contains(e.target as Node)
+      ) {
+        setIsOpen(false);
+      }
+    };
+    document.addEventListener('pointerdown', handleOutsidePointerDown);
+    return () => document.removeEventListener('pointerdown', handleOutsidePointerDown);
+  }, [isOpen]);
 
   const persistPosition = (next: Position) => {
     try {
@@ -117,7 +140,6 @@ export function FloatingNav({ onSelect }: FloatingNavProps) {
     const state = dragStateRef.current;
     if (state.pointerId !== e.pointerId) return;
 
-    // คำนวณระยะจากมุมขวาล่าง (x = ระยะจากขวา, y = ระยะจากล่าง)
     const dx = state.startX - e.clientX;
     const dy = state.startY - e.clientY;
 
@@ -161,15 +183,15 @@ export function FloatingNav({ onSelect }: FloatingNavProps) {
 
   return (
     <div
+      ref={containerRef}
       style={{
         right: `${pos.x}px`,
         bottom: `${pos.y}px`,
       }}
-      className={`fixed z-40 flex items-end gap-3 ${
+      className={`fixed z-50 flex items-end gap-3 ${
         openMenuAbove ? 'flex-col-reverse' : 'flex-col'
       }`}
     >
-      {/* ปุ่มหลัก Floating Button (ลากย้ายได้ + กดเปิดเมนู) */}
       <button
         type="button"
         onPointerDown={handlePointerDown}
@@ -189,7 +211,6 @@ export function FloatingNav({ onSelect }: FloatingNavProps) {
         )}
       </button>
 
-      {/* เมนูย่อยที่จะกางออกมา */}
       {isOpen && (
         <div className="flex flex-col gap-2 rounded-2xl bg-white/95 p-2 shadow-xl ring-1 ring-black/5 backdrop-blur-md">
           {menuItems.map((item) => (
@@ -200,7 +221,7 @@ export function FloatingNav({ onSelect }: FloatingNavProps) {
                 onSelect(item.id);
                 setIsOpen(false);
               }}
-              className="flex items-center justify-center rounded-xl px-4 py-2 text-sm font-semibold text-[#2D3142] hover:bg-gray-100 active:scale-95"
+              className="flex cursor-pointer items-center justify-center rounded-xl px-4 py-2 text-sm font-semibold text-[#2D3142] hover:bg-gray-100 active:scale-95"
             >
               {item.label}
             </button>
