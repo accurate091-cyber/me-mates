@@ -61,40 +61,48 @@ export function AppHeader({
           : 'border-black/10 bg-white/85 text-[#2D3142]'
       }`}
     >
-      <div className="mx-auto flex max-w-5xl items-center justify-between gap-2 px-3 py-2">
+  <div className="mx-auto flex max-w-5xl items-center justify-between gap-2 px-3 py-2">
         <button
           type="button"
           onClick={() => onNavigate('home')}
-          className="shrink-0 text-sm font-extrabold tracking-tight cursor-pointer"
+          className="shrink-0 cursor-pointer text-sm font-extrabold tracking-tight"
         >
           Vocab Studio
         </button>
 
-        <div className="flex items-center gap-1.5 sm:gap-2 overflow-x-auto">
-          <div
-            className={`flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-semibold whitespace-nowrap ${
-              darkMode ? 'bg-orange-400/15 text-orange-200' : 'bg-orange-50 text-orange-700'
+        <div className="flex items-center gap-1.5 overflow-x-auto sm:gap-2">
+          <button
+            type="button"
+            onClick={onOpenStreak}
+            className={`flex cursor-pointer items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-1 text-[11px] font-semibold transition-transform hover:scale-105 active:scale-95 ${
+              darkMode
+                ? 'bg-orange-400/15 text-orange-200 hover:bg-orange-400/25'
+                : 'bg-orange-50 text-orange-700 hover:bg-orange-100'
             }`}
-            title="Streak วันที่เข้าเรียนต่อเนื่อง"
+            title="กดเพื่อดูรายละเอียด Streak"
           >
             <span>🔥</span>
             <span>{streak} วัน</span>
-          </div>
+          </button>
 
-          <div
-            className={`flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-semibold whitespace-nowrap ${
-              darkMode ? 'bg-amber-400/15 text-amber-200' : 'bg-amber-50 text-amber-800'
+          <button
+            type="button"
+            onClick={onOpenPixie}
+            className={`flex cursor-pointer items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-1 text-[11px] font-semibold transition-transform hover:scale-105 active:scale-95 ${
+              darkMode
+                ? 'bg-amber-400/15 text-amber-200 hover:bg-amber-400/25'
+                : 'bg-amber-50 text-amber-800 hover:bg-amber-100'
             }`}
-            title="Pixie Dust"
+            title="กดเพื่อดูรายละเอียด Pixie Dust"
           >
             <span>✨</span>
             <span>{pixieDust}</span>
-          </div>
+          </button>
 
           <button
             type="button"
             onClick={onOpenProfile}
-            className={`flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-semibold whitespace-nowrap cursor-pointer ${
+            className={`flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full border px-2.5 py-1 text-xs font-semibold ${
               darkMode
                 ? 'border-white/15 bg-white/10 text-white hover:bg-white/15'
                 : 'border-black/10 bg-white text-[#2D3142] hover:bg-slate-50'
