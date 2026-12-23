@@ -1,6 +1,6 @@
 import React from 'react';
 
-export type PracticeTrack = 'listening' | 'grammar' | 'game';
+export type PracticeTrack = 'listening' | 'grammar' | 'game' | 'spelling';
 
 interface PracticeHubProps {
   darkMode?: boolean;
@@ -33,8 +33,15 @@ const TRACKS: Array<{
     id: 'game',
     icon: '🎮',
     title: 'เล่นเกม (Game)',
-    subtitle: 'ควิซคำศัพท์ตัวลวงชวนสับสนและโหมดสะกดคำ',
-    badge: 'Quiz & Spelling',
+    subtitle: 'ควิซคำศัพท์จากคำที่คุณฝึกและจำได้แล้ว',
+    badge: 'Quiz',
+  },
+  {
+    id: 'spelling',
+    icon: '🔤',
+    title: 'สะกดคำ (Spelling)',
+    subtitle: 'ฝึกสะกดและฟังเสียงคำศัพท์แบบต่อเนื่อง',
+    badge: 'Spelling Studio',
   },
 ];
 
@@ -71,7 +78,7 @@ export function PracticeHub({
         </button>
       </div>
 
-      <div className="grid gap-3 sm:grid-cols-3">
+      <div className="grid gap-3 sm:grid-cols-2">
         {TRACKS.map((track) => (
           <button
             key={track.id}
