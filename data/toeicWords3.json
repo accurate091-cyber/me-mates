@@ -944,4 +944,1303 @@
     "example": "Follow the exact mixing sequence printed on the batch sheet.",
     "wordFamily": ["sequential (adj.)"]
   }
+  [
+  {
+    "id": "556",
+    "word": "settle",
+    "partOfSpeech": "v.",
+    "ipa": "/ˈset.əl/",
+    "meaning": "ชำระเงินให้เรียบร้อย, ตกลงยุติข้อพิพาท",
+    "example": "Please settle the balance within fifteen days of the invoice date.",
+    "wordFamily": ["settlement (n.)"]
+  },
+  {
+    "id": "557",
+    "word": "shift",
+    "partOfSpeech": "n.",
+    "ipa": "/ʃɪft/",
+    "meaning": "กะการทำงาน, การเปลี่ยนแปลงทิศทาง",
+    "example": "The morning shift begins safety checks at 7:45 a.m.",
+    "wordFamily": []
+  },
+  {
+    "id": "558",
+    "word": "simplify",
+    "partOfSpeech": "v.",
+    "ipa": "/ˈsɪm.plɪ.faɪ/",
+    "meaning": "ทำให้เรียบง่ายขึ้น",
+    "example": "New templates simplify weekly inventory reporting across branches.",
+    "wordFamily": ["simplification (n.)", "simple (adj.)"]
+  },
+  {
+    "id": "559",
+    "word": "simulate",
+    "partOfSpeech": "v.",
+    "ipa": "/ˈsɪm.jʊ.leɪt/",
+    "meaning": "จำลองสถานการณ์",
+    "example": "Thermal chambers simulate extreme storage heat during lab tests.",
+    "wordFamily": ["simulation (n.)"]
+  },
+  {
+    "id": "560",
+    "word": "simultaneous",
+    "partOfSpeech": "adj.",
+    "ipa": "/ˌsɪm.əlˈteɪ.ni.əs/",
+    "meaning": "ที่เกิดขึ้นพร้อมกัน",
+    "example": "Both lines underwent simultaneous calibration before startup.",
+    "wordFamily": ["simultaneously (adv.)"]
+  },
+  {
+    "id": "561",
+    "word": "solicit",
+    "partOfSpeech": "v.",
+    "ipa": "/səˈlɪs.ɪt/",
+    "meaning": "ขอความร่วมมือ, ขอความคิดเห็น/ข้อเสนอ",
+    "example": "HR will solicit employee feedback via an anonymous online form.",
+    "wordFamily": ["solicitation (n.)"]
+  },
+  {
+    "id": "562",
+    "word": "solidify",
+    "partOfSpeech": "v.",
+    "ipa": "/səˈlɪd.ɪ.faɪ/",
+    "meaning": "ทำให้มั่นคงแข็งแกร่งขึ้น",
+    "example": "Reliable lead times helped solidify our partnership with dealers.",
+    "wordFamily": ["solid (adj.)"]
+  },
+  {
+    "id": "563",
+    "word": "specify",
+    "partOfSpeech": "v.",
+    "ipa": "/ˈspes.ɪ.faɪ/",
+    "meaning": "ระบุรายละเอียดให้ชัดเจน",
+    "example": "Always specify the batch code when filing a quality inquiry.",
+    "wordFamily": ["specification (n.)", "specific (adj.)"]
+  },
+  {
+    "id": "564",
+    "word": "speculate",
+    "partOfSpeech": "v.",
+    "ipa": "/ˈspek.jʊ.leɪt/",
+    "meaning": "คาดเดา, เก็งกำไร",
+    "example": "Analysts declined to speculate on next year's raw material prices.",
+    "wordFamily": ["speculation (n.)", "speculative (adj.)"]
+  },
+  {
+    "id": "565",
+    "word": "stabilize",
+    "partOfSpeech": "v.",
+    "ipa": "/ˈsteɪ.bɪ.laɪz/",
+    "meaning": "ทำให้คงที่, ทำให้มีเสถียรภาพ",
+    "example": "Adding backup vendors helped stabilize monthly resin supply.",
+    "wordFamily": ["stability (n.)", "stable (adj.)"]
+  },
+  {
+    "id": "566",
+    "word": "stagnant",
+    "partOfSpeech": "adj.",
+    "ipa": "/ˈstæɡ.nənt/",
+    "meaning": "ซบเซา, หยุดนิ่งไม่เติบโต",
+    "example": "Regional sales remained stagnant throughout the rainy quarter.",
+    "wordFamily": ["stagnate (v.)", "stagnation (n.)"]
+  },
+  {
+    "id": "567",
+    "word": "standardize",
+    "partOfSpeech": "v.",
+    "ipa": "/ˈstæn.də.daɪz/",
+    "meaning": "ทำให้เป็นมาตรฐานเดียวกัน",
+    "example": "We aim to standardize inspection forms across all three sites.",
+    "wordFamily": ["standard (n., adj.)", "standardization (n.)"]
+  },
+  {
+    "id": "568",
+    "word": "staple",
+    "partOfSpeech": "n.",
+    "ipa": "/ˈsteɪ.pəl/",
+    "meaning": "สินค้าหลักที่ขายได้ตลอด",
+    "example": "Matte white emulsion remains a staple in our product catalog.",
+    "wordFamily": []
+  },
+  {
+    "id": "569",
+    "word": "statute",
+    "partOfSpeech": "n.",
+    "ipa": "/ˈstætʃ.uːt/",
+    "meaning": "กฎหมายลายลักษณ์อักษร, ข้อบังคับ",
+    "example": "Factories must store hazardous waste under local statute.",
+    "wordFamily": ["statutory (adj.)"]
+  },
+  {
+    "id": "570",
+    "word": "stimulate",
+    "partOfSpeech": "v.",
+    "ipa": "/ˈstɪm.jʊ.leɪt/",
+    "meaning": "กระตุ้น (ยอดขาย/เศรษฐกิจ)",
+    "example": "Early-bird rebates help stimulate off-season wholesale orders.",
+    "wordFamily": ["stimulus (n.)", "stimulation (n.)"]
+  },
+  {
+    "id": "571",
+    "word": "stipulate",
+    "partOfSpeech": "v.",
+    "ipa": "/ˈstɪp.jʊ.leɪt/",
+    "meaning": "ระบุเป็นเงื่อนไขในสัญญา",
+    "example": "The agreement stipulates a maximum turnaround of five days.",
+    "wordFamily": ["stipulation (n.)"]
+  },
+  {
+    "id": "572",
+    "word": "strategic",
+    "partOfSpeech": "adj.",
+    "ipa": "/strəˈtiː.dʒɪk/",
+    "meaning": "เชิงกลยุทธ์, สำคัญต่อแผนระยะยาว",
+    "example": "Opening a southern depot was a strategic move for distribution.",
+    "wordFamily": ["strategy (n.)", "strategically (adv.)"]
+  },
+  {
+    "id": "573",
+    "word": "stringent",
+    "partOfSpeech": "adj.",
+    "ipa": "/ˈstrɪn.dʒənt/",
+    "meaning": "เข้มงวดมาก, เคร่งครัด",
+    "example": "Exported coatings must pass stringent VOC emission limits.",
+    "wordFamily": ["stringently (adv.)"]
+  },
+  {
+    "id": "574",
+    "word": "subsequent",
+    "partOfSpeech": "adj.",
+    "ipa": "/ˈsʌb.sɪ.kwənt/",
+    "meaning": "ที่ตามมาภายหลัง",
+    "example": "Subsequent batches showed zero color variance after tuning.",
+    "wordFamily": ["subsequently (adv.)"]
+  },
+  {
+    "id": "575",
+    "word": "subsidize",
+    "partOfSpeech": "v.",
+    "ipa": "/ˈsʌb.sɪ.daɪz/",
+    "meaning": "อุดหนุนค่าใช้จ่ายให้บางส่วน",
+    "example": "The company subsidizes language courses for full-time staff.",
+    "wordFamily": ["subsidy (n.)"]
+  },
+  {
+    "id": "576",
+    "word": "substitute",
+    "partOfSpeech": "v.",
+    "ipa": "/ˈsʌb.stɪ.tjuːt/",
+    "meaning": "ใช้ทดแทนกัน",
+    "example": "Do not substitute solvents without prior lab verification.",
+    "wordFamily": ["substitution (n.)", "substitute (n.)"]
+  },
+  {
+    "id": "577",
+    "word": "sufficient",
+    "partOfSpeech": "adj.",
+    "ipa": "/səˈfɪʃ.ənt/",
+    "meaning": "เพียงพอ",
+    "example": "Confirm we have sufficient cartons before scheduling the run.",
+    "wordFamily": ["sufficiently (adv.)", "sufficiency (n.)"]
+  },
+  {
+    "id": "578",
+    "word": "summarize",
+    "partOfSpeech": "v.",
+    "ipa": "/ˈsʌm.ər.aɪz/",
+    "meaning": "สรุปใจความสำคัญ",
+    "example": "Please summarize the key takeaways on a single slide.",
+    "wordFamily": ["summary (n.)"]
+  },
+  {
+    "id": "579",
+    "word": "supervise",
+    "partOfSpeech": "v.",
+    "ipa": "/ˈsuː.pə.vaɪz/",
+    "meaning": "ควบคุมดูแล, กำกับงาน",
+    "example": "She will supervise the afternoon filling line starting Monday.",
+    "wordFamily": ["supervision (n.)", "supervisor (n.)"]
+  },
+  {
+    "id": "580",
+    "word": "supplement",
+    "partOfSpeech": "v.",
+    "ipa": "/ˈsʌp.lɪ.ment/",
+    "meaning": "เสริมเพิ่มเติม",
+    "example": "Online videos supplement the printed operator handbook.",
+    "wordFamily": ["supplementary (adj.)", "supplement (n.)"]
+  },
+  {
+    "id": "581",
+    "word": "surge",
+    "partOfSpeech": "n.",
+    "ipa": "/sɜːdʒ/",
+    "meaning": "การพุ่งขึ้นอย่างรวดเร็ว",
+    "example": "The factory prepared for a surge in orders ahead of New Year.",
+    "wordFamily": ["surge (v.)"]
+  },
+  {
+    "id": "582",
+    "word": "surpass",
+    "partOfSpeech": "v.",
+    "ipa": "/səˈpɑːs/",
+    "meaning": "เหนือกว่า, ก้าวข้ามเป้าหมาย",
+    "example": "Annual exports surpassed our initial forecast by eight percent.",
+    "wordFamily": []
+  },
+  {
+    "id": "583",
+    "word": "susceptible",
+    "partOfSpeech": "adj.",
+    "ipa": "/səˈsep.tə.bəl/",
+    "meaning": "อ่อนไหวต่อ, ได้รับผลกระทบได้ง่าย",
+    "example": "Water-based emulsions are susceptible to freezing temperatures.",
+    "wordFamily": ["susceptibility (n.)"]
+  },
+  {
+    "id": "584",
+    "word": "sustain",
+    "partOfSpeech": "v.",
+    "ipa": "/səˈsteɪn/",
+    "meaning": "รักษาให้คงอยู่, ดำเนินต่อไปอย่างยั่งยืน",
+    "example": "Clear SOPs help sustain consistent batch quality year-round.",
+    "wordFamily": ["sustainable (adj.)", "sustainability (n.)"]
+  },
+  {
+    "id": "585",
+    "word": "symptom",
+    "partOfSpeech": "n.",
+    "ipa": "/ˈsɪmp.təm/",
+    "meaning": "อาการ, สัญญาณบ่งชี้ปัญหา",
+    "example": "Unusual pump noise is often an early symptom of bearing wear.",
+    "wordFamily": ["symptomatic (adj.)"]
+  },
+  {
+    "id": "586",
+    "word": "synergy",
+    "partOfSpeech": "n.",
+    "ipa": "/ˈsɪn.ə.dʒi/",
+    "meaning": "พลังความร่วมมือที่ทำให้เกิดผลมากกว่าแยกกันทำ",
+    "example": "Combining R&D and sales feedback created strong synergy.",
+    "wordFamily": ["synergistic (adj.)"]
+  },
+  {
+    "id": "587",
+    "word": "tactic",
+    "partOfSpeech": "n.",
+    "ipa": "/ˈtæk.tɪk/",
+    "meaning": "กลวิธี, แผนปฏิบัติการระยะสั้น",
+    "example": "Bundle discounts are a common tactic to clear slow stock.",
+    "wordFamily": ["tactical (adj.)"]
+  },
+  {
+    "id": "588",
+    "word": "tangible",
+    "partOfSpeech": "adj.",
+    "ipa": "/ˈtæn.dʒə.bəl/",
+    "meaning": "ที่จับต้องได้, เห็นผลชัดเจน",
+    "example": "Automation produced tangible reductions in overtime hours.",
+    "wordFamily": ["tangibly (adv.)"]
+  },
+  {
+    "id": "589",
+    "word": "tariff",
+    "partOfSpeech": "n.",
+    "ipa": "/ˈtær.ɪf/",
+    "meaning": "ภาษีศุลกากรนำเข้า-ส่งออก",
+    "example": "Updated import tariffs took effect on the first of the month.",
+    "wordFamily": []
+  },
+  {
+    "id": "590",
+    "word": "tedious",
+    "partOfSpeech": "adj.",
+    "ipa": "/ˈtiː.di.əs/",
+    "meaning": "น่าเบื่อและใช้เวลานาน",
+    "example": "Power Query eliminated the tedious copy-paste formatting step.",
+    "wordFamily": ["tediously (adv.)"]
+  },
+  {
+    "id": "591",
+    "word": "tenant",
+    "partOfSpeech": "n.",
+    "ipa": "/ˈten.ənt/",
+    "meaning": "ผู้เช่า (อาคาร/สำนักงาน)",
+    "example": "Each warehouse tenant must register delivery truck plates.",
+    "wordFamily": ["tenancy (n.)"]
+  },
+  {
+    "id": "592",
+    "word": "tender",
+    "partOfSpeech": "n.",
+    "ipa": "/ˈten.dər/",
+    "meaning": "การยื่นซองประมูล, การเสนอราคา",
+    "example": "Our team submitted the technical tender before 4:00 p.m.",
+    "wordFamily": []
+  },
+  {
+    "id": "593",
+    "word": "tenure",
+    "partOfSpeech": "n.",
+    "ipa": "/ˈten.jər/",
+    "meaning": "ระยะเวลาที่ดำรงตำแหน่ง/ทำงาน",
+    "example": "During her tenure, defect rates fell by nearly half.",
+    "wordFamily": []
+  },
+  {
+    "id": "594",
+    "word": "thorough",
+    "partOfSpeech": "adj.",
+    "ipa": "/ˈθʌr.ə/",
+    "meaning": "ละเอียดถี่ถ้วน, ครบถ้วนทุกจุด",
+    "example": "Inspectors conducted a thorough check of the drum seals.",
+    "wordFamily": ["thoroughly (adv.)"]
+  },
+  {
+    "id": "595",
+    "word": "threshold",
+    "partOfSpeech": "n.",
+    "ipa": "/ˈθreʃ.həʊld/",
+    "meaning": "เกณฑ์ขั้นต่ำ/ขีดจำกัด",
+    "example": "Orders above the free-shipping threshold ship at no charge.",
+    "wordFamily": []
+  },
+  {
+    "id": "596",
+    "word": "thrive",
+    "partOfSpeech": "v.",
+    "ipa": "/θraɪv/",
+    "meaning": "เติบโตได้ดี, เจริญก้าวหน้า",
+    "example": "Small brands thrive when they listen closely to buyers.",
+    "wordFamily": ["thriving (adj.)"]
+  },
+  {
+    "id": "597",
+    "word": "timely",
+    "partOfSpeech": "adj.",
+    "ipa": "/ˈtaɪm.li/",
+    "meaning": "ทันเวลา, เหมาะเจาะพอดี",
+    "example": "Timely alerts let the crew fix minor leaks before downtime.",
+    "wordFamily": ["timeliness (n.)"]
+  },
+  {
+    "id": "598",
+    "word": "tolerate",
+    "partOfSpeech": "v.",
+    "ipa": "/ˈtɒl.ər.eɪt/",
+    "meaning": "ทนต่อ, ยอมรับได้ตามขอบเขต",
+    "example": "Exterior primers must tolerate sudden swings in humidity.",
+    "wordFamily": ["tolerance (n.)", "tolerant (adj.)"]
+  },
+  {
+    "id": "599",
+    "word": "traceable",
+    "partOfSpeech": "adj.",
+    "ipa": "/ˈtreɪ.sə.bəl/",
+    "meaning": "ที่ตรวจสอบย้อนกลับได้",
+    "example": "Every lot code keeps raw materials traceable from start to finish.",
+    "wordFamily": ["trace (v.)", "traceability (n.)"]
+  },
+  {
+    "id": "600",
+    "word": "transaction",
+    "partOfSpeech": "n.",
+    "ipa": "/trænˈzæk.ʃən/",
+    "meaning": "ธุรกรรม, รายการซื้อขาย",
+    "example": "Keep the receipt as proof of the bank transfer transaction.",
+    "wordFamily": ["transact (v.)"]
+  },
+  {
+    "id": "601",
+    "word": "transition",
+    "partOfSpeech": "n.",
+    "ipa": "/trænˈzɪʃ.ən/",
+    "meaning": "การเปลี่ยนผ่าน",
+    "example": "Training ensured a smooth transition to the digital logbook.",
+    "wordFamily": ["transitional (adj.)"]
+  },
+  {
+    "id": "602",
+    "word": "transparent",
+    "partOfSpeech": "adj.",
+    "ipa": "/trænˈspær.ənt/",
+    "meaning": "โปร่งใส, ตรวจสอบได้ชัดเจน",
+    "example": "Transparent pricing builds lasting trust with wholesale clients.",
+    "wordFamily": ["transparency (n.)", "transparently (adv.)"]
+  },
+  {
+    "id": "603",
+    "word": "trigger",
+    "partOfSpeech": "v.",
+    "ipa": "/ˈtrɪɡ.ər/",
+    "meaning": "กระตุ้นให้เกิด, สั่งให้ระบบทำงาน",
+    "example": "Low stock counts automatically trigger a reorder notification.",
+    "wordFamily": ["trigger (n.)"]
+  },
+  {
+    "id": "604",
+    "word": "turbulent",
+    "partOfSpeech": "adj.",
+    "ipa": "/ˈtɜː.bjʊ.lənt/",
+    "meaning": "ปั่นป่วน, ผันผวนมาก",
+    "example": "Firms keep extra reserves during turbulent currency markets.",
+    "wordFamily": ["turbulence (n.)"]
+  },
+  {
+    "id": "605",
+    "word": "ultimate",
+    "partOfSpeech": "adj.",
+    "ipa": "/ˈʌl.tɪ.mət/",
+    "meaning": "สูงสุด, ขั้นสุดท้าย",
+    "example": "Our ultimate goal is full traceability across every batch.",
+    "wordFamily": ["ultimately (adv.)"]
+  },
+  {
+    "id": "606",
+    "word": "unanimous",
+    "partOfSpeech": "adj.",
+    "ipa": "/juːˈnæn.ɪ.məs/",
+    "meaning": "เป็นเอกฉันท์",
+    "example": "The board reached a unanimous vote to upgrade the mixer.",
+    "wordFamily": ["unanimously (adv.)"]
+  },
+  {
+    "id": "607",
+    "word": "undergo",
+    "partOfSpeech": "v.",
+    "ipa": "/ˌʌn.dəˈɡəʊ/",
+    "meaning": "ผ่านการ (ทดสอบ/ตรวจสอบ/ฝึกอบรม)",
+    "example": "All raw resins undergo viscosity checks upon arrival.",
+    "wordFamily": []
+  },
+  {
+    "id": "608",
+    "word": "underline",
+    "partOfSpeech": "v.",
+    "ipa": "/ˌʌn.dəˈlaɪn/",
+    "meaning": "เน้นย้ำ, ขีดเส้นใต้",
+    "example": "Recent incidents underline the value of routine equipment checks.",
+    "wordFamily": []
+  },
+  {
+    "id": "609",
+    "word": "undertake",
+    "partOfSpeech": "v.",
+    "ipa": "/ˌʌn.dəˈteɪk/",
+    "meaning": "รับผิดชอบดำเนินการ, ลงมือทำ",
+    "example": "Engineering will undertake a six-week stability study next month.",
+    "wordFamily": ["undertaking (n.)"]
+  },
+  {
+    "id": "610",
+    "word": "unify",
+    "partOfSpeech": "v.",
+    "ipa": "/ˈjuː.nɪ.faɪ/",
+    "meaning": "รวมให้เป็นหนึ่งเดียว",
+    "example": "The portal helps unify reporting between Savannakhet and Pakse.",
+    "wordFamily": ["unified (adj.)", "unification (n.)"]
+  },
+  {
+    "id": "611",
+    "word": "unique",
+    "partOfSpeech": "adj.",
+    "ipa": "/juːˈniːk/",
+    "meaning": "เป็นเอกลักษณ์, ไม่เหมือนใคร",
+    "example": "Every production batch receives a unique tracking number.",
+    "wordFamily": ["uniquely (adv.)", "uniqueness (n.)"]
+  },
+  {
+    "id": "612",
+    "word": "uphold",
+    "partOfSpeech": "v.",
+    "ipa": "/ʌpˈhəʊld/",
+    "meaning": "รักษามาตรฐาน, ยึดมั่นปฏิบัติตาม",
+    "example": "Staff work together to uphold strict environmental standards.",
+    "wordFamily": []
+  },
+  {
+    "id": "613",
+    "word": "urgent",
+    "partOfSpeech": "adj.",
+    "ipa": "/ˈɜː.dʒənt/",
+    "meaning": "เร่งด่วน",
+    "example": "Mark urgent customer replacements with a red dispatch tag.",
+    "wordFamily": ["urgently (adv.)", "urgency (n.)"]
+  },
+  {
+    "id": "614",
+    "word": "utilize",
+    "partOfSpeech": "v.",
+    "ipa": "/ˈjuː.tɪ.laɪz/",
+    "meaning": "นำมาใช้ประโยชน์อย่างคุ้มค่า",
+    "example": "We utilize conditional formatting to flag expiring stock.",
+    "wordFamily": ["utilization (n.)"]
+  },
+  {
+    "id": "615",
+    "word": "vacant",
+    "partOfSpeech": "adj.",
+    "ipa": "/ˈveɪ.kənt/",
+    "meaning": "ว่าง (ตำแหน่งงาน/ห้อง/พื้นที่)",
+    "example": "Two lab technician positions remain vacant for next quarter.",
+    "wordFamily": ["vacancy (n.)"]
+  },
+  {
+    "id": "616",
+    "word": "validate",
+    "partOfSpeech": "v.",
+    "ipa": "/ˈvæl.ɪ.deɪt/",
+    "meaning": "ตรวจสอบยืนยันความถูกต้อง",
+    "example": "QC must validate every certificate of analysis before release.",
+    "wordFamily": ["validation (n.)", "valid (adj.)"]
+  },
+  {
+    "id": "617",
+    "word": "variable",
+    "partOfSpeech": "n.",
+    "ipa": "/ˈveə.ri.ə.bəl/",
+    "meaning": "ตัวแปร, สิ่งที่เปลี่ยนแปลงได้",
+    "example": "Humidity is a key variable affecting drying time on site.",
+    "wordFamily": ["vary (v.)", "variability (n.)"]
+  },
+  {
+    "id": "618",
+    "word": "vendor",
+    "partOfSpeech": "n.",
+    "ipa": "/ˈven.dər/",
+    "meaning": "ผู้ขาย, ซัพพลายเออร์",
+    "example": "Each packaging vendor must pass an annual quality review.",
+    "wordFamily": []
+  },
+  {
+    "id": "619",
+    "word": "venture",
+    "partOfSpeech": "n.",
+    "ipa": "/ˈven.tʃər/",
+    "meaning": "กิจการร่วมทุน, โครงการลงทุนใหม่",
+    "example": "The joint venture expands distribution to northern provinces.",
+    "wordFamily": []
+  },
+  {
+    "id": "620",
+    "word": "verify",
+    "partOfSpeech": "v.",
+    "ipa": "/ˈver.ɪ.faɪ/",
+    "meaning": "ตรวจสอบยืนยัน",
+    "example": "Please verify the drum count against the packing list.",
+    "wordFamily": ["verification (n.)", "verifiable (adj.)"]
+  },
+  {
+    "id": "621",
+    "word": "versatile",
+    "partOfSpeech": "adj.",
+    "ipa": "/ˈvɜː.sə.taɪl/",
+    "meaning": "อเนกประสงค์, ใช้งานได้หลากหลาย",
+    "example": "Acrylic primers are versatile enough for both plaster and brick.",
+    "wordFamily": ["versatility (n.)"]
+  },
+  {
+    "id": "622",
+    "word": "viable",
+    "partOfSpeech": "adj.",
+    "ipa": "/ˈvaɪ.ə.bəl/",
+    "meaning": "เป็นไปได้จริงและคุ้มค่าที่จะทำ",
+    "example": "Solar panels are now a viable option for cutting plant power bills.",
+    "wordFamily": ["viability (n.)"]
+  },
+  {
+    "id": "623",
+    "word": "vicinity",
+    "partOfSpeech": "n.",
+    "ipa": "/vɪˈsɪn.ə.ti/",
+    "meaning": "บริเวณใกล้เคียง",
+    "example": "Several courier hubs operate in the immediate vicinity of the port.",
+    "wordFamily": []
+  },
+  {
+    "id": "624",
+    "word": "vigorous",
+    "partOfSpeech": "adj.",
+    "ipa": "/ˈvɪɡ.ər.əs/",
+    "meaning": "แข็งแรง, จริงจังเข้มข้น",
+    "example": "Stir the sample with vigorous agitation before measuring density.",
+    "wordFamily": ["vigorously (adv.)"]
+  },
+  {
+    "id": "625",
+    "word": "violate",
+    "partOfSpeech": "v.",
+    "ipa": "/ˈvaɪ.ə.leɪt/",
+    "meaning": "ฝ่าฝืน, ละเมิด (กฎ/สัญญา)",
+    "example": "Sharing client formulas would violate the non-disclosure clause.",
+    "wordFamily": ["violation (n.)"]
+  }
+[
+  {
+    "id": "626",
+    "word": "volatile",
+    "partOfSpeech": "adj.",
+    "ipa": "/ˈvɒl.ə.taɪl/",
+    "meaning": "ผันผวนง่าย, ระเหยง่าย (สารเคมี)",
+    "example": "Store volatile solvents in tightly sealed metal cabinets.",
+    "wordFamily": ["volatility (n.)"]
+  },
+  {
+    "id": "627",
+    "word": "waive",
+    "partOfSpeech": "v.",
+    "ipa": "/weɪv/",
+    "meaning": "ยกเว้นให้, สละสิทธิ์ (ค่าธรรมเนียม/ข้อกำหนด)",
+    "example": "The carrier agreed to waive the rush fee for this shipment.",
+    "wordFamily": ["waiver (n.)"]
+  },
+  {
+    "id": "628",
+    "word": "wholesale",
+    "partOfSpeech": "n.",
+    "ipa": "/ˈhəʊl.seɪl/",
+    "meaning": "การขายส่ง",
+    "example": "Regional hardware stores buy interior paint at wholesale rates.",
+    "wordFamily": ["wholesaler (n.)"]
+  },
+  {
+    "id": "629",
+    "word": "withdraw",
+    "partOfSpeech": "v.",
+    "ipa": "/wɪðˈdrɔː/",
+    "meaning": "ถอนออก, ยกเลิก (ข้อเสนอ/ใบสมัคร)",
+    "example": "One bidder chose to withdraw from the project before final review.",
+    "wordFamily": ["withdrawal (n.)"]
+  },
+  {
+    "id": "630",
+    "word": "withstand",
+    "partOfSpeech": "v.",
+    "ipa": "/wɪðˈstænd/",
+    "meaning": "ทนทานต่อ, ต้านทานได้",
+    "example": "Exterior coatings must withstand heavy tropical rain and UV rays.",
+    "wordFamily": []
+  },
+  {
+    "id": "631",
+    "word": "workforce",
+    "partOfSpeech": "n.",
+    "ipa": "/ˈwɜːk.fɔːs/",
+    "meaning": "กำลังแรงงาน, พนักงานทั้งหมด",
+    "example": "Training programs upskilled nearly half of the plant workforce.",
+    "wordFamily": []
+  },
+  {
+    "id": "632",
+    "word": "yield",
+    "partOfSpeech": "v.",
+    "ipa": "/jiːld/",
+    "meaning": "ให้ผลตอบแทน, ให้ผลผลิต",
+    "example": "Optimizing the mixing cycle helped yield three extra batches daily.",
+    "wordFamily": ["yield (n.)"]
+  },
+  {
+    "id": "633",
+    "word": "abide",
+    "partOfSpeech": "v.",
+    "ipa": "/əˈbaɪd/",
+    "meaning": "ปฏิบัติตาม (กฎ/ข้อตกลง — มักใช้ abide by)",
+    "example": "All subcontractors must abide by our site safety checklist.",
+    "wordFamily": []
+  },
+  {
+    "id": "634",
+    "word": "abolish",
+    "partOfSpeech": "v.",
+    "ipa": "/əˈbɒl.ɪʃ/",
+    "meaning": "ยกเลิก (กฎ/ระบบเดิม)",
+    "example": "Management voted to abolish manual paper punch cards next year.",
+    "wordFamily": ["abolition (n.)"]
+  },
+  {
+    "id": "635",
+    "word": "absorb",
+    "partOfSpeech": "v.",
+    "ipa": "/əbˈzɔːb/",
+    "meaning": "ดูดซับ, แบกรับ (ต้นทุน/ค่าใช้จ่าย)",
+    "example": "The distributor agreed to absorb part of the fuel surcharge.",
+    "wordFamily": ["absorption (n.)", "absorbent (adj.)"]
+  },
+  {
+    "id": "636",
+    "word": "abstain",
+    "partOfSpeech": "v.",
+    "ipa": "/əbˈsteɪn/",
+    "meaning": "งดออกเสียง, หลีกเลี่ยง",
+    "example": "Two committee members chose to abstain from the budget vote.",
+    "wordFamily": ["abstention (n.)"]
+  },
+  {
+    "id": "637",
+    "word": "acclaim",
+    "partOfSpeech": "n.",
+    "ipa": "/əˈkleɪm/",
+    "meaning": "เสียงชื่นชม, การยกย่อง",
+    "example": "The low-odor paint line received wide acclaim from architects.",
+    "wordFamily": ["acclaimed (adj.)"]
+  },
+  {
+    "id": "638",
+    "word": "accredit",
+    "partOfSpeech": "v.",
+    "ipa": "/əˈkred.ɪt/",
+    "meaning": "รับรองมาตรฐานอย่างเป็นทางการ",
+    "example": "An international body will accredit our testing laboratory.",
+    "wordFamily": ["accreditation (n.)", "accredited (adj.)"]
+  },
+  {
+    "id": "639",
+    "word": "accumulate",
+    "partOfSpeech": "v.",
+    "ipa": "/əˈkjuː.mjʊ.leɪt/",
+    "meaning": "สะสมเพิ่มขึ้นเรื่อย ๆ",
+    "example": "Empty drums must not accumulate near the emergency exit.",
+    "wordFamily": ["accumulation (n.)"]
+  },
+  {
+    "id": "640",
+    "word": "adverse",
+    "partOfSpeech": "adj.",
+    "ipa": "/ˈæd.vɜːs/",
+    "meaning": "เป็นผลเสีย, ไม่เอื้ออำนวย",
+    "example": "Adverse weather delayed cross-border freight by twenty-four hours.",
+    "wordFamily": ["adversely (adv.)", "adversity (n.)"]
+  },
+  {
+    "id": "641",
+    "word": "affirm",
+    "partOfSpeech": "v.",
+    "ipa": "/əˈfɜːm/",
+    "meaning": "ยืนยันอย่างหนักแน่น",
+    "example": "Both directors signed the memo to affirm the revised policy.",
+    "wordFamily": ["affirmation (n.)", "affirmative (adj.)"]
+  },
+  {
+    "id": "642",
+    "word": "aggravate",
+    "partOfSpeech": "v.",
+    "ipa": "/ˈæɡ.rə.veɪt/",
+    "meaning": "ทำให้แย่ลง, ทำให้รุนแรงขึ้น",
+    "example": "Skipping preventive checks can aggravate minor valve leaks.",
+    "wordFamily": ["aggravation (n.)"]
+  },
+  {
+    "id": "643",
+    "word": "ailment",
+    "partOfSpeech": "n.",
+    "ipa": "/ˈeɪl.mənt/",
+    "meaning": "อาการเจ็บป่วยเล็กน้อย, ปัญหาเรื้อรัง",
+    "example": "Proper ventilation reduces respiratory ailments on the shop floor.",
+    "wordFamily": []
+  },
+  {
+    "id": "644",
+    "word": "allege",
+    "partOfSpeech": "v.",
+    "ipa": "/əˈledʒ/",
+    "meaning": "กล่าวอ้าง, กล่าวหา (ยังรอพิสูจน์)",
+    "example": "The report alleges improper labeling by an unlicensed vendor.",
+    "wordFamily": ["allegation (n.)", "alleged (adj.)"]
+  },
+  {
+    "id": "645",
+    "word": "allot",
+    "partOfSpeech": "v.",
+    "ipa": "/əˈlɒt/",
+    "meaning": "จัดสรรปันส่วน (เวลา/งบ/พื้นที่)",
+    "example": "Managers will allot thirty minutes for open Q&A at the end.",
+    "wordFamily": ["allotment (n.)"]
+  },
+  {
+    "id": "646",
+    "word": "alter",
+    "partOfSpeech": "v.",
+    "ipa": "/ˈɔːl.tər/",
+    "meaning": "เปลี่ยนแปลง, ปรับแก้",
+    "example": "Do not alter formula ratios without R&D supervisor sign-off.",
+    "wordFamily": ["alteration (n.)"]
+  },
+  {
+    "id": "647",
+    "word": "ambiguous",
+    "partOfSpeech": "adj.",
+    "ipa": "/æmˈbɪɡ.ju.əs/",
+    "meaning": "กำกวม, ตีความได้หลายทาง",
+    "example": "Avoid ambiguous wording in purchase order payment terms.",
+    "wordFamily": ["ambiguity (n.)", "ambiguously (adv.)"]
+  },
+  {
+    "id": "648",
+    "word": "amenable",
+    "partOfSpeech": "adj.",
+    "ipa": "/əˈmiː.nə.bəl/",
+    "meaning": "เปิดรับ, ยินยอมรับฟังข้อเสนอ",
+    "example": "The supplier was amenable to splitting the delivery into two lots.",
+    "wordFamily": []
+  },
+  {
+    "id": "649",
+    "word": "amplify",
+    "partOfSpeech": "v.",
+    "ipa": "/ˈæm.plɪ.faɪ/",
+    "meaning": "ขยายความ, เพิ่มพลัง/ผลกระทบ",
+    "example": "Short video demos help amplify product launches on social media.",
+    "wordFamily": ["amplification (n.)"]
+  },
+  {
+    "id": "650",
+    "word": "annex",
+    "partOfSpeech": "n.",
+    "ipa": "/ˈæn.eks/",
+    "meaning": "อาคารส่วนต่อขยาย, เอกสารแนบท้าย",
+    "example": "Training workshops are held in the newly built east annex.",
+    "wordFamily": ["annexation (n.)"]
+  },
+  {
+    "id": "651",
+    "word": "anomalous",
+    "partOfSpeech": "adj.",
+    "ipa": "/əˈnɒm.ə.ləs/",
+    "meaning": "ผิดปกติ, แปลกไปจากเกณฑ์",
+    "example": "Investigate any anomalous viscosity readings before packaging.",
+    "wordFamily": ["anomaly (n.)"]
+  },
+  {
+    "id": "652",
+    "word": "append",
+    "partOfSpeech": "v.",
+    "ipa": "/əˈpend/",
+    "meaning": "แนบต่อท้าย (เอกสาร/ข้อมูล)",
+    "example": "Append the signed inspection sheet to the batch traveler file.",
+    "wordFamily": ["appendix (n.)"]
+  },
+  {
+    "id": "653",
+    "word": "aptitude",
+    "partOfSpeech": "n.",
+    "ipa": "/ˈæp.tɪ.tjuːd/",
+    "meaning": "ความถนัด, ไหวพริบในการเรียนรู้",
+    "example": "The candidate showed strong aptitude for spreadsheet modeling.",
+    "wordFamily": []
+  },
+  {
+    "id": "654",
+    "word": "arbitrate",
+    "partOfSpeech": "v.",
+    "ipa": "/ˈɑː.bɪ.treɪt/",
+    "meaning": "ตัดสินชี้ขาดข้อพิพาท (อนุญาโตตุลาการ)",
+    "example": "A neutral panel will arbitrate the warranty claim dispute.",
+    "wordFamily": ["arbitration (n.)", "arbitrator (n.)"]
+  },
+  {
+    "id": "655",
+    "word": "arduous",
+    "partOfSpeech": "adj.",
+    "ipa": "/ˈɑː.dju.əs/",
+    "meaning": "ยากลำบาก, เหน็ดเหนื่อยมาก",
+    "example": "Auditing five years of paper ledgers proved an arduous task.",
+    "wordFamily": ["arduously (adv.)"]
+  },
+  {
+    "id": "656",
+    "word": "articulate",
+    "partOfSpeech": "v.",
+    "ipa": "/ɑːˈtɪk.jʊ.leɪt/",
+    "meaning": "สื่อสาร/อธิบายอย่างชัดเจน",
+    "example": "She can articulate complex lab results clearly to sales teams.",
+    "wordFamily": ["articulation (n.)"]
+  },
+  {
+    "id": "657",
+    "word": "ascertain",
+    "partOfSpeech": "v.",
+    "ipa": "/ˌæs.əˈteɪn/",
+    "meaning": "สืบหาให้แน่ชัด, ตรวจสอบความจริง",
+    "example": "Inspectors tried to ascertain the exact cause of the drum dent.",
+    "wordFamily": []
+  },
+  {
+    "id": "658",
+    "word": "aspire",
+    "partOfSpeech": "v.",
+    "ipa": "/əˈspaɪər/",
+    "meaning": "มุ่งมั่นปรารถนา, ตั้งเป้าไว้สูง",
+    "example": "We aspire to cut packaging plastic by twenty percent next year.",
+    "wordFamily": ["aspiration (n.)", "aspiring (adj.)"]
+  },
+  {
+    "id": "659",
+    "word": "assimilate",
+    "partOfSpeech": "v.",
+    "ipa": "/əˈsɪm.ɪ.leɪt/",
+    "meaning": "ซึมซับ, ปรับตัวเข้ากับระบบ/วัฒนธรรม",
+    "example": "New hires quickly assimilate workflows with guided shadowing.",
+    "wordFamily": ["assimilation (n.)"]
+  },
+  {
+    "id": "660",
+    "word": "augment",
+    "partOfSpeech": "v.",
+    "ipa": "/ɔːɡˈment/",
+    "meaning": "เพิ่มพูน, เสริมให้มากขึ้น",
+    "example": "Seasonal staff augment the packing crew during peak orders.",
+    "wordFamily": ["augmentation (n.)"]
+  },
+  {
+    "id": "661",
+    "word": "austere",
+    "partOfSpeech": "adj.",
+    "ipa": "/ɒˈstɪər/",
+    "meaning": "ประหยัดมัธยัสถ์, เข้มงวดเรียบง่าย",
+    "example": "The department adopted an austere budget to offset rising energy costs.",
+    "wordFamily": ["austerity (n.)"]
+  },
+  {
+    "id": "662",
+    "word": "averse",
+    "partOfSpeech": "adj.",
+    "ipa": "/əˈvɜːs/",
+    "meaning": "ไม่เต็มใจ, หลีกเลี่ยง (มักใช้ averse to)",
+    "example": "Most regional banks remain averse to uncollateralized startup loans.",
+    "wordFamily": ["aversion (n.)"]
+  },
+  {
+    "id": "663",
+    "word": "backlog",
+    "partOfSpeech": "n.",
+    "ipa": "/ˈbæk.lɒɡ/",
+    "meaning": "งานค้างสะสม, ออเดอร์ค้างส่ง",
+    "example": "Extra Saturday shifts helped clear the shipping backlog.",
+    "wordFamily": []
+  },
+  {
+    "id": "664",
+    "word": "bailout",
+    "partOfSpeech": "n.",
+    "ipa": "/ˈbeɪl.aʊt/",
+    "meaning": "เงินช่วยเหลือฉุกเฉินเพื่อพยุงกิจการ",
+    "example": "The airline sought a temporary government bailout during the slump.",
+    "wordFamily": []
+  },
+  {
+    "id": "665",
+    "word": "barter",
+    "partOfSpeech": "v.",
+    "ipa": "/ˈbɑː.tər/",
+    "meaning": "แลกเปลี่ยนสินค้า/บริการแทนเงินสด",
+    "example": "Small workshops sometimes barter surplus pallets for hauling.",
+    "wordFamily": []
+  },
+  {
+    "id": "666",
+    "word": "bearing",
+    "partOfSpeech": "n.",
+    "ipa": "/ˈbeə.rɪŋ/",
+    "meaning": "ความเกี่ยวข้อง/ผลกระทบต่อ (have a bearing on), ลูกปืนเครื่องจักร",
+    "example": "Storage temperature has a direct bearing on paint shelf life.",
+    "wordFamily": []
+  },
+  {
+    "id": "667",
+    "word": "beneficiary",
+    "partOfSpeech": "n.",
+    "ipa": "/ˌben.ɪˈfɪʃ.ər.i/",
+    "meaning": "ผู้รับผลประโยชน์",
+    "example": "Update the designated beneficiary on your insurance form annually.",
+    "wordFamily": ["benefit (n., v.)"]
+  },
+  {
+    "id": "668",
+    "word": "bespoke",
+    "partOfSpeech": "adj.",
+    "ipa": "/bɪˈspəʊk/",
+    "meaning": "สั่งทำพิเศษเฉพาะลูกค้า",
+    "example": "The lab mixes bespoke color matches for commercial contractors.",
+    "wordFamily": []
+  },
+  {
+    "id": "669",
+    "word": "bilateral",
+    "partOfSpeech": "adj.",
+    "ipa": "/ˌbaɪˈlæt.ər.əl/",
+    "meaning": "ทวิภาคี, ระหว่างสองฝ่าย",
+    "example": "A bilateral trade pact eased customs checks on raw pigments.",
+    "wordFamily": ["bilaterally (adv.)"]
+  },
+  {
+    "id": "670",
+    "word": "binding",
+    "partOfSpeech": "adj.",
+    "ipa": "/ˈbaɪn.dɪŋ/",
+    "meaning": "มีผลผูกพันทางกฎหมาย",
+    "example": "Once signed by both parties, the lease becomes legally binding.",
+    "wordFamily": ["bind (v.)"]
+  },
+  {
+    "id": "671",
+    "word": "blunt",
+    "partOfSpeech": "adj.",
+    "ipa": "/blʌnt/",
+    "meaning": "ตรงไปตรงมา, ทื่อไม่คม",
+    "example": "The auditor gave a blunt assessment of our archiving gaps.",
+    "wordFamily": ["bluntly (adv.)"]
+  },
+  {
+    "id": "672",
+    "word": "bolster",
+    "partOfSpeech": "v.",
+    "ipa": "/ˈbəʊl.stər/",
+    "meaning": "เสริมสร้าง, หนุนให้แข็งแกร่ง",
+    "example": "Strong after-sales support helped bolster dealer confidence.",
+    "wordFamily": []
+  },
+  {
+    "id": "673",
+    "word": "bottleneck",
+    "partOfSpeech": "n.",
+    "ipa": "/ˈbɒt.əl.nek/",
+    "meaning": "จุดคอขวดที่ทำให้งานล่าช้า",
+    "example": "Manual labeling created a bottleneck on the filling line.",
+    "wordFamily": []
+  },
+  {
+    "id": "674",
+    "word": "brandish",
+    "partOfSpeech": "v.",
+    "ipa": "/ˈbræn.dɪʃ/",
+    "meaning": "โชว์ให้เห็นอย่างเด่นชัด",
+    "example": "Competitors often brandish low unit prices to win short-term bids.",
+    "wordFamily": []
+  },
+  {
+    "id": "675",
+    "word": "breach",
+    "partOfSpeech": "n.",
+    "ipa": "/briːtʃ/",
+    "meaning": "การละเมิด (สัญญา/ข้อมูลรั่วไหล)",
+    "example": "Report any suspected data breach to IT immediately.",
+    "wordFamily": ["breach (v.)"]
+  },
+  {
+    "id": "676",
+    "word": "buoyant",
+    "partOfSpeech": "adj.",
+    "ipa": "/ˈbɔɪ.ənt/",
+    "meaning": "คึกคัก, เติบโตดี (ตลาด/อุปสงค์)",
+    "example": "Construction remained buoyant across major provincial hubs.",
+    "wordFamily": ["buoyancy (n.)"]
+  },
+  {
+    "id": "677",
+    "word": "bureaucracy",
+    "partOfSpeech": "n.",
+    "ipa": "/bjʊəˈrɒk.rə.si/",
+    "meaning": "ระบบราชการ, ขั้นตอนที่ซับซ้อนล่าช้า",
+    "example": "Online portals reduced the bureaucracy required for permit renewals.",
+    "wordFamily": ["bureaucratic (adj.)"]
+  },
+  {
+    "id": "678",
+    "word": "bypass",
+    "partOfSpeech": "v.",
+    "ipa": "/ˈbaɪ.pɑːs/",
+    "meaning": "เลี่ยงผ่าน, ข้ามขั้นตอน",
+    "example": "Do not bypass safety interlocks when clearing a jammed conveyor.",
+    "wordFamily": ["bypass (n.)"]
+  },
+  {
+    "id": "679",
+    "word": "calibrate",
+    "partOfSpeech": "v.",
+    "ipa": "/ˈkæl.ɪ.breɪt/",
+    "meaning": "สอบเทียบเครื่องมือวัดให้แม่นยำ",
+    "example": "Technicians calibrate the digital scales before every morning shift.",
+    "wordFamily": ["calibration (n.)"]
+  },
+  {
+    "id": "680",
+    "word": "candid",
+    "partOfSpeech": "adj.",
+    "ipa": "/ˈkæn.dɪd/",
+    "meaning": "ตรงไปตรงมา, จริงใจ",
+    "example": "Annual reviews work best with candid, constructive feedback.",
+    "wordFamily": ["candidly (adv.)", "candor (n.)"]
+  },
+  {
+    "id": "681",
+    "word": "capitalize",
+    "partOfSpeech": "v.",
+    "ipa": "/ˈkæp.ɪ.təl.aɪz/",
+    "meaning": "ฉวยโอกาสใช้ประโยชน์จาก (capitalize on)",
+    "example": "The brand capitalized on rising demand for low-VOC interiors.",
+    "wordFamily": ["capital (n.)", "capitalization (n.)"]
+  },
+  {
+    "id": "682",
+    "word": "catalyst",
+    "partOfSpeech": "n.",
+    "ipa": "/ˈkæt.əl.ɪst/",
+    "meaning": "ตัวเร่งปฏิกิริยา, ปัจจัยกระตุ้นให้เกิดการเปลี่ยนแปลง",
+    "example": "Mobile apps acted as a catalyst for faster customer feedback.",
+    "wordFamily": ["catalyze (v.)"]
+  },
+  {
+    "id": "683",
+    "word": "cease",
+    "partOfSpeech": "v.",
+    "ipa": "/siːs/",
+    "meaning": "ยุติ, หยุดลง",
+    "example": "Operations will cease briefly during the scheduled transformer upgrade.",
+    "wordFamily": ["ceaseless (adj.)"]
+  },
+  {
+    "id": "684",
+    "word": "chronic",
+    "partOfSpeech": "adj.",
+    "ipa": "/ˈkrɒn.ɪk/",
+    "meaning": "เรื้อรัง, เกิดขึ้นซ้ำ ๆ เป็นเวลานาน",
+    "example": "Dual sourcing resolved chronic delays from a single overseas port.",
+    "wordFamily": ["chronically (adv.)"]
+  },
+  {
+    "id": "685",
+    "word": "circumvent",
+    "partOfSpeech": "v.",
+    "ipa": "/ˌsɜː.kəmˈvent/",
+    "meaning": "หลีกเลี่ยง, หาทางอ้อม (ปัญหา/กฎ)",
+    "example": "Clear SOPs prevent staff from trying to circumvent approvals.",
+    "wordFamily": []
+  },
+  {
+    "id": "686",
+    "word": "cohesive",
+    "partOfSpeech": "adj.",
+    "ipa": "/kəʊˈhiː.sɪv/",
+    "meaning": "กลมเกลียว, เป็นอันหนึ่งอันเดียวกัน",
+    "example": "Cohesive teamwork kept the year-end launch right on schedule.",
+    "wordFamily": ["cohesion (n.)", "cohesively (adv.)"]
+  },
+  {
+    "id": "687",
+    "word": "collateral",
+    "partOfSpeech": "n.",
+    "ipa": "/kəˈlæt.ər.əl/",
+    "meaning": "หลักทรัพย์ค้ำประกัน",
+    "example": "The bank requested warehouse property as loan collateral.",
+    "wordFamily": []
+  },
+  {
+    "id": "688",
+    "word": "commensurate",
+    "partOfSpeech": "adj.",
+    "ipa": "/kəˈmen.ʃər.ət/",
+    "meaning": "สมสัดส่วนกัน, เหมาะสมกัน",
+    "example": "Salary packages are commensurate with experience and certifications.",
+    "wordFamily": []
+  },
+  {
+    "id": "689",
+    "word": "compelling",
+    "partOfSpeech": "adj.",
+    "ipa": "/kəmˈpel.ɪŋ/",
+    "meaning": "น่าเชื่อถือ, น่าดึงดูดใจมาก",
+    "example": "Energy savings gave a compelling reason to retrofit the lighting.",
+    "wordFamily": ["compel (v.)"]
+  },
+  {
+    "id": "690",
+    "word": "conducive",
+    "partOfSpeech": "adj.",
+    "ipa": "/kənˈdjuː.sɪv/",
+    "meaning": "เอื้ออำนวยต่อ (conducive to)",
+    "example": "Quiet study rooms are conducive to focused exam preparation.",
+    "wordFamily": []
+  },
+  {
+    "id": "691",
+    "word": "consolidate",
+    "partOfSpeech": "v.",
+    "ipa": "/kənˈsɒl.ɪ.deɪt/",
+    "meaning": "ควบรวมให้เป็นปึกแผ่น, รวบรวมเข้าด้วยกัน",
+    "example": "Power Query lets analysts consolidate ten branch tabs in seconds.",
+    "wordFamily": ["consolidation (n.)"]
+  },
+  {
+    "id": "692",
+    "word": "constrain",
+    "partOfSpeech": "v.",
+    "ipa": "/kənˈstreɪn/",
+    "meaning": "จำกัดขอบเขต, กดดันให้อยู่ในกรอบ",
+    "example": "Tight budgets constrain how many prototypes we can test.",
+    "wordFamily": ["constraint (n.)", "constrained (adj.)"]
+  },
+  {
+    "id": "693",
+    "word": "contend",
+    "partOfSpeech": "v.",
+    "ipa": "/kənˈtend/",
+    "meaning": "รับมือกับ, แข่งขันชิงชัย",
+    "example": "Exporters must contend with fluctuating container freight rates.",
+    "wordFamily": ["contention (n.)", "contender (n.)"]
+  },
+  {
+    "id": "694",
+    "word": "converge",
+    "partOfSpeech": "v.",
+    "ipa": "/kənˈvɜːdʒ/",
+    "meaning": "มาบรรจบกัน, รวมเข้าหาจุดเดียวกัน",
+    "example": "Sales and QC metrics converge on the executive KPI sheet.",
+    "wordFamily": ["convergence (n.)"]
+  },
+  {
+    "id": "695",
+    "word": "corroborate",
+    "partOfSpeech": "v.",
+    "ipa": "/kəˈrɒb.ə.reɪt/",
+    "meaning": "ยืนยันสนับสนุน (หลักฐาน/ข้อมูล)",
+    "example": "Lab logs corroborate the operator's timeline of events.",
+    "wordFamily": ["corroboration (n.)"]
+  },
+  {
+    "id": "696",
+    "word": "counterpart",
+    "partOfSpeech": "n.",
+    "ipa": "/ˈkaʊn.tə.pɑːt/",
+    "meaning": "ผู้ที่อยู่ในตำแหน่งเทียบเท่ากันในอีกฝ่าย/สาขา",
+    "example": "She coordinates weekly with her counterpart at headquarters.",
+    "wordFamily": []
+  },
+  {
+    "id": "697",
+    "word": "culminate",
+    "partOfSpeech": "v.",
+    "ipa": "/ˈkʌl.mɪ.neɪt/",
+    "meaning": "สิ้นสุดลงด้วยจุดสูงสุด/ผลลัพธ์สำคัญ",
+    "example": "Months of trials will culminate in the regional product launch.",
+    "wordFamily": ["culmination (n.)"]
+  },
+  {
+    "id": "698",
+    "word": "curtail",
+    "partOfSpeech": "v.",
+    "ipa": "/kɜːˈteɪl/",
+    "meaning": "ตัดทอน, ลดขนาดหรือระยะเวลา",
+    "example": "Automation helped curtail unplanned weekend overtime.",
+    "wordFamily": []
+  },
+  {
+    "id": "699",
+    "word": "decisive",
+    "partOfSpeech": "adj.",
+    "ipa": "/dɪˈsaɪ.sɪv/",
+    "meaning": "เด็ดขาด, ชี้ขาดผลลัพธ์",
+    "example": "Quick calibration played a decisive role in passing the audit.",
+    "wordFamily": ["decisively (adv.)", "decisiveness (n.)"]
+  }
+]
 ]
