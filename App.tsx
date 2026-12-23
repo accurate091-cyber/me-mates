@@ -1,267 +1,142 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
+import { type ScreenMode } from './components/Navbar';
+import { AppHeader } from './components/AppHeader';
+import { BottomNav } from './components/BottomNav';
+import { useDailyCheckIn } from './src/hooks/useDailyCheckIn';
+import { useStudyLogic } from './hooks/useStudyLogic';
+import { useVocabSearch } from './hooks/useVocabSearch';
+import { useIsLandscape } from './hooks/useIsLandscape';
+import { useProfileSync } from './hooks/useProfileSync';
+import { safeGetStorage, safeSetStorage } from './utils/storage';
+import { renderHighlightedExample } from './utils/highlightExample';
+import { FloatingNav } from './components/FloatingNav';
+import { SettingsModal } from './components/SettingsModal';
 import { audioService, type VoiceId } from './services/audioService';
-import type {
-  DiagnosticScoreSummary,
-  QuizSectionMode,
-} from './views/QuizSection';
+import {
+  THEMES,
+  getThemeById,
+  isDarkTheme,
+  type ThemeId,
+} from './themes';
+import { VocabView as VocabSection } from './components/views/VocabView';
+import { QuizSection, type QuizSectionMode } from './components/views/QuizSection';
+import { FlashcardSection } from './components/views/FlashcardSection';
+import { GuideSection } from './components/views/GuideSection';
+import { HomeSection } from './components/views/HomeSection';
+import { SpellingStudioView } from './components/views/SpellingStudioView';
+import { DailyCheckInModal } from './src/components/DailyCheckInModal';
+import { ProfileModal } from './components/ProfileModal';
 
-interface VocabQuizItem {
-  id?: string;
-  word: string;
-  meaning: string;
-  ipa?: string;
-  partOfSpeech?: string;
-  example?: string;
+type FontSize = 'sm' | 'md' | 'lg';
+
+interface DiagnosticScores {
+  grammar?: number;
+  listening?: number;
 }
 
-interface ToeicQuestion {
-  id: string;
-  section: 'grammar' | 'listening';
-  prompt: string;
-  audioText?: string;
-  options: [string, string, string, string];
-  correctIndex: 0 | 1 | 2 | 3;
-  explanationTh: string;
-}
+const FONT_SIZE_CLASS: Record<FontSize, string> = {
+  sm: 'text-[14px]',
+  md: 'text-[16px]',
+  lg: 'text-[18px]',
+};
 
-interface QuizViewProps {
-  questions: VocabQuizItem[];
-  onGoFlashcard: () => void;
-  darkMode?: boolean;
-  mode?: QuizSectionMode;
-  preferHumanAudio?: boolean;
-  onCompleteDiagnostic?: (summary: DiagnosticScoreSummary) => void;
-}
+export function App() {
+  const [activeScreen, setActiveScreen] = useState<ScreenMode>('home');
+  const [quizMode, setQuizMode] = useState<QuizSectionMode>('mastered');
+  const isLandscape = useIsLandscape();
 
-const TOEIC_DIAGNOSTIC_QUESTIONS: ToeicQuestion[] = [
-  // Grammar (10)
-  {
-    id: 'g-1',
-    section: 'grammar',
-    prompt: 'The quarterly sales report ____ to the regional director every Friday.',
-    options: ['submit', 'is submitted', 'submitting', 'have submitted'],
-    correctIndex: 1,
-    explanationTh: 'รายงานถูกส่งเป็นประจำทุกวันศุกร์ ใช้ Present Simple Passive: is submitted',
-  },
-  {
-    id: 'g-2',
-    section: 'grammar',
-    prompt: 'Please send the revised invoice ____ noon so accounting can process it.',
-    options: ['until', 'by', 'since', 'during'],
-    correctIndex: 1,
-    explanationTh: 'by + เวลา ใช้บอกเส้นตาย “ภายใน/ก่อนเวลาที่กำหนด”',
-  },
-  {
-    id: 'g-3',
-    section: 'grammar',
-    prompt: 'Ms. Lin has worked in quality assurance ____ 2022.',
-    options: ['for', 'ago', 'since', 'during'],
-    correctIndex: 2,
-    explanationTh: 'since ใช้คู่กับจุดเริ่มต้นของเวลา (2022) ใน Present Perfect',
-  },
-  {
-    id: 'g-4',
-    section: 'grammar',
-    prompt: 'All suppliers must comply ____ the updated safety regulations.',
-    options: ['with', 'to', 'at', 'for'],
-    correctIndex: 0,
-    explanationTh: 'สำนวนธุรกิจใช้ comply with + กฎระเบียบ/มาตรฐาน',
-  },
-  {
-    id: 'g-5',
-    section: 'grammar',
-    prompt: 'If the shipment ____ delayed, notify the client immediately.',
-    options: ['is', 'will be', 'was', 'has'],
-    correctIndex: 0,
-    explanationTh: 'ในอนุประโยคเงื่อนไข/คำสั่งใช้ Present Simple (is)',
-  },
-  {
-    id: 'g-6',
-    section: 'grammar',
-    prompt: 'Our ____ priority this quarter is reducing production defects.',
-    options: ['primary', 'primarily', 'primacy', 'prioritize'],
-    correctIndex: 0,
-    explanationTh: 'หน้าคำนาม priority ต้องใช้ adjective: primary (หลัก/สำคัญที่สุด)',
-  },
-  {
-    id: 'g-7',
-    section: 'grammar',
-    prompt: 'Neither the manager nor the technicians ____ available for the 2 p.m. call.',
-    options: ['is', 'are', 'was', 'be'],
-    correctIndex: 1,
-    explanationTh: 'Neither... nor... ผันกริยาตามประธานที่อยู่ใกล้ที่สุด (technicians พหูพจน์ → are)',
-  },
-  {
-    id: 'g-8',
-    section: 'grammar',
-    prompt: 'The conference room has been booked ____ 9:00 a.m. to 11:30 a.m.',
-    options: ['from', 'between', 'at', 'on'],
-    correctIndex: 0,
-    explanationTh: 'คู่คำบอกช่วงเวลาคือ from ... to ...',
-  },
-  {
-    id: 'g-9',
-    section: 'grammar',
-    prompt: 'We appreciate your ____ response to our request for a quotation.',
-    options: ['prompt', 'promptly', 'promptness', 'prompting'],
-    correctIndex: 0,
-    explanationTh: 'หน้าคำนาม response ใช้ adjective: prompt (ฉับไว/ทันท่วงที)',
-  },
-  {
-    id: 'g-10',
-    section: 'grammar',
-    prompt: 'Before ____ the contract, please review Section 4 carefully.',
-    options: ['sign', 'signed', 'signing', 'to sign'],
-    correctIndex: 2,
-    explanationTh: 'หลังคำบุพบท before ใช้ V.ing (gerund): signing',
-  },
-  // Listening (10)
-  {
-    id: 'l-1',
-    section: 'listening',
-    prompt: 'Where will the department meeting be held this afternoon?',
-    audioText: 'Please note that this afternoon’s operations meeting has been moved from Room B to the main training hall.',
-    options: ['Room B', 'The main training hall', 'The reception desk', 'The warehouse'],
-    correctIndex: 1,
-    explanationTh: 'ผู้พูดแจ้งว่าย้ายจาก Room B ไปที่ main training hall',
-  },
-  {
-    id: 'l-2',
-    section: 'listening',
-    prompt: 'Why is the delivery delayed?',
-    audioText: 'The courier called to say the raw materials are delayed due to heavy highway construction.',
-    options: ['Out of stock', 'Customs inspection', 'Highway construction', 'Billing error'],
-    correctIndex: 2,
-    explanationTh: 'สาเหตุคือ due to heavy highway construction',
-  },
-  {
-    id: 'l-3',
-    section: 'listening',
-    prompt: 'What does the speaker ask Kenji to do?',
-    audioText: 'Kenji, could you attach the signed purchase order before I forward this email to finance?',
-    options: ['Cancel the order', 'Attach the signed PO', 'Call the vendor', 'Update the price list'],
-    correctIndex: 1,
-    explanationTh: 'ขอให้แนบใบสั่งซื้อที่เซ็นแล้ว (attach the signed purchase order)',
-  },
-  {
-    id: 'l-4',
-    section: 'listening',
-    prompt: 'When does the IT maintenance window start?',
-    audioText: 'Our email server will undergo scheduled maintenance tonight starting at 11 p.m.',
-    options: ['At 9 a.m.', 'At noon', 'At 11 p.m.', 'Tomorrow morning'],
-    correctIndex: 2,
-    explanationTh: 'เริ่มปรับปรุงระบบเวลา 11 p.m.',
-  },
-  {
-    id: 'l-5',
-    section: 'listening',
-    prompt: 'What is the main topic of the voicemail?',
-    audioText: 'I’m calling to confirm your hotel reservation for next week’s trade expo in Bangkok.',
-    options: ['Flight cancellation', 'Hotel confirmation', 'Refund request', 'Booth rental'],
-    correctIndex: 1,
-    explanationTh: 'โทรมาเพื่อยืนยันการจองโรงแรม',
-  },
-  {
-    id: 'l-6',
-    section: 'listening',
-    prompt: 'How much is the discount for bulk orders?',
-    audioText: 'Orders of fifty units or more qualify for a fifteen percent discount.',
-    options: ['5%', '10%', '15%', '25%'],
-    correctIndex: 2,
-    explanationTh: 'ส่วนลดคือ fifteen percent (15%)',
-  },
-  {
-    id: 'l-7',
-    section: 'listening',
-    prompt: 'Who should visitors check in with?',
-    audioText: 'All guests must register at the front desk and collect a visitor badge.',
-    options: ['The security guard', 'The front desk', 'The HR office', 'The lab supervisor'],
-    correctIndex: 1,
-    explanationTh: 'ลงทะเบียนที่เคาน์เตอร์ด้านหน้า (front desk)',
-  },
-  {
-    id: 'l-8',
-    section: 'listening',
-    prompt: 'What problem did the customer report?',
-    audioText: 'The customer mentioned that two cartons arrived with damaged outer packaging.',
-    options: ['Wrong invoice total', 'Damaged outer packaging', 'Missing receipt', 'Late payment'],
-    correctIndex: 1,
-    explanationTh: 'กล่องด้านนอกเสียหาย (damaged outer packaging)',
-  },
-  {
-    id: 'l-9',
-    section: 'listening',
-    prompt: 'What will happen next Friday?',
-    audioText: 'A complimentary shuttle bus will run to the convention center next Friday.',
-    options: ['Office closure', 'Shuttle service to expo', 'Annual audit', 'Software training'],
-    correctIndex: 1,
-    explanationTh: 'มีรถรับ-ส่งฟรีไปศูนย์ประชุม',
-  },
-  {
-    id: 'l-10',
-    section: 'listening',
-    prompt: 'Why did the speaker reschedule the webinar?',
-    audioText: 'We had to reschedule the webinar because our keynote speaker’s flight was postponed.',
-    options: ['Low registration', 'Speaker’s flight postponed', 'Audio equipment failure', 'Holiday conflict'],
-    correctIndex: 1,
-    explanationTh: 'เที่ยวบินของวิทยากรหลักถูกเลื่อน',
-  },
-];
-
-function buildMasteredQuestions(words: VocabQuizItem[]): ToeicQuestion[] {
-  const pool = words.slice(0, 20);
-  return pool.map((item, idx) => {
-    const distractors = words
-      .filter((w) => w.word !== item.word)
-      .slice(0, 3)
-      .map((w) => w.meaning);
-    while (distractors.length < 3) {
-      distractors.push(`ตัวเลือกสำรอง ${distractors.length + 1}`);
-    }
-    const options: [string, string, string, string] = [
-      item.meaning,
-      distractors[0],
-      distractors[1],
-      distractors[2],
-    ];
-    return {
-      id: item.id || `m-${idx}`,
-      section: idx % 2 === 0 ? 'grammar' : 'listening',
-      prompt: `คำว่า "${item.word}" ${item.ipa ? `(${item.ipa})` : ''} มีความหมายตรงกับข้อใด`,
-      audioText: item.example || item.word,
-      options,
-      correctIndex: 0,
-      explanationTh: `${item.word} = ${item.meaning}`,
-    };
+  const [themeId, setThemeId] = useState<ThemeId>(() => {
+    const saved = safeGetStorage('me-mates-theme') as ThemeId | null;
+    return THEMES.some((t) => t.id === saved)
+      ? (saved as ThemeId)
+      : 'celestial-prism';
   });
-}
 
-export function QuizView({
-  questions,
-  onGoFlashcard,
-  darkMode = false,
-  mode = 'mastered',
-  onCompleteDiagnostic,
-}: QuizViewProps) {
-  const isDiagnostic = mode === 'diagnostic';
+  const [profileOpen, setProfileOpen] = useState(false);
+  const [settingsOpen, setSettingsOpen] = useState(false);
+  const [fontSize, setFontSize] = useState<FontSize>(() => {
+    const saved = safeGetStorage('me-mates-font-size') as FontSize | null;
+    return saved === 'sm' || saved === 'md' || saved === 'lg' ? saved : 'md';
+  });
+  const [selectedVoice, setSelectedVoice] = useState<VoiceId>(() => {
+    return audioService.getVoice();
+  });
+  const [audioError, setAudioError] = useState<string | null>(null);
 
-  const activeQuestions = useMemo(() => {
-    if (isDiagnostic) return TOEIC_DIAGNOSTIC_QUESTIONS;
-    return buildMasteredQuestions(questions);
-  }, [isDiagnostic, questions]);
+  const [diagnosticScores, setDiagnosticScores] = useState<DiagnosticScores>(() => {
+    const saved = safeGetStorage('me-mates-diagnostic-scores');
+    if (!saved) return {};
+    try {
+      const parsed = JSON.parse(saved) as DiagnosticScores;
+      return {
+        grammar: typeof parsed.grammar === 'number' ? parsed.grammar : undefined,
+        listening: typeof parsed.listening === 'number' ? parsed.listening : undefined,
+      };
+    } catch {
+      return {};
+    }
+  });
 
-  const [currentIndex, setCurrentIndex] = useState(0);
-  const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
-  const [answers, setAnswers] = useState<Record<string, boolean>>({});
-  const [completed, setCompleted] = useState(false);
+  const initialUsername = useMemo(
+    () => safeGetStorage('me-mates-username') || 'ผู้เรียน',
+    []
+  );
+  const checkIn = useDailyCheckIn(initialUsername);
+
+  const {
+    username,
+    setUsername,
+    avatarId,
+    isRegistered,
+    effectiveFixId,
+    hasProfile,
+    handleSaveProfile,
+    handleRestoreByFixId,
+  } = useProfileSync({
+    themeId,
+    setThemeId,
+    checkInFixId: checkIn.fixId,
+  });
+
+  const {
+    words,
+    markMastered,
+    markLearning,
+    addCustomWord,
+    deleteCustomWord,
+  } = useStudyLogic(username);
+
+  const {
+    searchQuery,
+    setSearchQuery,
+    aiSearching,
+    aiError,
+    aiResult,
+    handleAiLookup,
+    clearSearch,
+  } = useVocabSearch();
+
+  const [aiSavedNotice, setAiSavedNotice] = useState('');
 
   useEffect(() => {
-    setCurrentIndex(0);
-    setSelectedIndex(null);
-    setAnswers({});
-    setCompleted(false);
+    safeSetStorage('me-mates-theme', themeId);
+  }, [themeId]);
+
+  useEffect(() => {
+    safeSetStorage('me-mates-font-size', fontSize);
+  }, [fontSize]);
+
+  useEffect(() => {
+    safeSetStorage('me-mates-diagnostic-scores', JSON.stringify(diagnosticScores));
+  }, [diagnosticScores]);
+
+  useEffect(() => {
+    audioService.setVoice(selectedVoice);
+  }, [selectedVoice]);
+
+  useEffect(() => {
     audioService.stop();
-  }, [mode]);
+  }, [activeScreen]);
 
   useEffect(() => {
     return () => {
@@ -269,203 +144,269 @@ export function QuizView({
     };
   }, []);
 
-  const current = activeQuestions[currentIndex];
+  useEffect(() => {
+    let timer: number | undefined;
+    audioService.setOnError((msg) => {
+      setAudioError(msg);
+      if (timer) window.clearTimeout(timer);
+      timer = window.setTimeout(() => setAudioError(null), 4000);
+    });
+    return () => {
+      if (timer) window.clearTimeout(timer);
+      audioService.setOnError(undefined);
+    };
+  }, []);
 
-  const handlePlayAudio = async (text?: string) => {
-    if (!text) return;
-    try {
-      audioService.stop();
-      audioService.unlock();
-      await audioService.speakWord(text, {
-        lang: 'en-US',
-      });
-    } catch {
-      // ให้ App.tsx แจ้งเตือนผ่าน audioService.setOnError
-    }
-  };
+  const masteredWords = useMemo(
+    () => words.filter((w) => w.status === 'mastered'),
+    [words]
+  );
 
-  const handleSelect = (optionIndex: number) => {
-    if (!current || selectedIndex !== null) return;
-    setSelectedIndex(optionIndex);
-    const isCorrect = optionIndex === current.correctIndex;
-    setAnswers((prev) => ({ ...prev, [current.id]: isCorrect }));
-  };
+  const theme = getThemeById(themeId);
+  const darkMode = isDarkTheme(themeId);
 
-  const handleNext = () => {
+  const showBottomBar = !isLandscape;
+
+  const stats = useMemo(() => {
+    const mastered = words.filter((w) => w.status === 'mastered').length;
+    const learning = words.filter((w) => w.status === 'learning').length;
+    const newCount = words.filter((w) => w.status === 'new').length;
+    return { total: words.length, mastered, learning, newCount };
+  }, [words]);
+
+  const filteredWords = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    if (!q) return words;
+    return words.filter((item) => {
+      const inWord = item.word.toLowerCase().includes(q);
+      const inMeaning = item.meaning.toLowerCase().includes(q);
+      const inIpa = (item.ipa || '').toLowerCase().includes(q);
+      const inPos = (item.partOfSpeech || '').toLowerCase().includes(q);
+      const inFamily = (item.wordFamily || []).some((f) =>
+        f.toLowerCase().includes(q)
+      );
+      return inWord || inMeaning || inIpa || inPos || inFamily;
+    });
+  }, [words, searchQuery]);
+
+  const handleNavigate = (screen: ScreenMode) => {
     audioService.stop();
-
-    if (currentIndex + 1 < activeQuestions.length) {
-      setCurrentIndex((prev) => prev + 1);
-      setSelectedIndex(null);
-      return;
+    if (screen === 'quiz') {
+      setQuizMode('diagnostic');
+    } else if (screen === 'flashcard') {
+      setQuizMode('mastered');
     }
-
-    const grammar = activeQuestions.filter(
-      (q) => q.section === 'grammar' && answers[q.id]
-    ).length;
-    const listening = activeQuestions.filter(
-      (q) => q.section === 'listening' && answers[q.id]
-    ).length;
-    const total = grammar + listening;
-
-    setCompleted(true);
-    if (isDiagnostic && onCompleteDiagnostic) {
-      onCompleteDiagnostic({ grammar, listening, total });
-    }
+    setActiveScreen(screen);
   };
 
-  const handleRestart = () => {
-    audioService.stop();
-    setCurrentIndex(0);
-    setSelectedIndex(null);
-    setAnswers({});
-    setCompleted(false);
+  const handleSaveAiResult = () => {
+    if (!aiResult) return;
+    addCustomWord({
+      word: aiResult.word,
+      partOfSpeech: aiResult.partOfSpeech,
+      ipa: aiResult.ipa,
+      meaning: aiResult.meaning || aiResult.word,
+      example: aiResult.example || undefined,
+      wordFamily: aiResult.wordFamily.length > 0 ? aiResult.wordFamily : undefined,
+    });
+    setAiSavedNotice(`บันทึกคำว่า "${aiResult.word}" เข้าคลังคำศัพท์แล้ว ✨`);
   };
 
-  if (!current) {
-    return null;
-  }
+  const isAlreadyInDeck = aiResult
+    ? words.some((w) => w.word.toLowerCase() === aiResult.word.toLowerCase())
+    : false;
 
-  if (completed) {
-    const grammarScore = activeQuestions.filter(
-      (q) => q.section === 'grammar' && answers[q.id]
-    ).length;
-    const listeningScore = activeQuestions.filter(
-      (q) => q.section === 'listening' && answers[q.id]
-    ).length;
-    const totalScore = activeQuestions.filter((q) => answers[q.id]).length;
-
-    return (
-      <div
-        className={`mx-auto max-w-2xl space-y-4 rounded-2xl border p-6 text-center ${
-          darkMode
-            ? 'border-white/10 bg-white/5 text-white'
-            : 'border-black/10 bg-white text-[#2D3142]'
-        }`}
-      >
-        <h2 className="text-xl font-extrabold">สรุปผลแบบทดสอบ</h2>
-        {isDiagnostic ? (
-          <div className="grid grid-cols-3 gap-3 text-sm">
-            <div className="rounded-xl bg-black/5 p-3">
-              <div className="text-xs opacity-70">Grammar</div>
-              <div className="text-lg font-extrabold">{grammarScore} / 10</div>
-            </div>
-            <div className="rounded-xl bg-black/5 p-3">
-              <div className="text-xs opacity-70">Listening</div>
-              <div className="text-lg font-extrabold">{listeningScore} / 10</div>
-            </div>
-            <div className="rounded-xl bg-black/5 p-3">
-              <div className="text-xs opacity-70">รวม</div>
-              <div className="text-lg font-extrabold">{totalScore} / 20</div>
-            </div>
-          </div>
-        ) : (
-          <p className="text-base font-bold">
-            ทำได้ {totalScore} / {activeQuestions.length} ข้อ
-          </p>
-        )}
-
-        <div className="flex flex-wrap justify-center gap-2 pt-2">
-          <button
-            type="button"
-            onClick={handleRestart}
-            className="cursor-pointer rounded-xl bg-[#2D3142] px-4 py-2 text-sm font-bold text-white"
-          >
-            ทำใหม่อีกครั้ง
-          </button>
-          <button
-            type="button"
-            onClick={() => {
-              audioService.stop();
-              onGoFlashcard();
-            }}
-            className="cursor-pointer rounded-xl border border-black/15 px-4 py-2 text-sm font-bold"
-          >
-            กลับไปหน้าแฟลชการ์ด
-          </button>
-        </div>
-      </div>
-    );
-  }
+  const handleVoiceChange = (voice: VoiceId) => {
+    setSelectedVoice(voice);
+    audioService.setVoice(voice);
+  };
 
   return (
     <div
-      className={`mx-auto max-w-2xl space-y-4 rounded-2xl border p-5 ${
-        darkMode
-          ? 'border-white/10 bg-white/5 text-white'
-          : 'border-black/10 bg-white text-[#2D3142]'
+      data-font-size={fontSize}
+      className={`app-shell w-full overflow-x-hidden transition-all duration-300 text-[#2D3142] ${FONT_SIZE_CLASS[fontSize]} ${theme.bg} ${
+        darkMode ? 'dark-soft' : ''
       }`}
     >
-      <div className="flex items-center justify-between text-xs font-semibold opacity-75">
-        <span>
-          {isDiagnostic
-            ? `TOEIC Diagnostic · ${current.section.toUpperCase()}`
-            : 'ทบทวนคำศัพท์ที่จำได้แล้ว'}
-        </span>
-        <span>
-          ข้อ {currentIndex + 1} / {activeQuestions.length}
-        </span>
-      </div>
+      <AppHeader
+        isLandscape={isLandscape}
+        username={username}
+        avatarId={avatarId}
+        streak={checkIn.currentStreak}
+        pixieDust={checkIn.pixieDust}
+        stats={stats}
+        darkMode={darkMode}
+        activeScreen={activeScreen}
+        themes={THEMES}
+        themeId={themeId}
+        onThemeChange={setThemeId}
+        onUsernameChange={setUsername}
+        onNavigate={handleNavigate}
+        onOpenProfile={() => setProfileOpen(true)}
+      />
 
-      {current.section === 'listening' && current.audioText && (
-        <div className="flex items-center justify-between rounded-xl bg-black/5 px-4 py-3">
-          <span className="text-xs font-semibold">ฟังบทสนทนา / ประกาศ</span>
-          <button
-            type="button"
-            onClick={() => handlePlayAudio(current.audioText)}
-            className="cursor-pointer rounded-lg bg-[#2D3142] px-3 py-1.5 text-xs font-bold text-white"
-          >
-            🔊 ฟังเสียง
-          </button>
+      <main
+        className={`mx-auto w-full max-w-3xl flex-1 px-3 py-4 ${
+          showBottomBar ? 'pb-24' : 'pb-6'
+        }`}
+      >
+        {activeScreen === 'home' && (
+          <HomeSection
+            username={username}
+            words={words}
+            stats={stats}
+            streak={checkIn.currentStreak}
+            pixieDust={checkIn.pixieDust}
+            darkMode={darkMode}
+            theme={theme}
+            onNavigate={handleNavigate}
+            isProfileReady={hasProfile}
+            diagnosticConfig={{
+              grammarQuestions: 10,
+              listeningQuestions: 10,
+              preferHumanAudio: true,
+              mascotId: 'earth-wichianmaat',
+            }}
+            diagnosticScores={diagnosticScores}
+            onOpenProfile={() => setProfileOpen(true)}
+          />
+        )}
+
+        {activeScreen === 'vocab' && (
+          <VocabSection
+            words={words}
+            filteredWords={filteredWords}
+            searchQuery={searchQuery}
+            onSearchChange={setSearchQuery}
+            aiSearching={aiSearching}
+            aiError={aiError}
+            aiResult={aiResult}
+            aiSavedNotice={aiSavedNotice}
+            handleAiLookup={() => handleAiLookup()}
+            handleSaveAiResult={handleSaveAiResult}
+            clearSearch={clearSearch}
+            isAlreadyInDeck={isAlreadyInDeck}
+            addCustomWord={addCustomWord}
+            deleteCustomWord={deleteCustomWord}
+            darkMode={darkMode}
+            theme={theme}
+            renderHighlightedExample={renderHighlightedExample}
+          />
+        )}
+
+        {activeScreen === 'flashcard' && (
+          <FlashcardSection
+            words={words}
+            onMarkMastered={markMastered}
+            onMarkLearning={markLearning}
+          />
+        )}
+
+        {activeScreen === 'quiz' && (
+          <QuizSection
+            questions={masteredWords}
+            onGoFlashcard={() => handleNavigate('flashcard')}
+            darkMode={darkMode}
+            mode={quizMode}
+            preferHumanAudio={true}
+            onCompleteDiagnostic={(summary) => {
+              setDiagnosticScores({
+                grammar: summary.grammar,
+                listening: summary.listening,
+              });
+            }}
+          />
+        )}
+
+        {activeScreen === 'spelling' && (
+          <SpellingStudioView
+            words={words}
+            isDarkMode={darkMode}
+            theme={theme}
+          />
+        )}
+
+        {['ipa', 'tense', 'pos'].includes(activeScreen) && (
+          <GuideSection
+            activeScreen={activeScreen}
+            theme={theme}
+            darkMode={darkMode}
+            onNavigate={handleNavigate}
+          />
+        )}
+      </main>
+
+      {audioError && (
+        <div
+          className={`fixed left-1/2 z-50 -translate-x-1/2 rounded-full bg-rose-600 px-4 py-1.5 text-xs font-semibold text-white shadow-lg ${
+            showBottomBar ? 'bottom-20' : 'bottom-5'
+          }`}
+        >
+          เล่นเสียง Azure ไม่สำเร็จ: {audioError}
         </div>
       )}
 
-      <p className="text-base font-bold leading-relaxed">{current.prompt}</p>
-
-      <div className="grid gap-2">
-        {current.options.map((opt, idx) => {
-          const isPicked = selectedIndex === idx;
-          const isRight = idx === current.correctIndex;
-
-          let styleClass = 'border-black/10 hover:bg-black/[0.03]';
-          if (selectedIndex !== null) {
-            if (isRight) {
-              styleClass = 'border-emerald-500 bg-emerald-500/15 font-bold';
-            } else if (isPicked) {
-              styleClass = 'border-rose-500 bg-rose-500/15';
-            }
-          }
-
-          return (
-            <button
-              key={`${current.id}-${idx}`}
-              type="button"
-              disabled={selectedIndex !== null}
-              onClick={() => handleSelect(idx)}
-              className={`w-full cursor-pointer rounded-xl border px-4 py-3 text-left text-sm transition-colors ${styleClass}`}
-            >
-              <span className="mr-2 font-bold">
-                {String.fromCharCode(65 + idx)}.
-              </span>
-              {opt}
-            </button>
-          );
-        })}
+      <div
+        className={`fixed right-4 z-40 ${
+          showBottomBar ? 'bottom-20' : 'bottom-5'
+        }`}
+      >
+        <FloatingNav onSelect={handleNavigate} />
       </div>
 
-      {selectedIndex !== null && (
-        <div className="space-y-3 rounded-xl bg-black/5 p-3.5 text-sm">
-          <p className="font-semibold">{current.explanationTh}</p>
-          <button
-            type="button"
-            onClick={handleNext}
-            className="cursor-pointer rounded-xl bg-[#2D3142] px-4 py-2 text-xs font-bold text-white"
-          >
-            {currentIndex + 1 < activeQuestions.length ? 'ข้อถัดไป →' : 'ดูสรุปคะแนน'}
-          </button>
-        </div>
+      {showBottomBar && (
+        <BottomNav
+          activeScreen={activeScreen}
+          onScreenChange={handleNavigate}
+          onOpenSettings={() => setSettingsOpen(true)}
+        />
       )}
+
+      <SettingsModal
+        isOpen={settingsOpen}
+        username={username}
+        avatarId={avatarId}
+        fixId={effectiveFixId}
+        selectedVoice={selectedVoice}
+        themes={THEMES}
+        themeId={themeId}
+        fontSize={fontSize}
+        isDarkMode={darkMode}
+        onUsernameChange={(name) => handleSaveProfile({ username: name, avatarId })}
+        onAvatarChange={(nextAvatar) =>
+          handleSaveProfile({ username, avatarId: nextAvatar })
+        }
+        onVoiceChange={handleVoiceChange}
+        onThemeChange={setThemeId}
+        onFontSizeChange={setFontSize}
+        onOpenProfile={() => setProfileOpen(true)}
+        onClose={() => setSettingsOpen(false)}
+      />
+
+      <DailyCheckInModal
+        isOpen={checkIn.isOpen}
+        isClaiming={checkIn.isClaiming}
+        currentStreak={checkIn.currentStreak}
+        claimResult={checkIn.claimResult}
+        error={checkIn.error}
+        onClaim={checkIn.claimCheckIn}
+        onClose={checkIn.closeModal}
+      />
+
+      <ProfileModal
+        isOpen={profileOpen}
+        username={username}
+        avatarId={avatarId}
+        isRegistered={isRegistered}
+        streak={checkIn.currentStreak}
+        pixieDust={checkIn.pixieDust}
+        fixId={effectiveFixId}
+        onSave={handleSaveProfile}
+        onRestoreByFixId={handleRestoreByFixId}
+        onClose={() => setProfileOpen(false)}
+      />
     </div>
   );
 }
+
 export default App;
