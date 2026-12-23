@@ -44,7 +44,7 @@ const AVATAR_GLYPHS: Record<string, string> = {
 };
 
 const NAV_ITEMS: Array<{ id: HeaderScreenMode; label: string }> = [
-  { id: 'vocab', label: 'คลังศัพท์' },
+  { id: 'vocab', label: 'คลังศำ' },
   { id: 'flashcard', label: 'แฟลชการ์ด' },
   { id: 'practice', label: 'ฝึกฝน' },
   { id: 'profile', label: 'โปรไฟล์' },
@@ -67,13 +67,13 @@ export function AppHeader({
 
   return (
     <header
-      className={`top-nav ${isLandscape ? 'is-visible' : ''} sticky top-0 z-40 w-full border-b backdrop-blur-md ${
+      className={`sticky top-0 z-40 flex w-full border-b backdrop-blur-md ${
         darkMode
           ? 'border-white/10 bg-[#1e1a17]/90 text-white'
           : 'border-black/10 bg-[#f7f3eb]/95 text-[#2D3142]'
       }`}
     >
-      <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-2 px-4 py-2">
+      <div className="mx-auto flex h-14 w-full max-w-6xl items-center justify-between gap-2 px-3 sm:px-4">
         <button
           type="button"
           onClick={() => onNavigate('home')}
@@ -82,7 +82,7 @@ export function AppHeader({
           Vocab Studio
         </button>
 
-        {/* ซ่อน navbar ตรงกลางในโหมดแนวตั้ง / แสดงเฉพาะแนวนอนหรือจอกว้าง */}
+        {/* แสดงเฉพาะแนวนอนหรือจอกว้าง; แนวตั้งซ่อนเพื่อใช้ Bottom Nav */}
         <nav
           aria-label="Primary navigation"
           className={`${
