@@ -138,7 +138,7 @@ export function App() {
 
   useEffect(() => {
     audioService.stop();
-  }, [activeScreen]);
+  }, [activeScreen, practiceTrack]);
 
   useEffect(() => {
     return () => {
@@ -322,7 +322,7 @@ export function App() {
           />
         )}
 
-        {activeScreen === 'practice' && practiceTrack === 'game' && (
+        {activeScreen === 'practice' && practiceTrack === 'spelling' && (
           <div className="space-y-4">
             <button
               type="button"
@@ -331,12 +331,18 @@ export function App() {
             >
               ← เลือกโหมดฝึกฝน
             </button>
-            <SpellingStudioView words={words} isDarkMode={darkMode} theme={theme} />
+            <SpellingStudioView
+              words={words}
+              isDarkMode={darkMode}
+              theme={theme}
+            />
           </div>
         )}
 
         {activeScreen === 'practice' &&
-          (practiceTrack === 'grammar' || practiceTrack === 'listening') && (
+          (practiceTrack === 'game' ||
+            practiceTrack === 'grammar' ||
+            practiceTrack === 'listening') && (
             <div className="space-y-4">
               <button
                 type="button"
@@ -349,7 +355,13 @@ export function App() {
                 questions={masteredWords}
                 onGoFlashcard={() => handleNavigate('flashcard')}
                 darkMode={darkMode}
-                mode={practiceTrack === 'listening' ? 'listening' : 'diagnostic'}
+                mode={
+                  practiceTrack === 'game'
+                    ? 'mastered'
+                    : practiceTrack === 'listening'
+                    ? 'listening'
+                    : 'diagnostic'
+                }
                 preferHumanAudio={true}
                 onCompleteDiagnostic={(summary) => {
                   setDiagnosticScores({
