@@ -1,6 +1,6 @@
 [
   {
-    "id": "901",
+    "id": "906",
     "word": "target",
     "partOfSpeech": "n.",
     "ipa": "/ˈtɑː.ɡɪt/",
@@ -9,7 +9,7 @@
     "wordFamily": ["targeted (adj.)"]
   },
   {
-    "id": "902",
+    "id": "907",
     "word": "thorough",
     "partOfSpeech": "adj.",
     "ipa": "/ˈθʌr.ə/",
@@ -18,7 +18,7 @@
     "wordFamily": ["thoroughly (adv.)", "thoroughness (n.)"]
   },
   {
-    "id": "903",
+    "id": "908",
     "word": "transaction",
     "partOfSpeech": "n.",
     "ipa": "/trænˈzæk.ʃən/",
@@ -27,7 +27,7 @@
     "wordFamily": ["transact (v.)", "transactional (adj.)"]
   },
   {
-    "id": "904",
+    "id": "909",
     "word": "utilize",
     "partOfSpeech": "v.",
     "ipa": "/ˈjuː.tɪ.laɪz/",
@@ -36,7 +36,7 @@
     "wordFamily": ["utilization (n.)"]
   },
   {
-    "id": "905",
+    "id": "910",
     "word": "verify",
     "partOfSpeech": "v.",
     "ipa": "/ˈver.ɪ.faɪ/",
